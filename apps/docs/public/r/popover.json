@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "title": "Popover",
+  "description": "Wheel Shed industrial drafting Popover primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/popover.tsx",
+      "type": "registry:ui",
+      "content": "import { Popover as PopoverPrimitive } from \"@base-ui/react/popover\";\nimport { cn } from \"@/lib/utils\";\n\nexport const Popover = PopoverPrimitive.Root;\nexport const PopoverTrigger = PopoverPrimitive.Trigger;\nexport const PopoverClose = PopoverPrimitive.Close;\nexport const PopoverPortal = PopoverPrimitive.Portal;\n\nexport interface PopoverPopupProps extends PopoverPrimitive.Popup.Props {\n  side?: PopoverPrimitive.Positioner.Props[\"side\"];\n  align?: PopoverPrimitive.Positioner.Props[\"align\"];\n  sideOffset?: number;\n}\n\nexport function PopoverPopup({\n  className,\n  side = \"bottom\",\n  align = \"center\",\n  sideOffset = 6,\n  children,\n  ...props\n}: PopoverPopupProps) {\n  return (\n    <PopoverPrimitive.Portal>\n      <PopoverPrimitive.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        className=\"z-50 outline-none\"\n      >\n        <PopoverPrimitive.Popup\n          data-slot=\"popover-popup\"\n          className={cn(\n            \"origin-[var(--transform-origin)] rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-3.5 text-[13px] text-ws-ink shadow-[var(--ws-shadow-popup)] outline-none\",\n            \"transition-[transform,opacity] duration-150 ease-[var(--ws-ease-out)]\",\n            \"data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0\",\n            \"data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </PopoverPrimitive.Popup>\n      </PopoverPrimitive.Positioner>\n    </PopoverPrimitive.Portal>\n  );\n}\n\nexport function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {\n  return (\n    <PopoverPrimitive.Title\n      data-slot=\"popover-title\"\n      className={cn(\n        \"m-0 font-ws-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ws-ink\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function PopoverDescription({ className, ...props }: PopoverPrimitive.Description.Props) {\n  return (\n    <PopoverPrimitive.Description\n      data-slot=\"popover-description\"\n      className={cn(\"mt-1 mb-0 text-[12.5px] leading-relaxed text-ws-muted\", className)}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

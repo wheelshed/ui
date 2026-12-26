@@ -1,0 +1,59 @@
+# Wheel Shed UI (@wheelshed/ui)
+
+> Industrial precision & Swiss technical drafting React component library built on @base-ui/react@1.10.0.
+
+## Key Rules
+- Built on Base UI (`@base-ui/react`), NOT Radix UI.
+- Use Base UI's `render` prop for composition (e.g. `<DialogTrigger render={<Button />}>Open</DialogTrigger>`). Never use Radix `asChild`.
+- Styled with Tailwind CSS v4 + CSS custom property tokens (`--ws-bg`, `--ws-ink`, `--ws-accent`).
+- Strictly ration Signal Orange (`--ws-accent`) to 5px status dots, slider/tab/radio precision indicators, and focus/hover 1px hairline borders.
+- Import tokens once: `import "@wheelshed/ui/styles.css";`
+
+## Installation
+- npm package: `pnpm add @wheelshed/ui @base-ui/react`
+- Registry copy-paste: `npx shadcn@latest add https://ui.wheelshed.dev/r/{name}.json`
+
+## Components (43)
+- `accordion` (`@wheelshed/ui/accordion`) — Wheel Shed industrial drafting Accordion primitive built on Base UI.
+- `alert-dialog` (`@wheelshed/ui/alert-dialog`) — Wheel Shed industrial drafting Alert Dialog primitive built on Base UI.
+- `autocomplete` (`@wheelshed/ui/autocomplete`) — Wheel Shed industrial drafting Autocomplete primitive built on Base UI.
+- `avatar` (`@wheelshed/ui/avatar`) — Wheel Shed industrial drafting Avatar primitive built on Base UI.
+- `button` (`@wheelshed/ui/button`) — Wheel Shed industrial drafting Button primitive built on Base UI.
+- `checkbox-group` (`@wheelshed/ui/checkbox-group`) — Wheel Shed industrial drafting Checkbox Group primitive built on Base UI.
+- `checkbox` (`@wheelshed/ui/checkbox`) — Wheel Shed industrial drafting Checkbox primitive built on Base UI.
+- `collapsible` (`@wheelshed/ui/collapsible`) — Wheel Shed industrial drafting Collapsible primitive built on Base UI.
+- `combobox` (`@wheelshed/ui/combobox`) — Wheel Shed industrial drafting Combobox primitive built on Base UI.
+- `context-menu` (`@wheelshed/ui/context-menu`) — Wheel Shed industrial drafting Context Menu primitive built on Base UI.
+- `dialog` (`@wheelshed/ui/dialog`) — Wheel Shed industrial drafting Dialog primitive built on Base UI.
+- `drafting-canvas` (`@wheelshed/ui/drafting-canvas`) — Wheel Shed industrial drafting Drafting Canvas primitive built on Base UI.
+- `ruler-frame` (`@wheelshed/ui/ruler-frame`) — Wheel Shed industrial drafting Ruler Frame primitive built on Base UI.
+- `status-dot` (`@wheelshed/ui/status-dot`) — Wheel Shed industrial drafting Status Dot primitive built on Base UI.
+- `drawer` (`@wheelshed/ui/drawer`) — Wheel Shed industrial drafting Drawer primitive built on Base UI.
+- `field` (`@wheelshed/ui/field`) — Wheel Shed industrial drafting Field primitive built on Base UI.
+- `fieldset` (`@wheelshed/ui/fieldset`) — Wheel Shed industrial drafting Fieldset primitive built on Base UI.
+- `form` (`@wheelshed/ui/form`) — Wheel Shed industrial drafting Form primitive built on Base UI.
+- `input` (`@wheelshed/ui/input`) — Wheel Shed industrial drafting Input primitive built on Base UI.
+- `listbox` (`@wheelshed/ui/listbox`) — Wheel Shed industrial drafting Listbox primitive built on Base UI.
+- `menu` (`@wheelshed/ui/menu`) — Wheel Shed industrial drafting Menu primitive built on Base UI.
+- `menubar` (`@wheelshed/ui/menubar`) — Wheel Shed industrial drafting Menubar primitive built on Base UI.
+- `meter` (`@wheelshed/ui/meter`) — Wheel Shed industrial drafting Meter primitive built on Base UI.
+- `navigation-menu` (`@wheelshed/ui/navigation-menu`) — Wheel Shed industrial drafting Navigation Menu primitive built on Base UI.
+- `number-field` (`@wheelshed/ui/number-field`) — Wheel Shed industrial drafting Number Field primitive built on Base UI.
+- `otp-field` (`@wheelshed/ui/otp-field`) — Wheel Shed industrial drafting OTP Field primitive built on Base UI.
+- `password-field` (`@wheelshed/ui/password-field`) — Wheel Shed industrial drafting Password Field primitive built on Base UI.
+- `popover` (`@wheelshed/ui/popover`) — Wheel Shed industrial drafting Popover primitive built on Base UI.
+- `preview-card` (`@wheelshed/ui/preview-card`) — Wheel Shed industrial drafting Preview Card primitive built on Base UI.
+- `progress` (`@wheelshed/ui/progress`) — Wheel Shed industrial drafting Progress primitive built on Base UI.
+- `radio-group` (`@wheelshed/ui/radio-group`) — Wheel Shed industrial drafting Radio Group primitive built on Base UI.
+- `radio` (`@wheelshed/ui/radio`) — Wheel Shed industrial drafting Radio primitive built on Base UI.
+- `scroll-area` (`@wheelshed/ui/scroll-area`) — Wheel Shed industrial drafting Scroll Area primitive built on Base UI.
+- `select` (`@wheelshed/ui/select`) — Wheel Shed industrial drafting Select primitive built on Base UI.
+- `separator` (`@wheelshed/ui/separator`) — Wheel Shed industrial drafting Separator primitive built on Base UI.
+- `slider` (`@wheelshed/ui/slider`) — Wheel Shed industrial drafting Slider primitive built on Base UI.
+- `switch` (`@wheelshed/ui/switch`) — Wheel Shed industrial drafting Switch primitive built on Base UI.
+- `tabs` (`@wheelshed/ui/tabs`) — Wheel Shed industrial drafting Tabs primitive built on Base UI.
+- `toast` (`@wheelshed/ui/toast`) — Wheel Shed industrial drafting Toast primitive built on Base UI.
+- `toggle-group` (`@wheelshed/ui/toggle-group`) — Wheel Shed industrial drafting Toggle Group primitive built on Base UI.
+- `toggle` (`@wheelshed/ui/toggle`) — Wheel Shed industrial drafting Toggle primitive built on Base UI.
+- `toolbar` (`@wheelshed/ui/toolbar`) — Wheel Shed industrial drafting Toolbar primitive built on Base UI.
+- `tooltip` (`@wheelshed/ui/tooltip`) — Wheel Shed industrial drafting Tooltip primitive built on Base UI.

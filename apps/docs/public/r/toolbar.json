@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar",
+  "type": "registry:ui",
+  "title": "Toolbar",
+  "description": "Wheel Shed industrial drafting Toolbar primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toolbar.tsx",
+      "type": "registry:ui",
+      "content": "import { Toolbar as ToolbarPrimitive } from \"@base-ui/react/toolbar\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props) {\n  return (\n    <ToolbarPrimitive.Root\n      data-slot=\"toolbar\"\n      className={cn(\n        \"inline-flex items-center gap-1 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarGroup({ className, ...props }: ToolbarPrimitive.Group.Props) {\n  return (\n    <ToolbarPrimitive.Group\n      data-slot=\"toolbar-group\"\n      className={cn(\"inline-flex items-center gap-1\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarButton({ className, ...props }: ToolbarPrimitive.Button.Props) {\n  return (\n    <ToolbarPrimitive.Button\n      data-slot=\"toolbar-button\"\n      className={cn(\n        \"inline-flex h-[26px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-ws-sm border border-transparent px-2\",\n        \"font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-muted outline-none\",\n        \"transition-[transform,border-color,color,background-color] duration-140 ease-[var(--ws-ease-out)]\",\n        \"hover:border-ws-rule hover:bg-ws-surface hover:text-ws-ink focus-visible:border-ws-accent focus-visible:text-ws-ink\",\n        \"active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarLink({ className, ...props }: ToolbarPrimitive.Link.Props) {\n  return (\n    <ToolbarPrimitive.Link\n      data-slot=\"toolbar-link\"\n      className={cn(\n        \"inline-flex h-[26px] items-center px-2 font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-muted no-underline outline-none\",\n        \"transition-colors duration-150 hover:text-ws-ink focus-visible:text-ws-accent\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ToolbarSeparator({ className, ...props }: ToolbarPrimitive.Separator.Props) {\n  return (\n    <ToolbarPrimitive.Separator\n      data-slot=\"toolbar-separator\"\n      className={cn(\"mx-1 h-4 w-px bg-ws-rule\", className)}\n      {...props}\n    />\n  );\n}\n\nexport const ToolbarInput = ToolbarPrimitive.Input;\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "Wheel Shed industrial drafting Checkbox primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "import { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\";\nimport { Check, Minus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CheckboxProps extends CheckboxPrimitive.Root.Props {}\n\nexport function Checkbox({ className, ...props }: CheckboxProps) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"peer inline-flex size-[16px] shrink-0 cursor-pointer items-center justify-center rounded-ws-sm border border-ws-rule-strong bg-ws-bg text-ws-bg\",\n        \"outline-none transition-[transform,border-color,background-color] duration-150 ease-[var(--ws-ease-out)]\",\n        \"hover:border-ws-accent focus-visible:border-ws-accent\",\n        \"data-[checked]:border-ws-ink data-[checked]:bg-ws-ink\",\n        \"data-[indeterminate]:border-ws-ink data-[indeterminate]:bg-ws-ink\",\n        \"active:scale-[0.94] disabled:pointer-events-none disabled:opacity-40\",\n        className,\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"flex items-center justify-center text-current\"\n        render={(indicatorProps, state) => (\n          <span {...indicatorProps}>\n            {state.indeterminate ? (\n              <Minus className=\"size-[11px]\" strokeWidth={2.4} />\n            ) : (\n              <Check className=\"size-[11px]\" strokeWidth={2.4} />\n            )}\n          </span>\n        )}\n      />\n    </CheckboxPrimitive.Root>\n  );\n}\n"
+    }
+  ]
+}

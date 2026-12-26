@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form",
+  "type": "registry:ui",
+  "title": "Form",
+  "description": "Wheel Shed industrial drafting Form primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/form.tsx",
+      "type": "registry:ui",
+      "content": "import { Form as FormPrimitive } from \"@base-ui/react/form\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface FormProps extends FormPrimitive.Props {}\n\nexport function Form({ className, ...props }: FormProps) {\n  return (\n    <FormPrimitive\n      data-slot=\"form\"\n      className={cn(\"flex w-full flex-col gap-4\", className)}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

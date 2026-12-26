@@ -1,0 +1,71 @@
+/* Wheel Shed UI — Base Drafting Disciplines */
+
+.ws-root {
+  background-color: var(--ws-bg);
+  color: var(--ws-ink);
+  font-family: var(--ws-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.ws-dot-grid {
+  background-color: var(--ws-bg);
+  background-image: radial-gradient(var(--ws-dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: var(--ws-ruler-size) var(--ws-ruler-size);
+}
+
+@media (max-width: 560px) {
+  .ws-dot-grid {
+    background-image:
+      radial-gradient(var(--ws-dot-grid) 1px, transparent 1px),
+      radial-gradient(var(--ws-dot-grid) 1px, transparent 1px);
+    background-position:
+      12px 12px,
+      0 0;
+    background-size: 24px 24px;
+  }
+}
+
+.ws-ruler-x {
+  background-color: var(--ws-bg);
+  border-bottom: 1px solid var(--ws-rule);
+  background-image:
+    repeating-linear-gradient(to right, var(--ws-rule-tick) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to right, var(--ws-rule) 0 1px, transparent 1px 24px);
+  background-size:
+    100% 8px,
+    100% 4px;
+  background-position:
+    left bottom,
+    left bottom;
+  background-repeat: no-repeat;
+}
+
+.ws-ruler-y {
+  background-color: var(--ws-bg);
+  border-right: 1px solid var(--ws-rule);
+  background-image:
+    repeating-linear-gradient(to bottom, var(--ws-rule-tick) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(to bottom, var(--ws-rule) 0 1px, transparent 1px 24px);
+  background-size:
+    8px 100%,
+    4px 100%;
+  background-position:
+    right top,
+    right top;
+  background-repeat: no-repeat;
+}
+
+/* Base UI isolation root for portals */
+.ws-portal-root {
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-motion,
+  .ws-motion * {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+}

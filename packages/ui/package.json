@@ -1,0 +1,222 @@
+{
+  "name": "@wheelshed/ui",
+  "version": "0.1.0",
+  "description": "Industrial precision & Swiss drafting React component library built on Base UI.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "src/styles"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./styles.css": "./dist/styles/index.css",
+    "./tokens.css": "./dist/styles/tokens.css",
+    "./accordion": {
+      "types": "./dist/components/accordion.d.mts",
+      "import": "./dist/components/accordion.mjs"
+    },
+    "./alert-dialog": {
+      "types": "./dist/components/alert-dialog.d.mts",
+      "import": "./dist/components/alert-dialog.mjs"
+    },
+    "./autocomplete": {
+      "types": "./dist/components/autocomplete.d.mts",
+      "import": "./dist/components/autocomplete.mjs"
+    },
+    "./avatar": {
+      "types": "./dist/components/avatar.d.mts",
+      "import": "./dist/components/avatar.mjs"
+    },
+    "./button": {
+      "types": "./dist/components/button.d.mts",
+      "import": "./dist/components/button.mjs"
+    },
+    "./checkbox": {
+      "types": "./dist/components/checkbox.d.mts",
+      "import": "./dist/components/checkbox.mjs"
+    },
+    "./checkbox-group": {
+      "types": "./dist/components/checkbox-group.d.mts",
+      "import": "./dist/components/checkbox-group.mjs"
+    },
+    "./collapsible": {
+      "types": "./dist/components/collapsible.d.mts",
+      "import": "./dist/components/collapsible.mjs"
+    },
+    "./combobox": {
+      "types": "./dist/components/combobox.d.mts",
+      "import": "./dist/components/combobox.mjs"
+    },
+    "./context-menu": {
+      "types": "./dist/components/context-menu.d.mts",
+      "import": "./dist/components/context-menu.mjs"
+    },
+    "./dialog": {
+      "types": "./dist/components/dialog.d.mts",
+      "import": "./dist/components/dialog.mjs"
+    },
+    "./drafting-canvas": {
+      "types": "./dist/components/drafting/drafting-canvas.d.mts",
+      "import": "./dist/components/drafting/drafting-canvas.mjs"
+    },
+    "./drawer": {
+      "types": "./dist/components/drawer.d.mts",
+      "import": "./dist/components/drawer.mjs"
+    },
+    "./field": {
+      "types": "./dist/components/field.d.mts",
+      "import": "./dist/components/field.mjs"
+    },
+    "./fieldset": {
+      "types": "./dist/components/fieldset.d.mts",
+      "import": "./dist/components/fieldset.mjs"
+    },
+    "./form": {
+      "types": "./dist/components/form.d.mts",
+      "import": "./dist/components/form.mjs"
+    },
+    "./input": {
+      "types": "./dist/components/input.d.mts",
+      "import": "./dist/components/input.mjs"
+    },
+    "./listbox": {
+      "types": "./dist/components/listbox.d.mts",
+      "import": "./dist/components/listbox.mjs"
+    },
+    "./menu": {
+      "types": "./dist/components/menu.d.mts",
+      "import": "./dist/components/menu.mjs"
+    },
+    "./menubar": {
+      "types": "./dist/components/menubar.d.mts",
+      "import": "./dist/components/menubar.mjs"
+    },
+    "./meter": {
+      "types": "./dist/components/meter.d.mts",
+      "import": "./dist/components/meter.mjs"
+    },
+    "./navigation-menu": {
+      "types": "./dist/components/navigation-menu.d.mts",
+      "import": "./dist/components/navigation-menu.mjs"
+    },
+    "./number-field": {
+      "types": "./dist/components/number-field.d.mts",
+      "import": "./dist/components/number-field.mjs"
+    },
+    "./otp-field": {
+      "types": "./dist/components/otp-field.d.mts",
+      "import": "./dist/components/otp-field.mjs"
+    },
+    "./password-field": {
+      "types": "./dist/components/password-field.d.mts",
+      "import": "./dist/components/password-field.mjs"
+    },
+    "./popover": {
+      "types": "./dist/components/popover.d.mts",
+      "import": "./dist/components/popover.mjs"
+    },
+    "./preview-card": {
+      "types": "./dist/components/preview-card.d.mts",
+      "import": "./dist/components/preview-card.mjs"
+    },
+    "./progress": {
+      "types": "./dist/components/progress.d.mts",
+      "import": "./dist/components/progress.mjs"
+    },
+    "./radio": {
+      "types": "./dist/components/radio.d.mts",
+      "import": "./dist/components/radio.mjs"
+    },
+    "./radio-group": {
+      "types": "./dist/components/radio-group.d.mts",
+      "import": "./dist/components/radio-group.mjs"
+    },
+    "./ruler-frame": {
+      "types": "./dist/components/drafting/ruler-frame.d.mts",
+      "import": "./dist/components/drafting/ruler-frame.mjs"
+    },
+    "./scroll-area": {
+      "types": "./dist/components/scroll-area.d.mts",
+      "import": "./dist/components/scroll-area.mjs"
+    },
+    "./select": {
+      "types": "./dist/components/select.d.mts",
+      "import": "./dist/components/select.mjs"
+    },
+    "./separator": {
+      "types": "./dist/components/separator.d.mts",
+      "import": "./dist/components/separator.mjs"
+    },
+    "./slider": {
+      "types": "./dist/components/slider.d.mts",
+      "import": "./dist/components/slider.mjs"
+    },
+    "./status-dot": {
+      "types": "./dist/components/drafting/status-dot.d.mts",
+      "import": "./dist/components/drafting/status-dot.mjs"
+    },
+    "./switch": {
+      "types": "./dist/components/switch.d.mts",
+      "import": "./dist/components/switch.mjs"
+    },
+    "./tabs": {
+      "types": "./dist/components/tabs.d.mts",
+      "import": "./dist/components/tabs.mjs"
+    },
+    "./toast": {
+      "types": "./dist/components/toast.d.mts",
+      "import": "./dist/components/toast.mjs"
+    },
+    "./toggle": {
+      "types": "./dist/components/toggle.d.mts",
+      "import": "./dist/components/toggle.mjs"
+    },
+    "./toggle-group": {
+      "types": "./dist/components/toggle-group.d.mts",
+      "import": "./dist/components/toggle-group.mjs"
+    },
+    "./toolbar": {
+      "types": "./dist/components/toolbar.d.mts",
+      "import": "./dist/components/toolbar.mjs"
+    },
+    "./tooltip": {
+      "types": "./dist/components/tooltip.d.mts",
+      "import": "./dist/components/tooltip.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^20.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsdown": "^0.23.13",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

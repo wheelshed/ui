@@ -1,0 +1,98 @@
+/* Wheel Shed UI — Design Tokens (Vellum Light & Obsidian Graphite Dark) */
+
+:root {
+  --ws-bg: #f2f0e9;
+  --ws-surface: #eae7de;
+  --ws-surface-raised: #f7f5ef;
+  --ws-ink: #201f1d;
+  --ws-muted: #69665f;
+  --ws-label: rgba(32, 31, 29, 0.63);
+  --ws-rule: rgba(32, 31, 29, 0.12);
+  --ws-rule-strong: rgba(32, 31, 29, 0.24);
+  --ws-rule-tick: rgba(32, 31, 29, 0.16);
+  --ws-dot-grid: rgba(32, 31, 29, 0.055);
+  --ws-accent: #ff4d00;
+  --ws-accent-subtle: rgba(255, 77, 0, 0.1);
+  --ws-danger: #c9311a;
+  --ws-danger-subtle: rgba(201, 49, 26, 0.1);
+  --ws-success: #2d6a4f;
+  --ws-warning: #b07219;
+  --ws-backdrop: rgba(32, 31, 29, 0.28);
+  --ws-shadow-popup: 0 6px 20px -4px rgba(32, 31, 29, 0.12), 0 1px 3px rgba(32, 31, 29, 0.06);
+  --ws-radius-sm: 2px;
+  --ws-radius-md: 4px;
+  --ws-ruler-size: 24px;
+  --ws-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ws-font-sans:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Helvetica Neue",
+    Arial, sans-serif;
+  --ws-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --ws-bg: #141413;
+    --ws-surface: #1b1b19;
+    --ws-surface-raised: #22221f;
+    --ws-ink: #e5e3db;
+    --ws-muted: #8d8a82;
+    --ws-label: rgba(229, 227, 219, 0.56);
+    --ws-rule: rgba(229, 227, 219, 0.12);
+    --ws-rule-strong: rgba(229, 227, 219, 0.24);
+    --ws-rule-tick: rgba(229, 227, 219, 0.16);
+    --ws-dot-grid: rgba(229, 227, 219, 0.05);
+    --ws-accent: #ff5a14;
+    --ws-accent-subtle: rgba(255, 90, 20, 0.14);
+    --ws-danger: #e5482e;
+    --ws-danger-subtle: rgba(229, 72, 46, 0.14);
+    --ws-success: #52b788;
+    --ws-warning: #d99b38;
+    --ws-backdrop: rgba(0, 0, 0, 0.56);
+    --ws-shadow-popup: 0 8px 28px -4px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.32);
+  }
+}
+
+:root[data-theme="dark"],
+.dark {
+  --ws-bg: #141413;
+  --ws-surface: #1b1b19;
+  --ws-surface-raised: #22221f;
+  --ws-ink: #e5e3db;
+  --ws-muted: #8d8a82;
+  --ws-label: rgba(229, 227, 219, 0.56);
+  --ws-rule: rgba(229, 227, 219, 0.12);
+  --ws-rule-strong: rgba(229, 227, 219, 0.24);
+  --ws-rule-tick: rgba(229, 227, 219, 0.16);
+  --ws-dot-grid: rgba(229, 227, 219, 0.05);
+  --ws-accent: #ff5a14;
+  --ws-accent-subtle: rgba(255, 90, 20, 0.14);
+  --ws-danger: #e5482e;
+  --ws-danger-subtle: rgba(229, 72, 46, 0.14);
+  --ws-success: #52b788;
+  --ws-warning: #d99b38;
+  --ws-backdrop: rgba(0, 0, 0, 0.56);
+  --ws-shadow-popup: 0 8px 28px -4px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.32);
+}
+
+@theme inline {
+  --color-ws-bg: var(--ws-bg);
+  --color-ws-surface: var(--ws-surface);
+  --color-ws-surface-raised: var(--ws-surface-raised);
+  --color-ws-ink: var(--ws-ink);
+  --color-ws-muted: var(--ws-muted);
+  --color-ws-label: var(--ws-label);
+  --color-ws-rule: var(--ws-rule);
+  --color-ws-rule-strong: var(--ws-rule-strong);
+  --color-ws-rule-tick: var(--ws-rule-tick);
+  --color-ws-accent: var(--ws-accent);
+  --color-ws-accent-subtle: var(--ws-accent-subtle);
+  --color-ws-danger: var(--ws-danger);
+  --color-ws-danger-subtle: var(--ws-danger-subtle);
+  --color-ws-success: var(--ws-success);
+  --color-ws-warning: var(--ws-warning);
+  --color-ws-backdrop: var(--ws-backdrop);
+  --radius-ws-sm: var(--ws-radius-sm);
+  --radius-ws-md: var(--ws-radius-md);
+  --font-ws-sans: var(--ws-font-sans);
+  --font-ws-mono: var(--ws-font-mono);
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "Wheel Shed industrial drafting Input primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/input.tsx",
+      "type": "registry:ui",
+      "content": "import { Input as InputPrimitive } from \"@base-ui/react/input\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst inputVariants = cva(\n  [\n    \"flex w-full rounded-ws-sm border border-ws-rule-tick bg-ws-bg text-ws-ink\",\n    \"placeholder:font-ws-mono placeholder:text-[11px] placeholder:tracking-[0.04em] placeholder:text-ws-label\",\n    \"outline-none transition-[border-color,background-color] duration-150 ease-[var(--ws-ease-out)]\",\n    \"hover:border-ws-rule-strong focus-visible:border-ws-accent\",\n    \"data-[invalid]:border-ws-danger\",\n    \"disabled:pointer-events-none disabled:opacity-45\",\n  ],\n  {\n    variants: {\n      size: {\n        sm: \"h-[26px] px-2 text-[12px]\",\n        md: \"h-[30px] px-2.5 text-[13px]\",\n        lg: \"h-[36px] px-3 text-[14px]\",\n      },\n      mono: {\n        true: \"font-ws-mono text-[12px] tabular-nums\",\n        false: \"font-ws-sans\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n      mono: false,\n    },\n  },\n);\n\nexport interface InputProps\n  extends Omit<InputPrimitive.Props, \"size\">,\n    VariantProps<typeof inputVariants> {}\n\nexport function Input({ className, size, mono, ...props }: InputProps) {\n  return (\n    <InputPrimitive\n      data-slot=\"input\"\n      className={cn(inputVariants({ size, mono }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { inputVariants };\n"
+    }
+  ]
+}

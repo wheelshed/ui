@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-card",
+  "type": "registry:ui",
+  "title": "Preview Card",
+  "description": "Wheel Shed industrial drafting Preview Card primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/preview-card.tsx",
+      "type": "registry:ui",
+      "content": "import { PreviewCard as PreviewCardPrimitive } from \"@base-ui/react/preview-card\";\nimport { cn } from \"@/lib/utils\";\n\nexport const PreviewCard = PreviewCardPrimitive.Root;\nexport const PreviewCardTrigger = PreviewCardPrimitive.Trigger;\n\nexport interface PreviewCardPopupProps extends PreviewCardPrimitive.Popup.Props {\n  side?: PreviewCardPrimitive.Positioner.Props[\"side\"];\n  align?: PreviewCardPrimitive.Positioner.Props[\"align\"];\n  sideOffset?: number;\n}\n\nexport function PreviewCardPopup({\n  className,\n  side = \"bottom\",\n  align = \"center\",\n  sideOffset = 8,\n  children,\n  ...props\n}: PreviewCardPopupProps) {\n  return (\n    <PreviewCardPrimitive.Portal>\n      <PreviewCardPrimitive.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        className=\"z-50 outline-none\"\n      >\n        <PreviewCardPrimitive.Popup\n          data-slot=\"preview-card-popup\"\n          className={cn(\n            \"w-[280px] origin-[var(--transform-origin)] rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-3.5 text-[13px] text-ws-ink shadow-[var(--ws-shadow-popup)] outline-none\",\n            \"transition-[transform,opacity] duration-150 ease-[var(--ws-ease-out)]\",\n            \"data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0\",\n            \"data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </PreviewCardPrimitive.Popup>\n      </PreviewCardPrimitive.Positioner>\n    </PreviewCardPrimitive.Portal>\n  );\n}\n"
+    }
+  ]
+}

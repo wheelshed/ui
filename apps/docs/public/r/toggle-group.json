@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "Toggle Group",
+  "description": "Wheel Shed industrial drafting Toggle Group primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toggle-group.tsx",
+      "type": "registry:ui",
+      "content": "import { ToggleGroup as ToggleGroupPrimitive } from \"@base-ui/react/toggle-group\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ToggleGroupProps extends ToggleGroupPrimitive.Props {\n  /** Join child toggles with shared 1px structural borders */\n  attached?: boolean;\n}\n\nexport function ToggleGroup({ className, attached = true, ...props }: ToggleGroupProps) {\n  return (\n    <ToggleGroupPrimitive\n      data-slot=\"toggle-group\"\n      className={cn(\n        \"inline-flex items-center\",\n        attached\n          ? \"[&>[data-slot=toggle]]:rounded-none [&>[data-slot=toggle]:first-child]:rounded-l-ws-sm [&>[data-slot=toggle]:last-child]:rounded-r-ws-sm [&>[data-slot=toggle]:not(:first-child)]:-ml-px [&>[data-slot=toggle]:hover]:z-10 [&>[data-slot=toggle]:focus-visible]:z-10\"\n          : \"gap-2\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

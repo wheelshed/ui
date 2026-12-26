@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Wheel Shed industrial drafting Switch primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/switch.tsx",
+      "type": "registry:ui",
+      "content": "import { Switch as SwitchPrimitive } from \"@base-ui/react/switch\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SwitchProps extends SwitchPrimitive.Root.Props {}\n\nexport function Switch({ className, ...props }: SwitchProps) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      className={cn(\n        \"group relative inline-flex h-[20px] w-[36px] shrink-0 cursor-pointer items-center rounded-ws-sm border border-ws-rule-tick bg-ws-surface p-[2px]\",\n        \"outline-none transition-[border-color,background-color] duration-180 ease-[var(--ws-ease-out)]\",\n        \"hover:border-ws-accent focus-visible:border-ws-accent\",\n        \"disabled:pointer-events-none disabled:opacity-40\",\n        className,\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className={cn(\n          \"pointer-events-none flex size-[14px] items-center justify-center rounded-[1px] border border-ws-rule-strong bg-ws-bg\",\n          \"transition-transform duration-180 ease-[var(--ws-ease-out)] translate-x-0 group-data-[checked]:translate-x-[16px]\",\n        )}\n      >\n        <span\n          aria-hidden=\"true\"\n          className=\"size-[4px] rounded-full bg-ws-muted opacity-40 transition-[background-color,opacity] duration-180 group-data-[checked]:bg-ws-accent group-data-[checked]:opacity-100\"\n        />\n      </SwitchPrimitive.Thumb>\n    </SwitchPrimitive.Root>\n  );\n}\n"
+    }
+  ]
+}

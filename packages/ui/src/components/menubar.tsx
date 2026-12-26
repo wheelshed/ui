@@ -1,0 +1,17 @@
+import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
+import { cn } from "../lib/cn";
+
+export interface MenubarProps extends MenubarPrimitive.Props {}
+
+export function Menubar({ className, ...props }: MenubarProps) {
+  return (
+    <MenubarPrimitive
+      data-slot="menubar"
+      className={cn(
+        "inline-flex items-center gap-1 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1",
+        className,
+      )}
+      {...props}
+    />
+  );
+}

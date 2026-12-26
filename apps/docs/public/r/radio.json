@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio",
+  "description": "Wheel Shed industrial drafting Radio primitive built on Base UI.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/radio.tsx",
+      "type": "registry:ui",
+      "content": "import { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface RadioProps extends RadioPrimitive.Root.Props {}\n\nexport function Radio({ className, ...props }: RadioProps) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio\"\n      className={cn(\n        \"inline-flex size-[16px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-ws-rule-strong bg-ws-bg\",\n        \"outline-none transition-[transform,border-color] duration-150 ease-[var(--ws-ease-out)]\",\n        \"hover:border-ws-accent focus-visible:border-ws-accent\",\n        \"data-[checked]:border-ws-ink\",\n        \"active:scale-[0.94] disabled:pointer-events-none disabled:opacity-40\",\n        className,\n      )}\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        data-slot=\"radio-indicator\"\n        className=\"size-[6px] rounded-full bg-ws-accent transition-transform duration-150 ease-[var(--ws-ease-out)] data-[starting-style]:scale-50 data-[ending-style]:scale-50\"\n      />\n    </RadioPrimitive.Root>\n  );\n}\n"
+    }
+  ]
+}

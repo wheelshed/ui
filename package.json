@@ -1,0 +1,24 @@
+{
+  "name": "wheelshed-ui-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:ui": "pnpm --filter @wheelshed/ui build",
+    "build:registry": "tsx scripts/build-registry.ts && tsx scripts/build-llms.ts",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "tsx": "^4.21.0",
+    "turbo": "^2.11.17",
+    "typescript": "^5.9.0"
+  }
+}
