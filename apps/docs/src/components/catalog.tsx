@@ -182,7 +182,7 @@ export function ComponentCatalog({ query }: { query: string }) {
   const [sliderVal, setSliderVal] = useState(48);
 
   const handleCopy = (slug: string) => {
-    const cmd = `npx shadcn@latest add https://ui.wheelshed.dev/r/${slug}.json`;
+    const cmd = `npx shadcn@latest add https://wheelshed.github.io/ui/r/${slug}.json`;
     navigator.clipboard?.writeText(cmd).catch(() => {});
     toast.add({
       title: `Copied ${slug}`,

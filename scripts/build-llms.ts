@@ -30,7 +30,7 @@ const llmsTxt = `# Wheel Shed UI (@wheelshed/ui)
 
 ## Installation
 - npm package: \`pnpm add @wheelshed/ui @base-ui/react\`
-- Registry copy-paste: \`npx shadcn@latest add https://ui.wheelshed.dev/r/{name}.json\`
+- Registry copy-paste: \`npx shadcn@latest add https://wheelshed.github.io/ui/r/{name}.json\`
 
 ## Components (${uiItems.length})
 ${uiItems.map((item) => `- \`${item.name}\` (\`@wheelshed/ui/${item.name}\`) — ${item.description}`).join("\n")}

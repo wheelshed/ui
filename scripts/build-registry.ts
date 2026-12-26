@@ -131,7 +131,7 @@ fs.writeFileSync(path.join(OUT_DIR, "utils.json"), `${JSON.stringify(utilsItem, 
 const indexDoc = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "wheelshed-ui",
-  homepage: "https://wheelshed.github.io/",
+  homepage: "https://wheelshed.github.io/ui/",
   items: items.map(({ $schema: _s, files: _f, ...meta }) => meta),
 };
 fs.writeFileSync(path.join(OUT_DIR, "index.json"), `${JSON.stringify(indexDoc, null, 2)}\n`);

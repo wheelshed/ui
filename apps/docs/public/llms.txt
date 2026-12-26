@@ -11,7 +11,7 @@
 
 ## Installation
 - npm package: `pnpm add @wheelshed/ui @base-ui/react`
-- Registry copy-paste: `npx shadcn@latest add https://ui.wheelshed.dev/r/{name}.json`
+- Registry copy-paste: `npx shadcn@latest add https://wheelshed.github.io/ui/r/{name}.json`
 
 ## Components (43)
 - `accordion` (`@wheelshed/ui/accordion`) — Wheel Shed industrial drafting Accordion primitive built on Base UI.

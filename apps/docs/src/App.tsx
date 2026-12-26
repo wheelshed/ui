@@ -98,10 +98,10 @@ function DocsShell() {
           <Button variant="solid" render={<a href="#catalog" className="no-underline" />}>
             Browse Primitives
           </Button>
-          <Button variant="default" render={<a href="/llms.txt" className="no-underline" />}>
+          <Button variant="default" render={<a href="./llms.txt" className="no-underline" />}>
             llms.txt ↗
           </Button>
-          <Button variant="default" render={<a href="/r/index.json" className="no-underline" />}>
+          <Button variant="default" render={<a href="./r/index.json" className="no-underline" />}>
             registry.json ↗
           </Button>
         </div>
@@ -141,11 +141,11 @@ function DocsShell() {
       <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 font-ws-mono text-[11px] uppercase tracking-[0.08em] text-ws-label">
         <span>WHEEL SHED UI · REINVENING WHEELS FOR FUN</span>
         <div className="flex items-center gap-4">
-          <a href="/SKILL.md" className="text-ws-label no-underline hover:text-ws-ink">
+          <a href="./SKILL.md" className="text-ws-label no-underline hover:text-ws-ink">
             SKILL.md
           </a>
           <a
-            href="https://github.com/wheelshed"
+            href="https://github.com/wheelshed/ui"
             rel="noopener noreferrer"
             className="text-ws-label no-underline hover:text-ws-ink"
           >
