@@ -9,7 +9,9 @@
       "!**/dist",
       "!**/out",
       "!**/.source",
-      "!**/public/r"
+      "!**/public/r",
+      "!**/generated",
+      "!**/public"
     ]
   },
   "formatter": {

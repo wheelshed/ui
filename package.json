@@ -9,7 +9,7 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "build:ui": "pnpm --filter @wheelshed/ui build",
-    "build:registry": "tsx scripts/build-registry.ts && tsx scripts/build-llms.ts",
+    "build:registry": "tsx scripts/build-registry.ts && tsx scripts/build-llms.ts && tsx scripts/build-docs-sources.ts",
     "typecheck": "turbo run typecheck",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
