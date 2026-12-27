@@ -14,12 +14,20 @@ export async function localizeExample(source: string, locale: "en" | "zh") {
   const replace = (node: ts.Node, text: string) =>
     edits.push({ start: node.getStart(file), end: node.end, text });
   function visit(node: ts.Node) {
-    if (
-      ts.isParameter(node) &&
-      ts.isObjectBindingPattern(node.name) &&
-      node.name.elements.length === 1 &&
-      node.name.elements[0]!.name.getText(file) === "zh"
-    ) {
+    if (ts.isParameter(node) && ts.isObjectBindingPattern(node.name)) {
+      // Examples can expose reusable props before the optional docs-only locale.
+      const { elements } = node.name;
+      const last = elements.at(-1);
+      if (last?.name.getText(file) === "zh") {
+        const previous = elements.at(-2);
+        if (!previous) {
+          replace(node, "");
+          return;
+        }
+        edits.push({ start: previous.end, end: last.end, text: "" });
+      }
+    }
+    if (ts.isPropertySignature(node) && node.name.getText(file) === "zh") {
       replace(node, "");
       return;
     }

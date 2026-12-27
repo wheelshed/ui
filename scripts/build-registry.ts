@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import postcss, { type Container } from "postcss";
 import ts from "typescript";
+import { BLOCKS, blockId } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
+import { localizeExample } from "./localize-example.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const src = path.join(root, "packages/ui/src");
@@ -13,10 +15,10 @@ const url = (name: string) => new URL(`${name}.json`, base).href;
 const read = (file: string) => fs.readFileSync(path.join(src, file), "utf8");
 const schema = "https://ui.shadcn.com/schema/registry-item.json";
 
-type FileType = "registry:lib" | "registry:ui";
+type FileType = "registry:component" | "registry:lib" | "registry:ui";
 interface Item {
   name: string;
-  type: FileType | "registry:style";
+  type: FileType | "registry:style" | "registry:block";
   title: string;
   description: string;
   files?: { path: string; type: FileType; content: string }[];
@@ -118,7 +120,42 @@ const components = CATALOG.map(({ slug: name, title, description }): Item => {
 fs.mkdirSync(out, { recursive: true });
 const write = (name: string, data: unknown) =>
   fs.writeFileSync(path.join(out, `${name}.json`), `${JSON.stringify(data, null, 2)}\n`);
-const items = [tokens, utils, ...components];
+const blocks: Item[] = [];
+for (const { slug, title, description } of BLOCKS) {
+  const source = fs.readFileSync(path.join(root, "apps/docs/src/blocks", `${slug}.tsx`), "utf8");
+  for (const locale of ["en", "zh"] as const) {
+    const name = blockId(slug, locale);
+    const localized = await localizeExample(source, locale);
+    const deps = new Set<string>();
+    const registry = new Set<string>();
+    for (const { fileName } of ts.preProcessFile(localized, true, true).importedFiles) {
+      if (fileName.startsWith("@wheelshed/ui/")) {
+        const component = path.basename(fileName);
+        if (!paths.has(component)) throw new Error(`Missing block dependency ${fileName}`);
+        registry.add(component);
+      } else if (fileName !== "react" && fileName !== "react-dom") {
+        if (!pkg.dependencies[fileName]) throw new Error(`Unknown block import ${fileName}`);
+        deps.add(fileName);
+      }
+    }
+    blocks.push({
+      name,
+      type: "registry:block",
+      title: title[locale],
+      description: description[locale],
+      dependencies: [...deps].sort(),
+      registryDependencies: [...registry].sort().map(url),
+      files: [
+        {
+          path: `components/${name}.tsx`,
+          type: "registry:component",
+          content: localized.replaceAll("@wheelshed/ui/", "@/components/ui/"),
+        },
+      ],
+    });
+  }
+}
+const items = [tokens, utils, ...components, ...blocks];
 for (const item of items) write(item.name, { $schema: schema, ...item });
 const index = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -145,4 +182,6 @@ fs.writeFileSync(
   path.join(generated, "icon-sources.json"),
   `${JSON.stringify([...providers].sort(), null, 2)}\n`,
 );
-console.log(`Built ${components.length} components, theme and utilities`);
+console.log(
+  `Built ${components.length} components, ${BLOCKS.length} bilingual blocks, theme and utilities`,
+);

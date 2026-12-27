@@ -13,16 +13,18 @@ export function Install({
   options,
   primary,
   inGuide = false,
+  block = false,
 }: {
   locale: Locale;
   source: string;
   options: InstallOptions;
   primary: string;
   inGuide?: boolean;
+  block?: boolean;
 }) {
   const zh = locale === "zh";
   const { manager, setManager, method, setMethod, add } = options;
-  const info = commands(source, options, primary);
+  const info = commands(source, options, primary, block);
   const labels = {
     cli: "shadcn CLI",
     package: zh ? "整包" : "Package",
@@ -62,9 +64,13 @@ export function Install({
       </div>
       <TabsPanel value="cli">
         <p className="note mb-4">
-          {zh
-            ? "在已初始化 shadcn 的项目中添加本页示例和样式所需的依赖。"
-            : "Run in your shadcn project to add these components and their styles."}{" "}
+          {block
+            ? zh
+              ? "通过 shadcn 一次添加示例、依赖组件和样式。"
+              : "Install the block, its components and styles in your shadcn project."
+            : zh
+              ? "在已初始化 shadcn 的项目中添加本页示例和样式所需的依赖。"
+              : "Run in your shadcn project to add these components and their styles."}{" "}
           {!inGuide && (
             <a className="text-link" href={guideHref("installation")}>
               {zh ? "环境配置" : "Project setup"}

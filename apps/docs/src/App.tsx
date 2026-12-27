@@ -8,6 +8,7 @@ import { PAGES, resolveRoute } from "./docs/registry";
 const Home = lazy(() => import("./components/home"));
 const Catalog = lazy(() => import("./components/gallery"));
 const Bench = lazy(() => import("./components/bench"));
+const Blocks = lazy(() => import("./components/blocks"));
 const Docs = lazy(() => import("./components/doc-views"));
 
 export function App() {
@@ -30,6 +31,7 @@ export function App() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = zh ? "zh-CN" : "en";
     const page =
+      route.block?.title[locale] ??
       PAGES.find((p) => p.href === href)?.title[locale] ??
       (href === "#/bench"
         ? zh
@@ -45,7 +47,7 @@ export function App() {
       : zh
         ? "Wheel Shed UI · 基于 Base UI 的 React 组件库"
         : "Wheel Shed UI · React components built on Base UI";
-  }, [theme, locale, href, zh]);
+  }, [theme, locale, href, zh, route.block]);
   useEffect(() => {
     function changeRoute() {
       setSearching(false);
@@ -107,6 +109,8 @@ export function App() {
           <Home locale={locale} />
         ) : href === "#/components" ? (
           <Catalog locale={locale} />
+        ) : route.block ? (
+          <Blocks key={route.block.slug} block={route.block} locale={locale} />
         ) : href === "#/bench" ? (
           <Bench locale={locale} />
         ) : (

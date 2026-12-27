@@ -1,3 +1,4 @@
+import { BLOCKS, blockHref } from "./blocks";
 import { CATALOG, type Entry, GROUPS } from "./catalog";
 import { REPO } from "./distribution";
 import type { BiText, Locale } from "./i18n";
@@ -14,6 +15,7 @@ export const GUIDES = [
 export const NAV = [
   { slug: "docs", href: "#/docs/introduction", title: { en: "Docs", zh: "文档" } },
   { slug: "components", href: "#/components", title: { en: "Components", zh: "组件" } },
+  { slug: "blocks", href: "#/blocks", title: { en: "Blocks", zh: "组合示例" } },
   { slug: "bench", href: "#/bench", title: { en: "Workbench", zh: "工作台" } },
 ] as const;
 
@@ -42,6 +44,7 @@ export function resolveRoute(hash: string) {
   return {
     href,
     section: new URLSearchParams(section).get("section"),
+    block: href === "#/blocks" ? BLOCKS[0] : BLOCKS.find(({ slug }) => blockHref(slug) === href),
     component: CATALOG.find(({ slug }) => componentHref(slug) === href),
     guide: GUIDES.find(({ slug }) => guideHref(slug) === href),
   };
@@ -76,6 +79,18 @@ const SEARCH: SearchResult[] = [
     title,
     section: intro,
     keywords: [slug],
+  })),
+  ...BLOCKS.map(({ slug, title, description }) => ({
+    href: blockHref(slug),
+    title,
+    section: { en: "Blocks", zh: "组合示例" },
+    keywords: [
+      slug,
+      title.zh,
+      description.zh,
+      description.en,
+      slug === "grid-paper" ? "SVG" : "CSV",
+    ],
   })),
   ...CATALOG.map((doc) => ({
     href: componentHref(doc.slug),

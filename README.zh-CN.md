@@ -2,7 +2,7 @@
 
 面向工具类应用的 React 组件库，基于 [Base UI](https://base-ui.com/react) 和 [Tailwind CSS v4](https://tailwindcss.com/) 构建。
 
-[文档](https://wheelshed.github.io/ui/#/docs/introduction) · [51 个组件](https://wheelshed.github.io/ui/#/components) · [等宽曲线工作台](https://wheelshed.github.io/ui/#/bench) · [English](README.md)
+[文档](https://wheelshed.github.io/ui/#/docs/introduction) · [51 个组件](https://wheelshed.github.io/ui/#/components) · [组合示例](https://wheelshed.github.io/ui/#/blocks) · [等宽曲线工作台](https://wheelshed.github.io/ui/#/bench) · [English](README.md)
 
 [![Wheel Shed UI 首页与交互示例](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
 
@@ -34,6 +34,23 @@ export function ProjectsLink() {
       项目列表
     </Button>
   );
+}
+```
+
+## 添加组合示例
+
+[文件表格](https://wheelshed.github.io/ui/#/blocks/file-table)支持搜索、排序、多选和 CSV 导出。[制图纸](https://wheelshed.github.io/ui/#/blocks/grid-paper)可以设置纸张、间距和方向，下载带实际尺寸的 SVG。下面两条命令可以分别安装中文版本及对应依赖。
+
+```sh
+npx shadcn@latest add https://wheelshed.github.io/ui/r/file-table-zh.json
+npx shadcn@latest add https://wheelshed.github.io/ui/r/grid-paper-zh.json
+```
+
+```tsx
+import FileTable from "@/components/file-table-zh";
+
+export function Drawings() {
+  return <FileTable files={[{ id: "01", name: "装配图.pdf", bytes: 242000, revision: "A.01" }]} />;
 }
 ```
 

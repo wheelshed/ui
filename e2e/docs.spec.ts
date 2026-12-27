@@ -142,6 +142,8 @@ for (const [width, locale, colorScheme] of [
         "#/",
         "#/components",
         "#/bench",
+        "#/blocks/file-table",
+        "#/blocks/grid-paper",
         "#/docs/installation",
         "#/docs/styling",
         "#/docs/composition",

@@ -20,6 +20,10 @@ Open the local Vite URL with the `/ui/` prefix. The dev server watches component
 4. Add a regression test for interactions or markup you changed. Include loading, disabled and error states where applicable.
 5. Run `pnpm build:registry` and commit the resulting files in `apps/docs/public` and `apps/docs/src/generated` alongside the implementation.
 
+## Add a block
+
+Keep each block self-contained under `apps/docs/src/blocks`. Use a default export with an optional props object. Put the docs-only `zh` flag last so it can be removed from the localized source. Register the block and a usage example in `apps/docs/src/docs/blocks.ts`. The registry generator reads UI imports from the source and publishes separate English and Chinese items. Cover the user workflow in `e2e/blocks.spec.ts`, including the content of any downloads.
+
 ## Verify a change
 
 ```sh

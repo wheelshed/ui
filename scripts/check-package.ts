@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import { BLOCKS, blockId, blockUsage } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
 import { reference } from "../apps/docs/src/docs/reference";
 import { EXAMPLES } from "../apps/docs/src/docs/registry";
@@ -39,7 +40,9 @@ for (const file of shipped) assert.doesNotMatch(file, /(__tests__|\.test\.|\.env
 const all = JSON.parse(read(path.join(registry, "index.json"))).items as { name: string }[];
 const names = new Set(all.map((item) => item.name));
 const slugs = CATALOG.map((item) => item.slug);
-assert.deepEqual(names, new Set([...slugs, "tokens", "utils"]));
+const blockIds = BLOCKS.flatMap(({ slug }) => [blockId(slug, "en"), blockId(slug, "zh")]);
+assert.deepEqual(names, new Set([...slugs, ...blockIds, "tokens", "utils"]));
+assert.equal(names.size, all.length);
 assert.deepEqual(new Set(Object.keys(reference)), new Set(slugs));
 const ids = slugs.flatMap((slug) => [
   slug,
@@ -90,15 +93,24 @@ try {
       write(file.path, file.content);
     }
   }
-  for (const id of ids) {
-    const source = read(path.join(examples, `${id}.tsx`));
+  for (const { slug } of BLOCKS) {
+    for (const locale of ["en", "zh"] as const) {
+      write(`usage/${locale}/${slug}.tsx`, blockUsage(slug, locale));
+    }
+  }
+  for (const id of [...ids, ...BLOCKS.map((block) => block.slug)]) {
+    const isBlock = blockIds.includes(id);
+    const source = read(path.join(docs, "src", isBlock ? "blocks" : "examples", `${id}.tsx`));
     for (const locale of ["en", "zh"] as const) {
       const localized = await localizeExample(source, locale);
       write(`package/${locale}/${id}.tsx`, localized);
-      write(
-        `registry/${locale}/${id}.tsx`,
-        localized.replaceAll("@wheelshed/ui/", "@/components/ui/"),
-      );
+      const local = localized.replaceAll("@wheelshed/ui/", "@/components/ui/");
+      if (isBlock) {
+        const name = blockId(id, locale);
+        assert.equal(read(path.join(dir, "components", `${name}.tsx`)), local);
+      } else {
+        write(`registry/${locale}/${id}.tsx`, local);
+      }
     }
   }
   const program = ts.createProgram(files, {
@@ -123,7 +135,7 @@ try {
       }),
     );
   console.log(
-    `Verified ${pkg.name}@${pkg.version} (${pack.size} bytes), ${slugs.length} components and ${ids.length} examples in both languages and install modes.`,
+    `Verified ${pkg.name}@${pkg.version} (${pack.size} bytes), ${slugs.length} components, ${ids.length} examples and ${BLOCKS.length} blocks in both languages and install modes.`,
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

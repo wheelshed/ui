@@ -29,10 +29,10 @@ export function useInstall() {
 
 export type InstallOptions = ReturnType<typeof useInstall>;
 
-export function commands(source: string, options: InstallOptions, primary: string) {
-  const deps = [...new Set([primary, ...exampleDeps(source)])];
+export function commands(source: string, options: InstallOptions, primary: string, block = false) {
+  const deps = block ? [primary] : [...new Set([primary, ...exampleDeps(source)])];
   const icons = source.includes('from "lucide-react"');
-  const addIcons = icons && !deps.some((id) => iconSources.includes(id));
+  const addIcons = !block && icons && !deps.some((id) => iconSources.includes(id));
   return {
     deps,
     icons,

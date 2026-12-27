@@ -8,6 +8,11 @@
 - To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.
 - Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.
 
+## Blocks
+
+- [File table](https://wheelshed.github.io/ui/r/file-table.json) — Filter project files and sort by name or size. Export selected rows to CSV, or leave them unchecked to export all visible files. Default import from `@/components/file-table`. For Chinese, install `file-table-zh.json` instead.
+- [Grid paper](https://wheelshed.github.io/ui/r/grid-paper.json) — Create a printable sheet with a grid, dots or ruled lines. Print the SVG at 100% to preserve the spacing in millimeters. Default import from `@/components/grid-paper`. For Chinese, install `grid-paper-zh.json` instead.
+
 ## Components
 
 - [Button](https://wheelshed.github.io/ui/r/button.json) — Trigger an action, submit a form or follow a link. Import from `@wheelshed/ui/button`.

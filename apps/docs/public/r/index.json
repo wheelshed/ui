@@ -994,6 +994,96 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "file-table",
+      "type": "registry:block",
+      "title": "File table",
+      "description": "Filter project files and sort by name or size. Export selected rows to CSV, or leave them unchecked to export all visible files.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/button.json",
+        "https://wheelshed.github.io/ui/r/checkbox.json",
+        "https://wheelshed.github.io/ui/r/input.json",
+        "https://wheelshed.github.io/ui/r/select.json",
+        "https://wheelshed.github.io/ui/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "components/file-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-table-zh",
+      "type": "registry:block",
+      "title": "文件表格",
+      "description": "按名称搜索、按格式筛选或按大小排序。勾选文件后导出选中的行，未勾选时导出所有可见文件。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/button.json",
+        "https://wheelshed.github.io/ui/r/checkbox.json",
+        "https://wheelshed.github.io/ui/r/input.json",
+        "https://wheelshed.github.io/ui/r/select.json",
+        "https://wheelshed.github.io/ui/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "components/file-table-zh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "grid-paper",
+      "type": "registry:block",
+      "title": "Grid paper",
+      "description": "Create a printable sheet with a grid, dots or ruled lines. Print the SVG at 100% to preserve the spacing in millimeters.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/button.json",
+        "https://wheelshed.github.io/ui/r/select.json",
+        "https://wheelshed.github.io/ui/r/slider.json",
+        "https://wheelshed.github.io/ui/r/switch.json",
+        "https://wheelshed.github.io/ui/r/toggle.json",
+        "https://wheelshed.github.io/ui/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/grid-paper.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "grid-paper-zh",
+      "type": "registry:block",
+      "title": "制图纸",
+      "description": "设置方格、点阵或横线，下载可打印的 SVG。打印时将缩放比例设为 100%，保留实际的毫米间距。",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/button.json",
+        "https://wheelshed.github.io/ui/r/select.json",
+        "https://wheelshed.github.io/ui/r/slider.json",
+        "https://wheelshed.github.io/ui/r/switch.json",
+        "https://wheelshed.github.io/ui/r/toggle.json",
+        "https://wheelshed.github.io/ui/r/toggle-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/grid-paper-zh.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

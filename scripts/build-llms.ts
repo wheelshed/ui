@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { BLOCKS } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
 import { PACKAGE_SPEC, SITE } from "../apps/docs/src/docs/distribution";
 
@@ -15,6 +16,13 @@ const lines = [
   `- Install with \`pnpm add ${PACKAGE_SPEC}\`. Import \`tailwindcss\` then \`@wheelshed/ui/styles.css\` in your global CSS.`,
   "- To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.",
   "- Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.",
+  "",
+  "## Blocks",
+  "",
+  ...BLOCKS.map(
+    ({ slug, title, description }) =>
+      `- [${title.en}](${home}r/${slug}.json) — ${description.en} Default import from \`@/components/${slug}\`. For Chinese, install \`${slug}-zh.json\` instead.`,
+  ),
   "",
   "## Components",
   "",

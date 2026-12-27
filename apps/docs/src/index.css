@@ -794,3 +794,16 @@
     flex-wrap: wrap;
   }
 }
+
+.block-page {
+  max-width: 62rem;
+}
+.block-page .demo-preview {
+  padding: clamp(0.5rem, 3.4vw, 2.5rem);
+}
+.block-page .note {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ws-muted);
+  overflow-wrap: anywhere;
+}

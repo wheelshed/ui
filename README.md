@@ -2,7 +2,7 @@
 
 React components for building tools. Built with [Base UI](https://base-ui.com/react) and [Tailwind CSS v4](https://tailwindcss.com/).
 
-[Documentation](https://wheelshed.github.io/ui/#/docs/introduction) · [51 components](https://wheelshed.github.io/ui/#/components) · [Workbench](https://wheelshed.github.io/ui/#/bench) · [简体中文](README.zh-CN.md)
+[Documentation](https://wheelshed.github.io/ui/#/docs/introduction) · [51 components](https://wheelshed.github.io/ui/#/components) · [Blocks](https://wheelshed.github.io/ui/#/blocks) · [Workbench](https://wheelshed.github.io/ui/#/bench) · [简体中文](README.zh-CN.md)
 
 [![Wheel Shed UI showing the constant-width drawing and live component examples](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
 
@@ -34,6 +34,23 @@ export function ProjectsLink() {
       Projects
     </Button>
   );
+}
+```
+
+## Add a block
+
+Use the [file table](https://wheelshed.github.io/ui/#/blocks/file-table) to search, sort and export rows to CSV. The [grid paper editor](https://wheelshed.github.io/ui/#/blocks/grid-paper) creates printable SVGs with millimeter spacing. Each command adds a complete block with its UI dependencies.
+
+```sh
+npx shadcn@latest add https://wheelshed.github.io/ui/r/file-table.json
+npx shadcn@latest add https://wheelshed.github.io/ui/r/grid-paper.json
+```
+
+```tsx
+import FileTable from "@/components/file-table";
+
+export function Drawings() {
+  return <FileTable files={[{ id: "01", name: "Assembly.pdf", bytes: 242000, revision: "A.01" }]} />;
 }
 ```
 
