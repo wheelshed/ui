@@ -2,8 +2,10 @@ import { TooltipProvider } from "@wheelshed/ui/tooltip";
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { CommandSearch } from "./components/command-search";
 import { Header } from "./components/navigation";
+import { benchHref, catalogHref, homeHref } from "./docs/distribution";
 import { usePreference } from "./docs/i18n";
-import { PAGES, resolveRoute } from "./docs/registry";
+import { resolveRoute } from "./docs/registry";
+import { currentAddress, listenForRoutes, updateHead } from "./docs/router";
 
 const Home = lazy(() => import("./components/home"));
 const Catalog = lazy(() => import("./components/gallery"));
@@ -22,36 +24,20 @@ export function App() {
     ["light", "dark"] as const,
     matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
   );
-  const [hash, setHash] = useState(location.hash);
+  const [address, setAddress] = useState(currentAddress);
   const [searching, setSearching] = useState(false);
-  const route = resolveRoute(hash);
+  const route = resolveRoute(address);
   const { href } = route;
   const zh = locale === "zh";
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = zh ? "zh-CN" : "en";
-    const page =
-      route.block?.title[locale] ??
-      PAGES.find((p) => p.href === href)?.title[locale] ??
-      (href === "#/bench"
-        ? zh
-          ? "工作台"
-          : "Workbench"
-        : href === "#/components"
-          ? zh
-            ? "组件"
-            : "Components"
-          : null);
-    document.title = page
-      ? `${page} – Wheel Shed UI`
-      : zh
-        ? "Wheel Shed UI · 基于 Base UI 的 React 组件库"
-        : "Wheel Shed UI · React components built on Base UI";
-  }, [theme, locale, href, zh, route.block]);
+    updateHead(href, locale);
+  }, [theme, locale, href, zh]);
   useEffect(() => {
     function changeRoute() {
       setSearching(false);
-      setHash(location.hash);
+      setAddress(currentAddress());
     }
     function onKey(event: KeyboardEvent) {
       if (event.isComposing || event.repeat) return;
@@ -69,10 +55,10 @@ export function App() {
         setSearching((current) => !current);
       }
     }
-    window.addEventListener("hashchange", changeRoute);
+    const unlisten = listenForRoutes(changeRoute);
     window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("hashchange", changeRoute);
+      unlisten();
       window.removeEventListener("keydown", onKey);
     };
   }, []);
@@ -105,13 +91,13 @@ export function App() {
           </div>
         }
       >
-        {href === "#/" ? (
+        {href === homeHref ? (
           <Home locale={locale} />
-        ) : href === "#/components" ? (
+        ) : href === catalogHref ? (
           <Catalog locale={locale} />
         ) : route.block ? (
           <Blocks key={route.block.slug} block={route.block} locale={locale} />
-        ) : href === "#/bench" ? (
+        ) : href === benchHref ? (
           <Bench locale={locale} />
         ) : (
           <Docs locale={locale} route={route} />

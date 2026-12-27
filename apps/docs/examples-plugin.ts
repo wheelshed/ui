@@ -2,10 +2,11 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { tsImport } from "tsx/esm/api";
 import type { Plugin } from "vite";
 import { createProjectBuilder } from "../../scripts/example-project.ts";
 import { localizeExample } from "../../scripts/localize-example.ts";
-import { projectPath } from "./src/docs/distribution";
+import { projectPath } from "./src/docs/distribution.ts";
 import type { BiText } from "./src/docs/i18n";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -34,6 +35,12 @@ export function examplesPlugin(): Plugin {
     },
     async writeBundle({ dir }) {
       if (!dir || !examples.size) return;
+      // Native Vite config loading can strip TypeScript but cannot parse JSX.
+      const { writePages }: typeof import("./static-pages.tsx") = await tsImport(
+        "./static-pages.tsx",
+        import.meta.url,
+      );
+      await writePages(dir, examples);
       for (const locale of ["en", "zh"] as const) {
         for (const local of [true, false]) {
           const dest = path.dirname(path.join(dir, projectPath("example", locale, local)));

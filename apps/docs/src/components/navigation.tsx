@@ -4,7 +4,7 @@ import { Kbd } from "@wheelshed/ui/kbd";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@wheelshed/ui/tooltip";
 import { ArrowUpRight, Menu, Moon, Search, Sun } from "lucide-react";
 import { type ReactElement, useEffect, useRef, useState } from "react";
-import { RELEASE } from "../docs/distribution";
+import { homeHref, RELEASE } from "../docs/distribution";
 import type { Locale } from "../docs/i18n";
 import { componentHref, GUIDES, guideHref, NAV, REPO, SECTIONS } from "../docs/registry";
 
@@ -64,7 +64,7 @@ export function Sidebar({ href, locale, onNavigate }: NavProps & { onNavigate?: 
 
 function Logo() {
   return (
-    <a href="#/" className="brand ws-focus" aria-label="Wheel Shed UI">
+    <a href={homeHref} className="brand ws-focus" aria-label="Wheel Shed UI">
       <svg viewBox="4 4 56 56" width="29" height="29" aria-hidden="true" fill="currentColor">
         <path
           fillRule="evenodd"
@@ -89,7 +89,8 @@ export function Hint({ label, children }: { label: string; children: ReactElemen
 }
 
 function NavLinks({ locale, href }: NavProps) {
-  const current = href.startsWith("#/docs/components/") ? "components" : href.split("/")[1];
+  const path = href.slice(homeHref.length);
+  const current = path.startsWith("docs/components/") ? "components" : path.split("/")[0];
   return (
     <>
       {NAV.map((item) => (

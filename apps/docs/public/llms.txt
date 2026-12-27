@@ -8,6 +8,8 @@
 - To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.
 - Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.
 
+- [Complete Markdown reference](https://wheelshed.github.io/ui/llms-full.txt). Each component also has an English `index.md` and a Chinese `zh.md` at its documentation URL.
+
 ## Blocks
 
 - [File table](https://wheelshed.github.io/ui/r/file-table.json) — Filter project files and sort by name or size. Export selected rows to CSV, or leave them unchecked to export all visible files. Default import from `@/components/file-table`. For Chinese, install `file-table-zh.json` instead.
@@ -15,54 +17,54 @@
 
 ## Components
 
-- [Button](https://wheelshed.github.io/ui/r/button.json) — Trigger an action, submit a form or follow a link. Import from `@wheelshed/ui/button`.
-- [Toggle](https://wheelshed.github.io/ui/r/toggle.json) — Turn a single option on or off and keep its state visible. Import from `@wheelshed/ui/toggle`.
-- [Toggle Group](https://wheelshed.github.io/ui/r/toggle-group.json) — Choose one or more modes from a row of buttons. Import from `@wheelshed/ui/toggle-group`.
-- [Toolbar](https://wheelshed.github.io/ui/r/toolbar.json) — Group related actions into one tab stop with arrow key navigation. Import from `@wheelshed/ui/toolbar`.
-- [Field](https://wheelshed.github.io/ui/r/field.json) — Connect a control to its label, hint and validation message. Import from `@wheelshed/ui/field`.
-- [Fieldset](https://wheelshed.github.io/ui/r/fieldset.json) — Give related controls a shared, accessible name. Import from `@wheelshed/ui/fieldset`.
-- [Form](https://wheelshed.github.io/ui/r/form.json) — Validate named fields together and handle the submitted values. Import from `@wheelshed/ui/form`.
-- [Input](https://wheelshed.github.io/ui/r/input.json) — Collect a single line of text with native input types and validation. Import from `@wheelshed/ui/input`.
-- [Number Field](https://wheelshed.github.io/ui/r/number-field.json) — Type a number, drag its label or adjust the value in steps. Import from `@wheelshed/ui/number-field`.
-- [OTP Field](https://wheelshed.github.io/ui/r/otp-field.json) — Enter or paste a one-time code across a row of inputs. Import from `@wheelshed/ui/otp-field`.
-- [Password Field](https://wheelshed.github.io/ui/r/password-field.json) — Let people check a password before they submit it. Import from `@wheelshed/ui/password-field`.
-- [Textarea](https://wheelshed.github.io/ui/r/textarea.json) — Edit multiple lines of plain text inside or outside a field. Import from `@wheelshed/ui/textarea`.
-- [Autocomplete](https://wheelshed.github.io/ui/r/autocomplete.json) — Suggest matches as people type while allowing a custom value. Import from `@wheelshed/ui/autocomplete`.
-- [Checkbox](https://wheelshed.github.io/ui/r/checkbox.json) — Select an option independently or show a partial selection. Import from `@wheelshed/ui/checkbox`.
-- [Checkbox Group](https://wheelshed.github.io/ui/r/checkbox-group.json) — Manage multiple checkboxes as one list of selected values. Import from `@wheelshed/ui/checkbox-group`.
-- [Combobox](https://wheelshed.github.io/ui/r/combobox.json) — Search a list and choose one or more matching options. Import from `@wheelshed/ui/combobox`.
-- [Listbox](https://wheelshed.github.io/ui/r/listbox.json) — Keep the options visible while people make a selection. Import from `@wheelshed/ui/listbox`.
-- [Radio](https://wheelshed.github.io/ui/r/radio.json) — Represent one option inside a radio group. Import from `@wheelshed/ui/radio`.
-- [Radio Group](https://wheelshed.github.io/ui/r/radio-group.json) — Choose exactly one option from a visible set. Import from `@wheelshed/ui/radio-group`.
-- [Select](https://wheelshed.github.io/ui/r/select.json) — Choose from a fixed set of options in a popup. Import from `@wheelshed/ui/select`.
-- [Slider](https://wheelshed.github.io/ui/r/slider.json) — Adjust a value or a range by dragging or using the arrow keys. Import from `@wheelshed/ui/slider`.
-- [Switch](https://wheelshed.github.io/ui/r/switch.json) — Change a setting that takes effect immediately. Import from `@wheelshed/ui/switch`.
-- [Alert Dialog](https://wheelshed.github.io/ui/r/alert-dialog.json) — Ask for confirmation before a consequential action. Import from `@wheelshed/ui/alert-dialog`.
-- [Context Menu](https://wheelshed.github.io/ui/r/context-menu.json) — Offer actions for an item on right-click or long press. Import from `@wheelshed/ui/context-menu`.
-- [Dialog](https://wheelshed.github.io/ui/r/dialog.json) — Keep focus on a short task without leaving the current page. Import from `@wheelshed/ui/dialog`.
-- [Drawer](https://wheelshed.github.io/ui/r/drawer.json) — Open a panel from the edge of the screen and swipe to dismiss it. Import from `@wheelshed/ui/drawer`.
-- [Menu](https://wheelshed.github.io/ui/r/menu.json) — Present actions, links and preferences in a keyboard-friendly popup. Import from `@wheelshed/ui/menu`.
-- [Popover](https://wheelshed.github.io/ui/r/popover.json) — Place a small interactive panel next to its trigger. Import from `@wheelshed/ui/popover`.
-- [Preview Card](https://wheelshed.github.io/ui/r/preview-card.json) — Preview the destination of a link on hover or keyboard focus. Import from `@wheelshed/ui/preview-card`.
-- [Tooltip](https://wheelshed.github.io/ui/r/tooltip.json) — Explain a control on hover or keyboard focus. Import from `@wheelshed/ui/tooltip`.
-- [Accordion](https://wheelshed.github.io/ui/r/accordion.json) — Expand one or more sections to read their contents. Import from `@wheelshed/ui/accordion`.
-- [Collapsible](https://wheelshed.github.io/ui/r/collapsible.json) — Show optional details below a trigger. Import from `@wheelshed/ui/collapsible`.
-- [Menubar](https://wheelshed.github.io/ui/r/menubar.json) — Move between adjacent application menus with the arrow keys. Import from `@wheelshed/ui/menubar`.
-- [Navigation Menu](https://wheelshed.github.io/ui/r/navigation-menu.json) — Organize site links into panels that share a single viewport. Import from `@wheelshed/ui/navigation-menu`.
-- [Tabs](https://wheelshed.github.io/ui/r/tabs.json) — Switch between related views in the same space. Import from `@wheelshed/ui/tabs`.
-- [Avatar](https://wheelshed.github.io/ui/r/avatar.json) — Show a profile image with a fallback while it loads or if it fails. Import from `@wheelshed/ui/avatar`.
-- [Badge](https://wheelshed.github.io/ui/r/badge.json) — Label a status or category in a small amount of space. Import from `@wheelshed/ui/badge`.
-- [Card](https://wheelshed.github.io/ui/r/card.json) — Group content and its actions inside a single surface. Import from `@wheelshed/ui/card`.
-- [Kbd](https://wheelshed.github.io/ui/r/kbd.json) — Show a keyboard shortcut alongside the action it performs. Import from `@wheelshed/ui/kbd`.
-- [Scroll Area](https://wheelshed.github.io/ui/r/scroll-area.json) — Scroll through a bounded region with a native viewport. Import from `@wheelshed/ui/scroll-area`.
-- [Separator](https://wheelshed.github.io/ui/r/separator.json) — Separate adjacent content vertically or horizontally. Import from `@wheelshed/ui/separator`.
-- [Table](https://wheelshed.github.io/ui/r/table.json) — Compare rows of data in a native table with horizontal scrolling. Import from `@wheelshed/ui/table`.
-- [Alert](https://wheelshed.github.io/ui/r/alert.json) — Keep an important message next to the content it concerns. Import from `@wheelshed/ui/alert`.
-- [Meter](https://wheelshed.github.io/ui/r/meter.json) — Show a measurement within a known range, such as storage used. Import from `@wheelshed/ui/meter`.
-- [Progress](https://wheelshed.github.io/ui/r/progress.json) — Show how much of a task is complete, even when its duration is unknown. Import from `@wheelshed/ui/progress`.
-- [Skeleton](https://wheelshed.github.io/ui/r/skeleton.json) — Reserve the shape of content while data loads. Import from `@wheelshed/ui/skeleton`.
-- [Spinner](https://wheelshed.github.io/ui/r/spinner.json) — Indicate ongoing work without displaying a percentage. Import from `@wheelshed/ui/spinner`.
-- [Toast](https://wheelshed.github.io/ui/r/toast.json) — Show a short-lived message with an optional follow-up action. Import from `@wheelshed/ui/toast`.
-- [Drafting Canvas](https://wheelshed.github.io/ui/r/drafting-canvas.json) — Use a 24 px dot grid as a reference for a diagram or editor. Import from `@wheelshed/ui/drafting-canvas`.
-- [Ruler Frame](https://wheelshed.github.io/ui/r/ruler-frame.json) — Add reference ticks to the top and left edges of a canvas. Import from `@wheelshed/ui/ruler-frame`.
-- [Status Dot](https://wheelshed.github.io/ui/r/status-dot.json) — Pair a colored indicator with a short status label. Import from `@wheelshed/ui/status-dot`.
+- [Button](https://wheelshed.github.io/ui/r/button.json) — Trigger an action, submit a form or follow a link. Import from `@wheelshed/ui/button`. [Docs](https://wheelshed.github.io/ui/docs/components/button/index.md).
+- [Toggle](https://wheelshed.github.io/ui/r/toggle.json) — Turn a single option on or off and keep its state visible. Import from `@wheelshed/ui/toggle`. [Docs](https://wheelshed.github.io/ui/docs/components/toggle/index.md).
+- [Toggle Group](https://wheelshed.github.io/ui/r/toggle-group.json) — Choose one or more modes from a row of buttons. Import from `@wheelshed/ui/toggle-group`. [Docs](https://wheelshed.github.io/ui/docs/components/toggle-group/index.md).
+- [Toolbar](https://wheelshed.github.io/ui/r/toolbar.json) — Group related actions into one tab stop with arrow key navigation. Import from `@wheelshed/ui/toolbar`. [Docs](https://wheelshed.github.io/ui/docs/components/toolbar/index.md).
+- [Field](https://wheelshed.github.io/ui/r/field.json) — Connect a control to its label, hint and validation message. Import from `@wheelshed/ui/field`. [Docs](https://wheelshed.github.io/ui/docs/components/field/index.md).
+- [Fieldset](https://wheelshed.github.io/ui/r/fieldset.json) — Give related controls a shared, accessible name. Import from `@wheelshed/ui/fieldset`. [Docs](https://wheelshed.github.io/ui/docs/components/fieldset/index.md).
+- [Form](https://wheelshed.github.io/ui/r/form.json) — Validate named fields together and handle the submitted values. Import from `@wheelshed/ui/form`. [Docs](https://wheelshed.github.io/ui/docs/components/form/index.md).
+- [Input](https://wheelshed.github.io/ui/r/input.json) — Collect a single line of text with native input types and validation. Import from `@wheelshed/ui/input`. [Docs](https://wheelshed.github.io/ui/docs/components/input/index.md).
+- [Number Field](https://wheelshed.github.io/ui/r/number-field.json) — Type a number, drag its label or adjust the value in steps. Import from `@wheelshed/ui/number-field`. [Docs](https://wheelshed.github.io/ui/docs/components/number-field/index.md).
+- [OTP Field](https://wheelshed.github.io/ui/r/otp-field.json) — Enter or paste a one-time code across a row of inputs. Import from `@wheelshed/ui/otp-field`. [Docs](https://wheelshed.github.io/ui/docs/components/otp-field/index.md).
+- [Password Field](https://wheelshed.github.io/ui/r/password-field.json) — Let people check a password before they submit it. Import from `@wheelshed/ui/password-field`. [Docs](https://wheelshed.github.io/ui/docs/components/password-field/index.md).
+- [Textarea](https://wheelshed.github.io/ui/r/textarea.json) — Edit multiple lines of plain text inside or outside a field. Import from `@wheelshed/ui/textarea`. [Docs](https://wheelshed.github.io/ui/docs/components/textarea/index.md).
+- [Autocomplete](https://wheelshed.github.io/ui/r/autocomplete.json) — Suggest matches as people type while allowing a custom value. Import from `@wheelshed/ui/autocomplete`. [Docs](https://wheelshed.github.io/ui/docs/components/autocomplete/index.md).
+- [Checkbox](https://wheelshed.github.io/ui/r/checkbox.json) — Select an option independently or show a partial selection. Import from `@wheelshed/ui/checkbox`. [Docs](https://wheelshed.github.io/ui/docs/components/checkbox/index.md).
+- [Checkbox Group](https://wheelshed.github.io/ui/r/checkbox-group.json) — Manage multiple checkboxes as one list of selected values. Import from `@wheelshed/ui/checkbox-group`. [Docs](https://wheelshed.github.io/ui/docs/components/checkbox-group/index.md).
+- [Combobox](https://wheelshed.github.io/ui/r/combobox.json) — Search a list and choose one or more matching options. Import from `@wheelshed/ui/combobox`. [Docs](https://wheelshed.github.io/ui/docs/components/combobox/index.md).
+- [Listbox](https://wheelshed.github.io/ui/r/listbox.json) — Keep the options visible while people make a selection. Import from `@wheelshed/ui/listbox`. [Docs](https://wheelshed.github.io/ui/docs/components/listbox/index.md).
+- [Radio](https://wheelshed.github.io/ui/r/radio.json) — Represent one option inside a radio group. Import from `@wheelshed/ui/radio`. [Docs](https://wheelshed.github.io/ui/docs/components/radio/index.md).
+- [Radio Group](https://wheelshed.github.io/ui/r/radio-group.json) — Choose exactly one option from a visible set. Import from `@wheelshed/ui/radio-group`. [Docs](https://wheelshed.github.io/ui/docs/components/radio-group/index.md).
+- [Select](https://wheelshed.github.io/ui/r/select.json) — Choose from a fixed set of options in a popup. Import from `@wheelshed/ui/select`. [Docs](https://wheelshed.github.io/ui/docs/components/select/index.md).
+- [Slider](https://wheelshed.github.io/ui/r/slider.json) — Adjust a value or a range by dragging or using the arrow keys. Import from `@wheelshed/ui/slider`. [Docs](https://wheelshed.github.io/ui/docs/components/slider/index.md).
+- [Switch](https://wheelshed.github.io/ui/r/switch.json) — Change a setting that takes effect immediately. Import from `@wheelshed/ui/switch`. [Docs](https://wheelshed.github.io/ui/docs/components/switch/index.md).
+- [Alert Dialog](https://wheelshed.github.io/ui/r/alert-dialog.json) — Ask for confirmation before a consequential action. Import from `@wheelshed/ui/alert-dialog`. [Docs](https://wheelshed.github.io/ui/docs/components/alert-dialog/index.md).
+- [Context Menu](https://wheelshed.github.io/ui/r/context-menu.json) — Offer actions for an item on right-click or long press. Import from `@wheelshed/ui/context-menu`. [Docs](https://wheelshed.github.io/ui/docs/components/context-menu/index.md).
+- [Dialog](https://wheelshed.github.io/ui/r/dialog.json) — Keep focus on a short task without leaving the current page. Import from `@wheelshed/ui/dialog`. [Docs](https://wheelshed.github.io/ui/docs/components/dialog/index.md).
+- [Drawer](https://wheelshed.github.io/ui/r/drawer.json) — Open a panel from the edge of the screen and swipe to dismiss it. Import from `@wheelshed/ui/drawer`. [Docs](https://wheelshed.github.io/ui/docs/components/drawer/index.md).
+- [Menu](https://wheelshed.github.io/ui/r/menu.json) — Present actions, links and preferences in a keyboard-friendly popup. Import from `@wheelshed/ui/menu`. [Docs](https://wheelshed.github.io/ui/docs/components/menu/index.md).
+- [Popover](https://wheelshed.github.io/ui/r/popover.json) — Place a small interactive panel next to its trigger. Import from `@wheelshed/ui/popover`. [Docs](https://wheelshed.github.io/ui/docs/components/popover/index.md).
+- [Preview Card](https://wheelshed.github.io/ui/r/preview-card.json) — Preview the destination of a link on hover or keyboard focus. Import from `@wheelshed/ui/preview-card`. [Docs](https://wheelshed.github.io/ui/docs/components/preview-card/index.md).
+- [Tooltip](https://wheelshed.github.io/ui/r/tooltip.json) — Explain a control on hover or keyboard focus. Import from `@wheelshed/ui/tooltip`. [Docs](https://wheelshed.github.io/ui/docs/components/tooltip/index.md).
+- [Accordion](https://wheelshed.github.io/ui/r/accordion.json) — Expand one or more sections to read their contents. Import from `@wheelshed/ui/accordion`. [Docs](https://wheelshed.github.io/ui/docs/components/accordion/index.md).
+- [Collapsible](https://wheelshed.github.io/ui/r/collapsible.json) — Show optional details below a trigger. Import from `@wheelshed/ui/collapsible`. [Docs](https://wheelshed.github.io/ui/docs/components/collapsible/index.md).
+- [Menubar](https://wheelshed.github.io/ui/r/menubar.json) — Move between adjacent application menus with the arrow keys. Import from `@wheelshed/ui/menubar`. [Docs](https://wheelshed.github.io/ui/docs/components/menubar/index.md).
+- [Navigation Menu](https://wheelshed.github.io/ui/r/navigation-menu.json) — Organize site links into panels that share a single viewport. Import from `@wheelshed/ui/navigation-menu`. [Docs](https://wheelshed.github.io/ui/docs/components/navigation-menu/index.md).
+- [Tabs](https://wheelshed.github.io/ui/r/tabs.json) — Switch between related views in the same space. Import from `@wheelshed/ui/tabs`. [Docs](https://wheelshed.github.io/ui/docs/components/tabs/index.md).
+- [Avatar](https://wheelshed.github.io/ui/r/avatar.json) — Show a profile image with a fallback while it loads or if it fails. Import from `@wheelshed/ui/avatar`. [Docs](https://wheelshed.github.io/ui/docs/components/avatar/index.md).
+- [Badge](https://wheelshed.github.io/ui/r/badge.json) — Label a status or category in a small amount of space. Import from `@wheelshed/ui/badge`. [Docs](https://wheelshed.github.io/ui/docs/components/badge/index.md).
+- [Card](https://wheelshed.github.io/ui/r/card.json) — Group content and its actions inside a single surface. Import from `@wheelshed/ui/card`. [Docs](https://wheelshed.github.io/ui/docs/components/card/index.md).
+- [Kbd](https://wheelshed.github.io/ui/r/kbd.json) — Show a keyboard shortcut alongside the action it performs. Import from `@wheelshed/ui/kbd`. [Docs](https://wheelshed.github.io/ui/docs/components/kbd/index.md).
+- [Scroll Area](https://wheelshed.github.io/ui/r/scroll-area.json) — Scroll through a bounded region with a native viewport. Import from `@wheelshed/ui/scroll-area`. [Docs](https://wheelshed.github.io/ui/docs/components/scroll-area/index.md).
+- [Separator](https://wheelshed.github.io/ui/r/separator.json) — Separate adjacent content vertically or horizontally. Import from `@wheelshed/ui/separator`. [Docs](https://wheelshed.github.io/ui/docs/components/separator/index.md).
+- [Table](https://wheelshed.github.io/ui/r/table.json) — Compare rows of data in a native table with horizontal scrolling. Import from `@wheelshed/ui/table`. [Docs](https://wheelshed.github.io/ui/docs/components/table/index.md).
+- [Alert](https://wheelshed.github.io/ui/r/alert.json) — Keep an important message next to the content it concerns. Import from `@wheelshed/ui/alert`. [Docs](https://wheelshed.github.io/ui/docs/components/alert/index.md).
+- [Meter](https://wheelshed.github.io/ui/r/meter.json) — Show a measurement within a known range, such as storage used. Import from `@wheelshed/ui/meter`. [Docs](https://wheelshed.github.io/ui/docs/components/meter/index.md).
+- [Progress](https://wheelshed.github.io/ui/r/progress.json) — Show how much of a task is complete, even when its duration is unknown. Import from `@wheelshed/ui/progress`. [Docs](https://wheelshed.github.io/ui/docs/components/progress/index.md).
+- [Skeleton](https://wheelshed.github.io/ui/r/skeleton.json) — Reserve the shape of content while data loads. Import from `@wheelshed/ui/skeleton`. [Docs](https://wheelshed.github.io/ui/docs/components/skeleton/index.md).
+- [Spinner](https://wheelshed.github.io/ui/r/spinner.json) — Indicate ongoing work without displaying a percentage. Import from `@wheelshed/ui/spinner`. [Docs](https://wheelshed.github.io/ui/docs/components/spinner/index.md).
+- [Toast](https://wheelshed.github.io/ui/r/toast.json) — Show a short-lived message with an optional follow-up action. Import from `@wheelshed/ui/toast`. [Docs](https://wheelshed.github.io/ui/docs/components/toast/index.md).
+- [Drafting Canvas](https://wheelshed.github.io/ui/r/drafting-canvas.json) — Use a 24 px dot grid as a reference for a diagram or editor. Import from `@wheelshed/ui/drafting-canvas`. [Docs](https://wheelshed.github.io/ui/docs/components/drafting-canvas/index.md).
+- [Ruler Frame](https://wheelshed.github.io/ui/r/ruler-frame.json) — Add reference ticks to the top and left edges of a canvas. Import from `@wheelshed/ui/ruler-frame`. [Docs](https://wheelshed.github.io/ui/docs/components/ruler-frame/index.md).
+- [Status Dot](https://wheelshed.github.io/ui/r/status-dot.json) — Pair a colored indicator with a short status label. Import from `@wheelshed/ui/status-dot`. [Docs](https://wheelshed.github.io/ui/docs/components/status-dot/index.md).

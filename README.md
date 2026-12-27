@@ -2,7 +2,7 @@
 
 React components for building tools. Built with [Base UI](https://base-ui.com/react) and [Tailwind CSS v4](https://tailwindcss.com/).
 
-[Documentation](https://wheelshed.github.io/ui/#/docs/introduction) · [51 components](https://wheelshed.github.io/ui/#/components) · [Blocks](https://wheelshed.github.io/ui/#/blocks) · [Workbench](https://wheelshed.github.io/ui/#/bench) · [简体中文](README.zh-CN.md)
+[Documentation](https://wheelshed.github.io/ui/docs/introduction/) · [51 components](https://wheelshed.github.io/ui/components/) · [Blocks](https://wheelshed.github.io/ui/blocks/file-table/) · [Workbench](https://wheelshed.github.io/ui/bench/) · [简体中文](README.zh-CN.md)
 
 [![Wheel Shed UI showing the constant-width drawing and live component examples](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
 
@@ -10,10 +10,10 @@ React components for building tools. Built with [Base UI](https://base-ui.com/re
 
 [Download the button starter](https://wheelshed.github.io/ui/projects/en/source/wheelshed-button.zip). Unzip it and run `npm install` and `npm run dev` inside the project directory with Node.js 22.13 or later. Each example has its own Vite project with the same code you see in the docs.
 
-- [Rename a project](https://wheelshed.github.io/ui/#/docs/components/dialog) with a controlled dialog. Cancel with Escape and check where focus returns.
-- [Filter and tag skills](https://wheelshed.github.io/ui/#/docs/components/combobox?section=ex-multiple) with a multi-select combobox.
-- [Set a price range](https://wheelshed.github.io/ui/#/docs/components/slider?section=ex-range) with two individually named thumbs.
-- [Rotate a Reuleaux triangle](https://wheelshed.github.io/ui/#/bench), change units and export the drawing as a physical-size SVG.
+- [Rename a project](https://wheelshed.github.io/ui/docs/components/dialog/) with a controlled dialog. Cancel with Escape and check where focus returns.
+- [Filter and tag skills](https://wheelshed.github.io/ui/docs/components/combobox/?section=ex-multiple) with a multi-select combobox.
+- [Set a price range](https://wheelshed.github.io/ui/docs/components/slider/?section=ex-range) with two individually named thumbs.
+- [Rotate a Reuleaux triangle](https://wheelshed.github.io/ui/bench/), change units and export the drawing as a physical-size SVG.
 
 The docs run the examples you copy. Pick an installation method and the code samples use the corresponding imports. Choose English or 简体中文 in the header.
 
@@ -41,7 +41,7 @@ export function ProjectsLink() {
 
 ## Add a block
 
-Use the [file table](https://wheelshed.github.io/ui/#/blocks/file-table) to search, sort and export rows to CSV. The [grid paper editor](https://wheelshed.github.io/ui/#/blocks/grid-paper) creates printable SVGs with millimeter spacing. Each command adds a complete block with its UI dependencies.
+Use the [file table](https://wheelshed.github.io/ui/blocks/file-table/) to search, sort and export rows to CSV. The [grid paper editor](https://wheelshed.github.io/ui/blocks/grid-paper/) creates printable SVGs with millimeter spacing. Each command adds a complete block with its UI dependencies.
 
 ```sh
 npx shadcn@latest add https://wheelshed.github.io/ui/r/file-table.json
@@ -77,7 +77,7 @@ Import a component from its own module.
 import { Button } from "@wheelshed/ui/button";
 ```
 
-For dark mode, follow the system preference or set `data-theme="dark"` on the document root. See [theming](https://wheelshed.github.io/ui/#/docs/styling) and [composition](https://wheelshed.github.io/ui/#/docs/composition).
+For dark mode, follow the system preference or set `data-theme="dark"` on the document root. See [theming](https://wheelshed.github.io/ui/docs/styling/) and [composition](https://wheelshed.github.io/ui/docs/composition/).
 
 ## Contributing
 

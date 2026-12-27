@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { examplesPlugin } from "./examples-plugin";
+import { examplesPlugin } from "./examples-plugin.ts";
 
 const source = fileURLToPath(new URL("../../packages/ui/src/", import.meta.url));
 

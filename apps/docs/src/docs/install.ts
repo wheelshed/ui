@@ -1,6 +1,6 @@
 import iconSources from "../generated/icon-sources.json";
 import { PACKAGE_SPEC } from "./distribution";
-import { exampleDeps } from "./examples";
+import { exampleDeps } from "./example-code";
 import { usePreference } from "./i18n";
 import { SITE } from "./registry";
 
@@ -29,7 +29,12 @@ export function useInstall() {
 
 export type InstallOptions = ReturnType<typeof useInstall>;
 
-export function commands(source: string, options: InstallOptions, primary: string, block = false) {
+export function commands(
+  source: string,
+  options: Pick<InstallOptions, "add" | "run">,
+  primary: string,
+  block = false,
+) {
   const deps = block ? [primary] : [...new Set([primary, ...exampleDeps(source)])];
   const icons = source.includes('from "lucide-react"');
   const addIcons = !block && icons && !deps.some((id) => iconSources.includes(id));

@@ -1,3 +1,5 @@
+import { homeHref } from "./distribution";
+
 export const BLOCKS = [
   {
     slug: "file-table",
@@ -17,7 +19,7 @@ export const BLOCKS = [
   },
 ] as const;
 export type Block = (typeof BLOCKS)[number];
-export const blockHref = (slug: string) => `#/blocks/${slug}`;
+export const blockHref = (slug: string) => `${homeHref}blocks/${slug}/`;
 export const blockId = (slug: string, locale: "en" | "zh") =>
   locale === "zh" ? `${slug}-zh` : slug;
 

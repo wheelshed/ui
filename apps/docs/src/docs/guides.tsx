@@ -5,11 +5,11 @@ import { CodeBlock } from "../components/code-block";
 import { DemoFrame } from "../components/demo-frame";
 import { Install } from "../components/install";
 import { CATALOG } from "./catalog";
-import { projectPath } from "./distribution";
+import { benchHref, catalogHref, projectPath } from "./distribution";
 import { exampleCode } from "./examples";
 import type { Locale } from "./i18n";
 import type { InstallOptions } from "./install";
-import { componentHref, type GUIDES, guideHref, REPO, SITE } from "./registry";
+import { componentHref, GUIDES, guideHref, REPO, SITE } from "./registry";
 
 type GuideSlug = (typeof GUIDES)[number]["slug"];
 export interface Topic {
@@ -55,6 +55,7 @@ export function guideContent(
   buttonSource: string,
 ): Guide {
   const zh = locale === "zh";
+  const description = GUIDES.find((guide) => guide.slug === slug)!.description[locale];
   const button = exampleCode(buttonSource, options.local);
   const prefix = options.local ? "@/components/ui/" : "@wheelshed/ui/";
   const code = (content: string, filename: string, lang: "tsx" | "css" | "bash" = "tsx") => (
@@ -64,9 +65,7 @@ export function guideContent(
   switch (slug) {
     case "introduction":
       return {
-        summary: zh
-          ? "Wheel Shed UI 是为工具类应用设计的 React 组件库。用 Base UI 处理交互和键盘操作，用 Tailwind CSS 调整样式。"
-          : "Wheel Shed UI is a React component library for building tools. Base UI handles interaction and keyboard navigation. Tailwind CSS gives you control over the styling.",
+        summary: description,
         topics: [
           topic(
             "try",
@@ -94,7 +93,7 @@ export function guideContent(
                   {zh ? "安装指南" : "Installation"}
                   <ArrowRight />
                 </Button>
-                <Button render={<a href="#/components" />}>
+                <Button render={<a href={catalogHref} />}>
                   {zh ? `浏览 ${CATALOG.length} 个组件` : `Browse ${CATALOG.length} components`}
                 </Button>
               </div>
@@ -109,7 +108,7 @@ export function guideContent(
                   ? "工作台用数字输入框、滑块和开关控制一张图纸。你可以测试单位换算、试着用键盘旋转图形，再导出等比例的 SVG。"
                   : "The workbench connects a number field, slider and switches to a live drawing. Change units, rotate with the keyboard or export an SVG at physical size."}
               </p>
-              <a href="#/bench" className="text-link">
+              <a href={benchHref} className="text-link">
                 {zh ? "打开等宽曲线工作台" : "Open the constant-width workbench"}
               </a>
             </>,
@@ -118,9 +117,7 @@ export function guideContent(
       };
     case "installation":
       return {
-        summary: zh
-          ? "下载一个可以直接运行的示例，或将 Button 添加到已有的 React 19 和 Tailwind CSS v4 项目。"
-          : "Try a runnable example or add a button to an existing React 19 project with Tailwind CSS v4.",
+        summary: description,
         topics: [
           topic(
             "starter",
@@ -224,9 +221,7 @@ export function guideContent(
       };
     case "styling":
       return {
-        summary: zh
-          ? "一套以 --ws- 开头的 CSS 变量控制颜色、字体、圆角和阴影。可以统一更换主题，也可以只调整某个实例。"
-          : "CSS variables prefixed with --ws- control colors, typography, radii and shadows. Override the theme for the app or customize a single instance.",
+        summary: description,
         topics: [
           topic(
             "colors",
@@ -286,9 +281,7 @@ export function guideContent(
       };
     case "composition":
       return {
-        summary: zh
-          ? "使用 Base UI 的 render 属性组合触发器、按钮和链接，避免嵌套多个可交互元素。"
-          : "Compose triggers, buttons and links through Base UI’s render prop. This keeps each action on a single interactive element.",
+        summary: description,
         topics: [
           topic(
             "trigger",
@@ -366,14 +359,18 @@ export function ProjectDetails() {
             : "Composition rules and examples for coding agents",
         ],
         [
+          "llms-full.txt",
+          zh
+            ? "所有组件的示例、安装命令和常用属性"
+            : "Examples, installation and props for all components",
+        ],
+        [
           "r/index.json",
           zh ? "兼容 shadcn 的组件与依赖清单" : "Registry items and dependencies for shadcn",
         ],
       ] as const;
       return {
-        summary: zh
-          ? "给编程助手提供项目所用的导入方式、组件源码和当前示例，减少对接口的猜测。"
-          : "Give your coding assistant the import convention, source and current example for each component.",
+        summary: description,
         topics: [
           topic(
             "files",

@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { strToU8, zipSync } from "fflate";
-import { PACKAGE_SPEC } from "../apps/docs/src/docs/distribution";
-import { exampleCode, exampleDeps } from "../apps/docs/src/docs/example-code";
+import { PACKAGE_SPEC } from "../apps/docs/src/docs/distribution.ts";
+import { exampleCode, exampleDeps } from "../apps/docs/src/docs/example-code.ts";
 import type { Locale } from "../apps/docs/src/docs/i18n";
 
 interface RegistryItem {

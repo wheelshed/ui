@@ -17,6 +17,8 @@ const lines = [
   "- To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.",
   "- Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.",
   "",
+  `- [Complete Markdown reference](${home}llms-full.txt). Each component also has an English \`index.md\` and a Chinese \`zh.md\` at its documentation URL.`,
+  "",
   "## Blocks",
   "",
   ...BLOCKS.map(
@@ -28,7 +30,7 @@ const lines = [
   "",
   ...CATALOG.map(
     ({ slug, title, description }) =>
-      `- [${title}](${home}r/${slug}.json) — ${description.en} Import from \`@wheelshed/ui/${slug}\`.`,
+      `- [${title}](${home}r/${slug}.json) — ${description.en} Import from \`@wheelshed/ui/${slug}\`. [Docs](${home}docs/components/${slug}/index.md).`,
   ),
 ];
 const skill = `---

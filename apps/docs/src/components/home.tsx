@@ -1,6 +1,7 @@
 import { Button } from "@wheelshed/ui/button";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CATALOG } from "../docs/catalog";
+import { benchHref, catalogHref } from "../docs/distribution";
 import type { Locale } from "../docs/i18n";
 import { guideHref } from "../docs/registry";
 import { ComponentGrid } from "./gallery";
@@ -22,7 +23,7 @@ function Specimen({ locale }: { locale: Locale }) {
           {Math.round(angle)}°
         </span>
         <a
-          href="#/bench"
+          href={benchHref}
           className="inline-flex items-center gap-1 border-s border-ws-rule-strong ps-4 text-sm font-medium hover:underline"
         >
           {locale === "zh" ? "打开工作台" : "Open workbench"}
@@ -74,7 +75,7 @@ export default function Home({ locale }: { locale: Locale }) {
                 {zh ? "快速上手" : "Get started"}
                 <ArrowRight />
               </Button>
-              <Button size="lg" render={<a href="#/components" />}>
+              <Button size="lg" render={<a href={catalogHref} />}>
                 {zh ? "浏览组件" : "Browse components"}
               </Button>
             </div>
@@ -86,7 +87,7 @@ export default function Home({ locale }: { locale: Locale }) {
             <h2 className="section-title">{zh ? "交互示例" : "Interactive examples"}</h2>
             <a
               className="flex items-center gap-1.5 text-sm font-medium text-ws-muted hover:text-ws-ink"
-              href="#/components"
+              href={catalogHref}
             >
               {zh ? `全部 ${CATALOG.length} 个组件` : `View all ${CATALOG.length}`}
               <ArrowRight className="size-4" />

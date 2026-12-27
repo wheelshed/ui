@@ -1,0 +1,147 @@
+html,
+body {
+  overflow: hidden;
+}
+#share {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 570px 630px;
+  width: 1200px;
+  height: 630px;
+  background: var(--ws-bg);
+  color: var(--ws-ink);
+  text-align: start;
+}
+#share .label {
+  position: relative;
+  padding-inline: 58px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#share .brand {
+  position: absolute;
+  top: 54px;
+  left: 56px;
+  font-size: 30px;
+  gap: 11px;
+}
+#share .brand svg {
+  width: 42px;
+  height: 42px;
+}
+#share .label > h1 {
+  font-size: 76px;
+  font-weight: 680;
+  letter-spacing: -0.055em;
+  line-height: 1.01;
+  text-wrap: balance;
+}
+#share .label > p {
+  margin-top: 24px;
+  max-width: 470px;
+  font-size: 27px;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  color: var(--ws-muted);
+  text-wrap: pretty;
+}
+#share .address {
+  position: absolute;
+  left: 60px;
+  bottom: 56px;
+  font: 20px / 1.2 var(--ws-font-mono);
+  letter-spacing: -0.02em;
+  color: var(--ws-muted);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+#share .address::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  outline: 2px solid var(--ws-bg);
+  background: var(--ws-accent);
+  color: var(--ws-accent);
+}
+#share .board {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 38px;
+  background-image: radial-gradient(var(--ws-dot-grid) 1.25px, transparent 1.4px);
+  background-size: 24px 24px;
+  background-position: center;
+  border: 1px solid var(--ws-rule);
+}
+#share .mark {
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  background:
+    linear-gradient(var(--ws-rule-strong) 0 0) center / 100% 1px no-repeat,
+    linear-gradient(var(--ws-rule-strong) 0 0) center / 1px 100% no-repeat;
+}
+#share .mark:nth-child(odd) {
+  left: -11px;
+}
+#share .mark:nth-child(even) {
+  right: -11px;
+}
+#share .mark:nth-child(-n + 2) {
+  top: -11px;
+}
+#share .mark:nth-child(n + 3) {
+  bottom: -11px;
+}
+#share .sample-root {
+  width: 368px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  pointer-events: none;
+  --available-width: 368px;
+  --available-height: 420px;
+  --anchor-width: 230px;
+}
+#share .sample-root > [data-slot$="-popup"],
+#share .sample-root > [data-slot="toast"] {
+  position: relative;
+  inset: auto;
+  translate: none;
+  transform: none;
+  opacity: 1;
+  max-height: 420px;
+}
+#share .sample-root > [data-slot="drawer-popup"] {
+  height: 330px;
+  width: 280px;
+  border: 1px solid var(--ws-rule);
+}
+#share .sample-root > [data-slot="toast"] {
+  min-height: 60px;
+  height: auto;
+}
+#share * {
+  transition: none;
+  animation-play-state: paused;
+  caret-color: transparent;
+}
+#share .sample-root.floating {
+  flex-direction: column;
+  gap: 10px;
+}
+#share .sample-root > [data-slot="autocomplete-popup"] {
+  order: 1;
+  width: 288px;
+}
+#share .sample-root > [data-slot="tooltip-popup"] {
+  order: -1;
+}

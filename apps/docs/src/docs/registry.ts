@@ -1,32 +1,68 @@
 import { BLOCKS, blockHref } from "./blocks";
 import { CATALOG, type Entry, GROUPS } from "./catalog";
-import { REPO } from "./distribution";
+import { benchHref, catalogHref, homeHref, REPO } from "./distribution";
 import type { BiText, Locale } from "./i18n";
 
 export { REPO, SITE } from "./distribution";
 export const GUIDES = [
-  { slug: "introduction", title: { en: "Introduction", zh: "介绍" } },
-  { slug: "installation", title: { en: "Installation", zh: "安装" } },
-  { slug: "styling", title: { en: "Theming", zh: "主题与样式" } },
-  { slug: "composition", title: { en: "Composition", zh: "组件组合" } },
-  { slug: "ai", title: { en: "For AI agents", zh: "AI 助手" } },
+  {
+    slug: "introduction",
+    description: {
+      en: "Wheel Shed UI is a React component library for building tools. Base UI handles interaction and keyboard navigation. Tailwind CSS gives you control over the styling.",
+      zh: "Wheel Shed UI 是为工具类应用设计的 React 组件库。用 Base UI 处理交互和键盘操作，用 Tailwind CSS 调整样式。",
+    },
+    title: { en: "Introduction", zh: "介绍" },
+  },
+  {
+    slug: "installation",
+    description: {
+      en: "Try a runnable example or add a button to an existing React 19 project with Tailwind CSS v4.",
+      zh: "下载一个可以直接运行的示例，或将 Button 添加到已有的 React 19 和 Tailwind CSS v4 项目。",
+    },
+    title: { en: "Installation", zh: "安装" },
+  },
+  {
+    slug: "styling",
+    description: {
+      en: "CSS variables prefixed with --ws- control colors, typography, radii and shadows. Override the theme for the app or customize a single instance.",
+      zh: "一套以 --ws- 开头的 CSS 变量控制颜色、字体、圆角和阴影。可以统一更换主题，也可以只调整某个实例。",
+    },
+    title: { en: "Theming", zh: "主题与样式" },
+  },
+  {
+    slug: "composition",
+    description: {
+      en: "Compose triggers, buttons and links through Base UI’s render prop. This keeps each action on a single interactive element.",
+      zh: "使用 Base UI 的 render 属性组合触发器、按钮和链接，避免嵌套多个可交互元素。",
+    },
+    title: { en: "Composition", zh: "组件组合" },
+  },
+  {
+    slug: "ai",
+    description: {
+      en: "Give your coding assistant the import convention, source and current example for each component.",
+      zh: "给编程助手提供项目所用的导入方式、组件源码和当前示例，减少对接口的猜测。",
+    },
+    title: { en: "For AI agents", zh: "AI 助手" },
+  },
 ] as const;
 
+export const componentHref = (slug: string) => `${homeHref}docs/components/${slug}/`;
+export const guideHref = (slug: string) => `${homeHref}docs/${slug}/`;
 export const NAV = [
-  { slug: "docs", href: "#/docs/introduction", title: { en: "Docs", zh: "文档" } },
-  { slug: "components", href: "#/components", title: { en: "Components", zh: "组件" } },
-  { slug: "blocks", href: "#/blocks", title: { en: "Blocks", zh: "组合示例" } },
-  { slug: "bench", href: "#/bench", title: { en: "Workbench", zh: "工作台" } },
+  { slug: "docs", href: guideHref("introduction"), title: { en: "Docs", zh: "文档" } },
+  { slug: "components", href: catalogHref, title: { en: "Components", zh: "组件" } },
+  { slug: "blocks", href: blockHref(BLOCKS[0].slug), title: { en: "Blocks", zh: "组合示例" } },
+  { slug: "bench", href: benchHref, title: { en: "Workbench", zh: "工作台" } },
 ] as const;
 
-export const componentHref = (slug: string) => `#/docs/components/${slug}`;
-export const guideHref = (slug: string) => `#/docs/${slug}`;
 export const sourceHref = (entry: Entry) =>
   `${REPO}/blob/main/packages/ui/src/components/${entry.group === "drafting" ? "drafting/" : ""}${entry.slug}.tsx`;
 
 export const PAGES = [
-  ...GUIDES.map(({ slug, title }) => ({ href: guideHref(slug), title })),
-  ...CATALOG.map(({ slug, title, titleZh }) => ({
+  ...GUIDES.map(({ slug, title, description }) => ({ href: guideHref(slug), title, description })),
+  ...CATALOG.map(({ slug, title, titleZh, description }) => ({
+    description,
     href: componentHref(slug),
     title: { en: title, zh: `${title} · ${titleZh}` },
   })),
@@ -38,13 +74,19 @@ export const SECTIONS = Object.entries(GROUPS).map(([id, title]) => ({
   entries: CATALOG.filter((entry) => entry.group === id),
 }));
 
-export function resolveRoute(hash: string) {
-  const [path, section] = hash.split("?");
-  const href = !path || path === "#" ? "#/" : path === "#/docs" ? guideHref("introduction") : path;
+export const aliases = new Map([
+  [`${homeHref}docs/`, guideHref("introduction")],
+  [`${homeHref}blocks/`, blockHref(BLOCKS[0].slug)],
+]);
+
+export function resolveRoute(address: string) {
+  const [pathname, section] = address.split("?");
+  const path = pathname?.endsWith("/") ? pathname : `${pathname}/`;
+  const href = aliases.get(path) ?? path;
   return {
     href,
     section: new URLSearchParams(section).get("section"),
-    block: href === "#/blocks" ? BLOCKS[0] : BLOCKS.find(({ slug }) => blockHref(slug) === href),
+    block: BLOCKS.find(({ slug }) => blockHref(slug) === href),
     component: CATALOG.find(({ slug }) => componentHref(slug) === href),
     guide: GUIDES.find(({ slug }) => guideHref(slug) === href),
   };
@@ -68,7 +110,7 @@ export interface SearchResult {
 }
 const intro = { en: "Getting started", zh: "入门" };
 const SEARCH: SearchResult[] = [
-  ...NAV.slice(1).map(({ href, title }) => ({
+  ...NAV.filter(({ slug }) => slug === "components" || slug === "bench").map(({ href, title }) => ({
     href,
     title,
     section: { en: "Pages", zh: "页面" },
@@ -90,6 +132,8 @@ const SEARCH: SearchResult[] = [
       description.zh,
       description.en,
       slug === "grid-paper" ? "SVG" : "CSV",
+      "blocks",
+      "组合示例",
     ],
   })),
   ...CATALOG.map((doc) => ({

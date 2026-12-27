@@ -33,4 +33,10 @@ pnpm check
 
 The check regenerates the registry, lints, type-checks, runs Vitest, builds the package and site, verifies the npm file list and compiles every localized example against both distributions. It also opens every starter ZIP, compares the example with the displayed source and checks each imported dependency. Vite generates the archives in `apps/docs/dist/projects` during builds and serves them on demand in development. Playwright then exercises the production site, including keyboard paths, mobile navigation and accessibility checks. On macOS it uses Chrome when installed.
 
+## Documentation URLs and previews
+
+The Vite build emits a static entry point for each route, a sitemap and English and Chinese component references under `dist/docs/components/<slug>/`. Keep public paths in `apps/docs/src/docs/registry.ts` and `pages.ts`. Legacy hash links still resolve, including `?section=` links.
+
+Run `pnpm build:previews` after `pnpm build` to regenerate page-specific social cards from the production site. The full check does this automatically. Adjust the captured state in `apps/docs/scripts/previews.ts` when changing a popup demo.
+
 For a visual change, include screenshots at desktop and phone widths. For a bug, include the smallest example that reproduces it and the browser or framework version. Please check keyboard focus and dark mode as well as the default appearance.

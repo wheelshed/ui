@@ -11,6 +11,7 @@ import { ArrowDown, ArrowUp, CornerDownLeft, Search } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import type { Locale } from "../docs/i18n";
 import { type SearchResult, searchDocs } from "../docs/registry";
+import { navigate } from "../docs/router";
 
 export function CommandSearch({
   open,
@@ -75,7 +76,7 @@ export function CommandSearch({
                 className="group min-h-10 justify-between gap-3 px-3"
                 onClick={() => {
                   onOpenChange(false);
-                  window.location.hash = item.href;
+                  navigate(item.href);
                 }}
               >
                 <span className="truncate">{item.title[locale]}</span>

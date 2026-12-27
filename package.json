@@ -10,14 +10,15 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "build:ui": "pnpm --filter @wheelshed/ui build",
+    "build:previews": "tsx apps/docs/scripts/previews.ts",
     "build:registry": "tsx scripts/build-registry.ts && tsx scripts/build-llms.ts",
     "typecheck": "turbo run typecheck && tsc -p tsconfig.tools.json",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "test": "turbo run test",
-    "test:e2e": "pnpm build && playwright test",
+    "test:e2e": "pnpm build && pnpm build:previews && playwright test",
     "check:package": "tsx scripts/check-package.ts",
-    "check": "pnpm build:registry && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm check:package && playwright test"
+    "check": "pnpm build:registry && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm check:package && pnpm build:previews && playwright test"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
