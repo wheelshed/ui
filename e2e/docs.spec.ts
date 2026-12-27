@@ -142,6 +142,9 @@ for (const [width, locale, colorScheme] of [
         "#/",
         "#/components",
         "#/bench",
+        "#/docs/installation",
+        "#/docs/styling",
+        "#/docs/composition",
         componentHref("button"),
         componentHref("accordion"),
       ]) {
@@ -164,3 +167,15 @@ for (const [width, locale, colorScheme] of [
     });
   });
 }
+
+test("long snippets can be reached and scrolled with a keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("#/docs/installation");
+  const snippet = page.locator('pre[data-language="tsx"]').first();
+  await expect(snippet).toHaveAttribute("tabindex", "0");
+  await snippet.locator("..").getByRole("button", { name: "Copy code" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(snippet).toBeFocused();
+  await snippet.press("ArrowRight");
+  await expect.poll(() => snippet.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});

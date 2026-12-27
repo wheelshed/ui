@@ -1,5 +1,5 @@
 import { FileCode2, Terminal } from "lucide-react";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import type { Locale } from "../docs/i18n";
 import { CopyButton } from "./copy";
 
@@ -18,10 +18,32 @@ export function CodeBlock({
   locale: Locale;
   bare?: boolean;
 }) {
+  const [scrollable, setScrollable] = useState(false);
+  const measure = useCallback((node: HTMLPreElement | null) => {
+    if (!node) return;
+    const check = () =>
+      setScrollable(node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight);
+    const observer = new ResizeObserver(check);
+    observer.observe(node);
+    const changes = new MutationObserver(check);
+    changes.observe(node, { childList: true, subtree: true, characterData: true });
+    check();
+    return () => {
+      observer.disconnect();
+      changes.disconnect();
+    };
+  }, []);
   const content = code.trimEnd();
   const Icon = lang === "bash" ? Terminal : FileCode2;
+  const region = scrollable
+    ? {
+        role: "region",
+        "aria-label": filename ?? (locale === "zh" ? "示例代码" : "Example code"),
+        tabIndex: 0,
+      }
+    : undefined;
   const body = (
-    <pre className="code-body" data-language={lang}>
+    <pre className="code-body" data-language={lang} ref={measure} {...region}>
       <Suspense fallback={<code>{content}</code>}>
         {lang === "bash" ? <code>{content}</code> : <Syntax code={content} language={lang} />}
       </Suspense>

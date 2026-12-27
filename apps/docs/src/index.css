@@ -539,6 +539,9 @@
   scrollbar-width: thin;
   scrollbar-color: var(--ws-rule-strong) transparent;
 }
+.code-body:focus-visible {
+  outline-offset: -3px;
+}
 .code-body[data-language="bash"] {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
