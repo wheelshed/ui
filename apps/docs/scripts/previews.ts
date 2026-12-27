@@ -31,13 +31,16 @@ const demos: Record<string, string> = {
 };
 
 async function capture(page: Page, base: string, info: PageInfo) {
-  const { component, block } = resolveRoute(info.href);
+  const { component, block, guide } = resolveRoute(info.href);
+  const theme = guide?.slug === "styling";
   const entry = component ?? block;
   const slug = entry?.slug ?? "";
-  const selector = entry
-    ? `[data-example="${demos[slug] ?? slug}"] .demo-preview`
-    : ".specimen .wheel";
-  await page.goto(new URL(entry ? info.href : homeHref, base).href, {
+  const selector = theme
+    ? "[data-theme-editor] > div:first-child"
+    : entry
+      ? `[data-example="${demos[slug] ?? slug}"] .demo-preview`
+      : ".specimen .wheel";
+  await page.goto(new URL(entry || theme ? info.href : homeHref, base).href, {
     waitUntil: "domcontentloaded",
   });
   const example = page.locator(selector).first();
@@ -129,9 +132,9 @@ async function capture(page: Page, base: string, info: PageInfo) {
         : info.href === homeHref
           ? "wheelshed.github.io/ui"
           : `wheelshed.github.io${info.href.slice(0, -1)}`,
-      width: block ? 760 : entry ? 368 : 486,
+      width: theme ? 640 : block ? 760 : entry ? 368 : 486,
       scale: block ? 0.665 : entry ? 2.15 : 1.03,
-      overlay: overlays.has(slug),
+      overlay: !!theme || overlays.has(slug),
       trigger:
         slug === "tooltip"
           ? `${selector} button`

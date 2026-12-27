@@ -13,6 +13,7 @@ React components for building tools. Built with [Base UI](https://base-ui.com/re
 - [Rename a project](https://wheelshed.github.io/ui/docs/components/dialog/) with a controlled dialog. Cancel with Escape and check where focus returns.
 - [Filter and tag skills](https://wheelshed.github.io/ui/docs/components/combobox/?section=ex-multiple) with a multi-select combobox.
 - [Set a price range](https://wheelshed.github.io/ui/docs/components/slider/?section=ex-range) with two individually named thumbs.
+- [Build a theme](https://wheelshed.github.io/ui/docs/styling/) and share a link to both color schemes or copy the CSS.
 - [Rotate a Reuleaux triangle](https://wheelshed.github.io/ui/bench/), change units and export the drawing as a physical-size SVG.
 
 The docs run the examples you copy. Pick an installation method and the code samples use the corresponding imports. Choose English or 简体中文 in the header.

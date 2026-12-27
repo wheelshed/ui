@@ -1,6 +1,6 @@
 import { Button } from "@wheelshed/ui/button";
 import { ArrowRight, ArrowUpRight, FolderDown } from "lucide-react";
-import type { ReactNode } from "react";
+import { lazy, type ReactNode, Suspense } from "react";
 import { CodeBlock } from "../components/code-block";
 import { DemoFrame } from "../components/demo-frame";
 import { Install } from "../components/install";
@@ -35,12 +35,7 @@ const tokens = [
   "warning",
   "danger",
 ];
-const themeCode = `:root {
-  --ws-accent: light-dark(#2760d8, #86adff);
-  --ws-focus: light-dark(#1d4eb0, #a4c3ff);
-  --ws-radius-sm: 8px;
-  --ws-radius-md: 12px;
-}`;
+const ThemeEditor = lazy(() => import("../components/theme-editor"));
 const override = `<Button
   variant="solid"
   className={(state) => state.disabled ? "opacity-60" : "rounded-full"}
@@ -203,6 +198,43 @@ export function guideContent(
             </>,
           ),
           topic(
+            "next",
+            "Next.js App Router",
+            <>
+              <p>
+                {zh
+                  ? "在根布局里引入全局样式。可以在服务端页面里把 Button 传给 DialogTrigger。需要 useState 或 onClick 时，将这部分交互放进带有「use client」指令的组件。"
+                  : "Import your global stylesheet in the root layout. A Server Component can pass Button to DialogTrigger. Keep state and event handlers in a Client Component."}
+              </p>
+              {code(
+                `import { Button } from "${prefix}button";
+import {
+  Dialog,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from "${prefix}dialog";
+
+export default function Page() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="solid" />}>
+        ${zh ? "项目详情" : "Project details"}
+      </DialogTrigger>
+      <DialogPopup>
+        <DialogTitle>Atlas</DialogTitle>
+      </DialogPopup>
+    </Dialog>
+  );
+}`,
+                "app/page.tsx",
+              )}
+              <a className="text-link" href={componentHref("dialog")}>
+                {zh ? "安装 Dialog 及其依赖" : "Install Dialog and its dependencies"}
+              </a>
+            </>,
+          ),
+          topic(
             "portals",
             zh ? "浮层与主题" : "Portals and themes",
             <>
@@ -223,6 +255,23 @@ export function guideContent(
       return {
         summary: description,
         topics: [
+          topic(
+            "override",
+            zh ? "主题编辑器" : "Theme editor",
+            <>
+              <p>
+                {zh
+                  ? "选择强调色和圆角，在浅色与深色预览中试用控件。编辑器会根据默认背景调整色值。把生成的 CSS 放在全局样式导入之后。"
+                  : "Pick an accent and a corner radius. Try the controls in both previews. Colors adjust for contrast on the default surfaces. Paste the CSS after your global imports."}
+              </p>
+              <Suspense fallback={<span role="status">{zh ? "载入中…" : "Loading…"}</span>}>
+                <ThemeEditor locale={locale} />
+              </Suspense>
+              <a className="text-link" href={`${REPO}/blob/main/packages/ui/src/styles/tokens.css`}>
+                {zh ? "查看全部变量" : "View all tokens"}
+              </a>
+            </>,
+          ),
           topic(
             "colors",
             zh ? "颜色变量" : "Colors",
@@ -260,21 +309,6 @@ export function guideContent(
                   "\ndelete document.documentElement.dataset.theme;",
                 "theme.ts",
               )}
-            </>,
-          ),
-          topic(
-            "override",
-            zh ? "替换默认值" : "Override tokens",
-            <>
-              <p>
-                {zh
-                  ? "将覆盖规则放在全局样式引入之后。下面的规则会更改强调色、焦点色和圆角。"
-                  : "Add overrides after the global imports. This example changes the accent, focus outline and corner radii."}
-              </p>
-              {code(themeCode, "globals.css", "css")}
-              <a className="text-link" href={`${REPO}/blob/main/packages/ui/src/styles/tokens.css`}>
-                {zh ? "查看全部变量" : "View all tokens"}
-              </a>
             </>,
           ),
         ],

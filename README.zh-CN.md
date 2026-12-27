@@ -13,6 +13,7 @@
 - [重命名项目](https://wheelshed.github.io/ui/docs/components/dialog/)，按 Escape 取消，观察焦点如何回到触发按钮。
 - [按关键词选择技能](https://wheelshed.github.io/ui/docs/components/combobox/?section=ex-multiple)，添加或移除多个标签。
 - [选择价格区间](https://wheelshed.github.io/ui/docs/components/slider/?section=ex-range)，试试用键盘分别调节两个滑块。
+- [编辑主题](https://wheelshed.github.io/ui/docs/styling/)，同时预览明暗效果，复制 CSS 或分享主题链接。
 - [旋转勒洛三角形](https://wheelshed.github.io/ui/bench/)，切换单位并导出保留实际尺寸的 SVG。
 
 通过页头的语言按钮切换中英文。每个示例的代码都来自页面里的实际演示，导入路径会跟着安装方式变化。

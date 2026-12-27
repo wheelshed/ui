@@ -25,6 +25,62 @@
         }
       } catch {}
     </script>
+    <script>
+      // This must run before the hashed entry script, including when that script is missing.
+      (() => {
+        const key = "_ws_retry";
+        const initial = new URL(location.href);
+        const retried = initial.searchParams.has(key);
+        if (retried) {
+          initial.searchParams.delete(key);
+          history.replaceState(history.state, "", initial);
+        }
+
+        let recovering = false;
+        function recover() {
+          if (recovering) return;
+          recovering = true;
+          if (!retried && navigator.onLine) {
+            const url = new URL(location.href);
+            url.searchParams.set(key, String(Date.now()));
+            location.replace(url);
+            return;
+          }
+          function offerRetry() {
+            let locale;
+            try { locale = localStorage.getItem("ws-ui-locale"); } catch {}
+            const zh = (locale || navigator.language).startsWith("zh");
+            const main = document.createElement("main");
+            main.className = "readable-page";
+            main.lang = zh ? "zh-CN" : "en";
+            const title = document.createElement("h1");
+            title.textContent = zh ? "页面未能载入" : "This page couldn’t load";
+            const retry = document.createElement("button");
+            retry.type = "button";
+            retry.className = "ws-control px-3 h-9";
+            retry.textContent = zh ? "重新载入" : "Reload page";
+            retry.addEventListener("click", () => location.reload());
+            main.append(title, retry);
+            document.body.replaceChildren(main);
+            retry.focus();
+          }
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", offerRetry, { once: true });
+          } else offerRetry();
+        }
+        window.addEventListener("error", ({ target }) => {
+          if ((target instanceof HTMLScriptElement && target.type === "module") ||
+              (target instanceof HTMLLinkElement && target.rel === "stylesheet")) {
+            recover();
+          }
+        }, true);
+        window.addEventListener("vite:preloadError", (event) => {
+          if (!/dynamically imported module|importing a module script failed|preload css/i.test(event.payload?.message)) return;
+          event.preventDefault();
+          recover();
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

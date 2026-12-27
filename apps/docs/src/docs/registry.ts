@@ -24,8 +24,8 @@ export const GUIDES = [
   {
     slug: "styling",
     description: {
-      en: "CSS variables prefixed with --ws- control colors, typography, radii and shadows. Override the theme for the app or customize a single instance.",
-      zh: "一套以 --ws- 开头的 CSS 变量控制颜色、字体、圆角和阴影。可以统一更换主题，也可以只调整某个实例。",
+      en: "Customize colors and corners, compare light and dark modes, then copy the CSS or share your theme.",
+      zh: "自定义组件颜色和圆角，比较浅色与深色效果。将 CSS 复制到项目，或把主题链接分享给同事。",
     },
     title: { en: "Theming", zh: "主题与样式" },
   },
@@ -120,7 +120,14 @@ const SEARCH: SearchResult[] = [
     href: guideHref(slug),
     title,
     section: intro,
-    keywords: [slug],
+    keywords: [
+      slug,
+      ...(slug === "styling"
+        ? ["Theme editor", "CSS", "主题编辑器", "强调色", "圆角"]
+        : slug === "installation"
+          ? ["Next.js", "NextJS", "Vite", "Tailwind CSS"]
+          : []),
+    ],
   })),
   ...BLOCKS.map(({ slug, title, description }) => ({
     href: blockHref(slug),
