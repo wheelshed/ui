@@ -3,18 +3,19 @@
   "name": "checkbox-group",
   "type": "registry:ui",
   "title": "Checkbox Group",
-  "description": "Wheel Shed industrial drafting Checkbox Group primitive built on Base UI.",
+  "description": "Manage multiple checkboxes as one list of selected values.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/checkbox-group.tsx",
       "type": "registry:ui",
-      "content": "import { CheckboxGroup as CheckboxGroupPrimitive } from \"@base-ui/react/checkbox-group\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CheckboxGroupProps extends CheckboxGroupPrimitive.Props {}\n\nexport function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {\n  return (\n    <CheckboxGroupPrimitive\n      data-slot=\"checkbox-group\"\n      className={cn(\"flex flex-col gap-2\", className)}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { CheckboxGroup as CheckboxGroupPrimitive } from \"@base-ui/react/checkbox-group\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface CheckboxGroupProps extends CheckboxGroupPrimitive.Props {}\n\nexport function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {\n  return (\n    <CheckboxGroupPrimitive\n      data-slot=\"checkbox-group\"\n      className={cn(\"flex flex-col gap-2\", className)}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset";
 import { cn } from "../lib/cn";
 
@@ -18,10 +20,7 @@ export function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend
   return (
     <FieldsetPrimitive.Legend
       data-slot="fieldset-legend"
-      className={cn(
-        "px-1.5 font-ws-mono text-[10.5px] uppercase tracking-[0.1em] text-ws-label",
-        className,
-      )}
+      className={cn("px-1.5 font-ws-sans text-sm font-medium text-ws-ink", className)}
       {...props}
     />
   );

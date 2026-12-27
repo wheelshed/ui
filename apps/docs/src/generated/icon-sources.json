@@ -1,0 +1,18 @@
+[
+  "accordion",
+  "autocomplete",
+  "button",
+  "checkbox",
+  "collapsible",
+  "combobox",
+  "context-menu",
+  "dialog",
+  "drawer",
+  "menu",
+  "navigation-menu",
+  "number-field",
+  "password-field",
+  "select",
+  "spinner",
+  "toast"
+]

@@ -1,5 +1,3 @@
-/* Wheel Shed UI — Base Drafting Disciplines */
-
 .ws-root {
   background-color: var(--ws-bg);
   color: var(--ws-ink);
@@ -10,21 +8,9 @@
 
 .ws-dot-grid {
   background-color: var(--ws-bg);
-  background-image: radial-gradient(var(--ws-dot-grid) 1px, transparent 1px);
+  background-image: radial-gradient(var(--ws-dot-grid) 0.8px, transparent 1px);
   background-size: 24px 24px;
   background-position: var(--ws-ruler-size) var(--ws-ruler-size);
-}
-
-@media (max-width: 560px) {
-  .ws-dot-grid {
-    background-image:
-      radial-gradient(var(--ws-dot-grid) 1px, transparent 1px),
-      radial-gradient(var(--ws-dot-grid) 1px, transparent 1px);
-    background-position:
-      12px 12px,
-      0 0;
-    background-size: 24px 24px;
-  }
 }
 
 .ws-ruler-x {
@@ -62,10 +48,98 @@
   isolation: isolate;
 }
 
+@layer components {
+  .ws-focus:focus-visible,
+  .ws-focus-within:focus-within {
+    outline: 2px solid var(--ws-focus);
+    outline-offset: 2px;
+  }
+
+  .ws-control {
+    border: 1px solid var(--ws-rule-tick);
+    border-radius: var(--ws-radius-sm);
+    background-color: var(--ws-surface-raised);
+    color: var(--ws-ink);
+    box-shadow: var(--ws-shadow-control);
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  @media (hover: hover) {
+    .ws-control:hover {
+      border-color: var(--ws-rule-strong);
+    }
+  }
+
+  .ws-control:focus-within,
+  .ws-control[data-popup-open] {
+    outline: none;
+    border-color: var(--ws-focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-focus) 16%, transparent);
+  }
+
+  .ws-control:is(:disabled, [data-disabled]) {
+    box-shadow: none;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  .ws-control:is([data-invalid], [aria-invalid="true"]) {
+    border-color: var(--ws-danger);
+  }
+
+  .ws-control:is([data-invalid], [aria-invalid="true"]):focus-within {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-danger) 16%, transparent);
+  }
+
+  .ws-popup {
+    max-width: var(--available-width, calc(100vw - 1rem));
+    max-height: var(--available-height, calc(100dvh - 1rem));
+    overflow: auto;
+    overscroll-behavior: contain;
+    transform-origin: var(--transform-origin);
+    border: 1px solid var(--ws-rule);
+    border-radius: var(--ws-radius-md);
+    background: var(--ws-surface-raised);
+    color: var(--ws-ink);
+    box-shadow: var(--ws-shadow-popup);
+    outline: none;
+    transition:
+      scale 160ms var(--ws-ease-out),
+      opacity 120ms ease;
+  }
+
+  .ws-popup:is([data-starting-style], [data-ending-style]) {
+    scale: 0.98;
+    opacity: 0;
+  }
+
+  .ws-popup[data-instant] {
+    transition-duration: 0ms;
+  }
+
+  @media (forced-colors: active) {
+    .ws-control:focus-within {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ws-motion,
+  :is(.ws-motion, .ws-popup, .ws-control, .ws-focus, [data-slot][class*="ws-"]),
   .ws-motion * {
+    transition-duration: 0s;
     animation-duration: 0.01ms;
-    transition-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+@keyframes ws-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
   }
 }

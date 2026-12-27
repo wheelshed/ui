@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "Keep an important message next to the content it concerns.",
+  "registryDependencies": [
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface AlertProps extends ComponentProps<\"div\"> {\n  variant?: \"default\" | \"danger\" | \"success\" | \"warning\";\n}\n\nexport function Alert({ variant = \"default\", className, ...props }: AlertProps) {\n  return (\n    <div\n      data-slot=\"alert\"\n      role={variant === \"danger\" ? \"alert\" : \"status\"}\n      className={cn(\n        \"grid w-full min-w-0 grid-cols-[0_minmax(0,1fr)] gap-y-1 rounded-ws-md border px-4 py-3 text-sm has-[>svg]:grid-cols-[1rem_minmax(0,1fr)] has-[>svg]:gap-x-2.5 [&>svg]:row-span-2 [&>svg]:mt-0.5 [&>svg]:size-4\",\n        {\n          default: \"border-ws-rule bg-ws-surface-raised text-ws-ink\",\n          danger: \"border-ws-danger/25 bg-ws-danger-subtle text-ws-danger\",\n          success: \"border-ws-success/25 bg-ws-success/5 text-ws-success\",\n          warning: \"border-ws-warning/25 bg-ws-warning/5 text-ws-warning\",\n        }[variant],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function AlertTitle({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-title\"\n      className={cn(\"col-start-2 font-semibold\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AlertDescription({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-description\"\n      className={cn(\n        \"col-start-2 text-pretty text-ws-muted [&_a]:underline [&_a]:underline-offset-2\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

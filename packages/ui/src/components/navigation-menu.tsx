@@ -1,3 +1,5 @@
+"use client";
+
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
 import { ChevronDown } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -33,8 +35,8 @@ export function NavigationMenuTrigger({
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
       className={cn(
-        "group inline-flex h-[28px] cursor-pointer items-center gap-1.5 rounded-ws-sm border border-transparent px-2.5",
-        "font-ws-mono text-[11px] uppercase tracking-[0.08em] text-ws-muted outline-none",
+        "group inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-ws-sm border border-transparent px-2.5",
+        "font-ws-sans text-sm font-medium text-ws-muted ws-focus",
         "transition-[border-color,color,background-color] duration-150",
         "hover:border-ws-rule hover:bg-ws-surface hover:text-ws-ink",
         "focus-visible:border-ws-accent focus-visible:text-ws-ink",
@@ -56,9 +58,9 @@ export function NavigationMenuLink({ className, ...props }: NavigationMenuPrimit
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "block rounded-ws-sm px-2.5 py-2 text-[13px] text-ws-ink no-underline outline-none",
+        "block rounded-ws-sm px-2.5 py-2 text-sm text-ws-ink no-underline ws-focus",
         "transition-colors duration-140 hover:bg-ws-surface focus-visible:bg-ws-surface",
-        "data-[active]:text-ws-accent",
+        "data-[active]:text-ws-focus",
         className,
       )}
       {...props}
@@ -73,7 +75,7 @@ export function NavigationMenuContent({
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
-      className={cn("p-2 outline-none", className)}
+      className={cn("p-2 ws-focus", className)}
       {...props}
     />
   );
@@ -87,16 +89,10 @@ export function NavigationMenuPopup({
 }: NavigationMenuPrimitive.Popup.Props & { sideOffset?: number }) {
   return (
     <NavigationMenuPrimitive.Portal>
-      <NavigationMenuPrimitive.Positioner sideOffset={sideOffset} className="z-50 outline-none">
+      <NavigationMenuPrimitive.Positioner sideOffset={sideOffset} className="z-50 ws-focus">
         <NavigationMenuPrimitive.Popup
           data-slot="navigation-menu-popup"
-          className={cn(
-            "relative origin-[var(--transform-origin)] overflow-hidden rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised text-ws-ink shadow-[var(--ws-shadow-popup)]",
-            "transition-[transform,opacity,width,height] duration-180 ease-[var(--ws-ease-out)]",
-            "data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0",
-            "data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0",
-            className,
-          )}
+          className={cn("ws-popup relative overflow-hidden", className)}
           {...props}
         >
           <NavigationMenuPrimitive.Viewport className="relative h-full w-full overflow-hidden">

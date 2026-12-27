@@ -1,3 +1,5 @@
+"use client";
+
 import { PasswordFieldPreview as PasswordFieldPrimitive } from "@base-ui/react/password-field";
 import { Eye, EyeOff } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -8,13 +10,7 @@ export function PasswordFieldGroup({ className, ...props }: PasswordFieldPrimiti
   return (
     <PasswordFieldPrimitive.Group
       data-slot="password-field-group"
-      className={cn(
-        "flex h-[30px] w-full items-center rounded-ws-sm border border-ws-rule-tick bg-ws-bg",
-        "transition-[border-color] duration-150 ease-[var(--ws-ease-out)]",
-        "hover:border-ws-rule-strong focus-within:border-ws-accent",
-        "data-[invalid]:border-ws-danger data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
-        className,
-      )}
+      className={cn("ws-control flex h-8 min-w-0 w-full items-center", className)}
       {...props}
     />
   );
@@ -25,8 +21,7 @@ export function PasswordFieldInput({ className, ...props }: PasswordFieldPrimiti
     <PasswordFieldPrimitive.Input
       data-slot="password-field-input"
       className={cn(
-        "h-full min-w-0 flex-1 bg-transparent px-2.5 font-ws-mono text-[12px] text-ws-ink outline-none",
-        "placeholder:font-ws-mono placeholder:text-[11px] placeholder:tracking-[0.04em] placeholder:text-ws-label",
+        "h-full min-w-0 flex-1 bg-transparent px-2.5 text-base text-ws-ink outline-none placeholder:text-ws-label sm:text-sm",
         className,
       )}
       {...props}
@@ -41,11 +36,10 @@ export function PasswordFieldToggle({
 }: PasswordFieldPrimitive.Toggle.Props) {
   return (
     <PasswordFieldPrimitive.Toggle
+      aria-label="Show password"
       data-slot="password-field-toggle"
       className={cn(
-        "inline-flex h-full w-[30px] shrink-0 cursor-pointer items-center justify-center border-l border-ws-rule text-ws-muted",
-        "outline-none transition-[color,background-color] duration-150",
-        "hover:bg-ws-surface hover:text-ws-ink focus-visible:text-ws-accent",
+        "ws-focus inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ws-muted transition-colors hover:text-ws-ink focus-visible:-outline-offset-2 me-0.5",
         className,
       )}
       {...props}

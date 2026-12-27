@@ -3,18 +3,19 @@
   "name": "separator",
   "type": "registry:ui",
   "title": "Separator",
-  "description": "Wheel Shed industrial drafting Separator primitive built on Base UI.",
+  "description": "Separate adjacent content vertically or horizontally.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/separator.tsx",
       "type": "registry:ui",
-      "content": "import { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\";\nimport type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SeparatorProps extends SeparatorPrimitive.Props {\n  /** Optional centered uppercase mono label for drafting section breaks */\n  label?: React.ReactNode;\n}\n\nexport function Separator({\n  className,\n  orientation = \"horizontal\",\n  label,\n  ...props\n}: SeparatorProps) {\n  if (label && orientation === \"horizontal\") {\n    return (\n      <div\n        data-slot=\"separator-labeled\"\n        className={cn(\"flex w-full items-center gap-3\", className)}\n      >\n        <SeparatorPrimitive\n          orientation=\"horizontal\"\n          className=\"h-px flex-1 bg-ws-rule\"\n          {...props}\n        />\n        <span className=\"font-ws-mono text-[10px] uppercase tracking-[0.1em] text-ws-label select-none\">\n          {label}\n        </span>\n        <SeparatorPrimitive\n          orientation=\"horizontal\"\n          className=\"h-px flex-1 bg-ws-rule\"\n          aria-hidden=\"true\"\n        />\n      </div>\n    );\n  }\n\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn(\n        \"shrink-0 bg-ws-rule\",\n        orientation === \"horizontal\" ? \"h-px w-full\" : \"h-full w-px\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Separator as SeparatorPrimitive } from \"@base-ui/react/separator\";\nimport type * as React from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface SeparatorProps extends SeparatorPrimitive.Props {\n  /** Optional label for horizontal section breaks */\n  label?: React.ReactNode;\n}\n\nexport function Separator({\n  className,\n  orientation = \"horizontal\",\n  label,\n  ...props\n}: SeparatorProps) {\n  if (label != null && orientation === \"horizontal\") {\n    return (\n      <div data-slot=\"separator-labeled\" className=\"flex w-full items-center gap-3\">\n        <SeparatorPrimitive\n          orientation=\"horizontal\"\n          className={cn(\"h-px flex-1 bg-ws-rule\", className)}\n          {...props}\n        />\n        <span className=\"font-ws-sans text-sm font-medium text-ws-ink select-none\">{label}</span>\n        <SeparatorPrimitive\n          orientation=\"horizontal\"\n          className=\"h-px flex-1 bg-ws-rule\"\n          aria-hidden=\"true\"\n        />\n      </div>\n    );\n  }\n\n  return (\n    <SeparatorPrimitive\n      data-slot=\"separator\"\n      orientation={orientation}\n      className={cn(\n        \"shrink-0 bg-ws-rule\",\n        orientation === \"horizontal\" ? \"h-px w-full\" : \"h-full w-px\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

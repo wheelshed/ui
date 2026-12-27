@@ -1,3 +1,5 @@
+"use client";
+
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import type * as React from "react";
 import { cn } from "../lib/cn";
@@ -29,12 +31,12 @@ export function AlertDialogPopup({
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogBackdrop />
-      <AlertDialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <AlertDialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain p-4">
         <AlertDialogPrimitive.Popup
           data-slot="alert-dialog-popup"
           className={cn(
-            "relative w-full max-w-[400px] origin-center rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-5 text-ws-ink shadow-[var(--ws-shadow-popup)] outline-none",
-            "transition-[transform,opacity] duration-180 ease-[var(--ws-ease-out)]",
+            "relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain origin-center rounded-ws-md border border-ws-rule bg-ws-surface-raised p-5 sm:p-6 text-ws-ink shadow-ws-popup outline-none",
+            "transition-[scale,translate,opacity] duration-180 ease-[var(--ws-ease-out)]",
             "data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0",
             "data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0",
             className,
@@ -53,7 +55,7 @@ export function AlertDialogTitle({ className, ...props }: AlertDialogPrimitive.T
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "m-0 font-ws-sans text-[15px] font-semibold tracking-[-0.02em] text-ws-ink",
+        "m-0 font-ws-sans text-lg font-semibold tracking-[-0.02em] text-ws-ink",
         className,
       )}
       {...props}
@@ -68,20 +70,17 @@ export function AlertDialogDescription({
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
-      className={cn("mt-1.5 mb-0 text-[13px] leading-relaxed text-ws-muted", className)}
+      className={cn("mt-1.5 mb-0 text-sm leading-relaxed text-ws-muted", className)}
       {...props}
     />
   );
 }
 
-export function AlertDialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function AlertDialogFooter({ className, ...props }: React.ComponentPropsWithRef<"div">) {
   return (
     <div
       data-slot="alert-dialog-footer"
-      className={cn(
-        "mt-5 flex items-center justify-end gap-2 border-t border-ws-rule pt-4",
-        className,
-      )}
+      className={cn("mt-6 flex flex-wrap items-center justify-end gap-2", className)}
       {...props}
     />
   );

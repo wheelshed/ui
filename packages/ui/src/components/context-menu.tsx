@@ -1,3 +1,5 @@
+"use client";
+
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
 import { ChevronRight } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -10,21 +12,20 @@ export const ContextMenuSubmenuRoot = ContextMenuPrimitive.SubmenuRoot;
 
 export function ContextMenuPopup({
   className,
+  positionerProps,
   children,
   ...props
-}: ContextMenuPrimitive.Popup.Props) {
+}: ContextMenuPrimitive.Popup.Props & { positionerProps?: ContextMenuPrimitive.Positioner.Props }) {
   return (
     <ContextMenuPrimitive.Portal>
-      <ContextMenuPrimitive.Positioner className="z-50 outline-none">
+      <ContextMenuPrimitive.Positioner
+        className="z-50 outline-none"
+        collisionPadding={8}
+        {...positionerProps}
+      >
         <ContextMenuPrimitive.Popup
           data-slot="context-menu-popup"
-          className={cn(
-            "min-w-[180px] origin-[var(--transform-origin)] rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-1 text-ws-ink shadow-[var(--ws-shadow-popup)] outline-none",
-            "transition-[transform,opacity] duration-140 ease-[var(--ws-ease-out)]",
-            "data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0",
-            "data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0",
-            className,
-          )}
+          className={cn("ws-popup min-w-44 p-1", className)}
           {...props}
         >
           {children}
@@ -42,7 +43,7 @@ export function ContextMenuGroupLabel({
     <ContextMenuPrimitive.GroupLabel
       data-slot="context-menu-group-label"
       className={cn(
-        "px-2 py-1.5 font-ws-mono text-[10px] uppercase tracking-[0.1em] text-ws-label select-none",
+        "px-2 py-1.5 font-ws-sans text-xs font-medium text-ws-muted select-none",
         className,
       )}
       {...props}
@@ -55,7 +56,7 @@ export function ContextMenuItem({ className, ...props }: ContextMenuPrimitive.It
     <ContextMenuPrimitive.Item
       data-slot="context-menu-item"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 rounded-ws-sm px-2 py-1.5 text-[12.5px] text-ws-ink select-none outline-none",
+        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
         "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
@@ -73,14 +74,14 @@ export function ContextMenuCheckboxItem({
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded-ws-sm px-2 py-1.5 text-[12.5px] text-ws-ink select-none outline-none",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
         "data-[highlighted]:bg-ws-surface",
         className,
       )}
       {...props}
     >
       <span className="inline-flex size-3 items-center justify-center">
-        <ContextMenuPrimitive.CheckboxItemIndicator className="size-[5px] rounded-full bg-ws-accent" />
+        <ContextMenuPrimitive.CheckboxItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
       </span>
       <span className="flex-1">{children}</span>
     </ContextMenuPrimitive.CheckboxItem>
@@ -96,14 +97,14 @@ export function ContextMenuRadioItem({
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded-ws-sm px-2 py-1.5 text-[12.5px] text-ws-ink select-none outline-none",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
         "data-[highlighted]:bg-ws-surface",
         className,
       )}
       {...props}
     >
       <span className="inline-flex size-3 items-center justify-center">
-        <ContextMenuPrimitive.RadioItemIndicator className="size-[5px] rounded-full bg-ws-accent" />
+        <ContextMenuPrimitive.RadioItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
       </span>
       <span className="flex-1">{children}</span>
     </ContextMenuPrimitive.RadioItem>
@@ -119,7 +120,7 @@ export function ContextMenuSubmenuTrigger({
     <ContextMenuPrimitive.SubmenuTrigger
       data-slot="context-menu-submenu-trigger"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 rounded-ws-sm px-2 py-1.5 text-[12.5px] text-ws-ink select-none outline-none",
+        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
         "data-[highlighted]:bg-ws-surface",
         className,
       )}

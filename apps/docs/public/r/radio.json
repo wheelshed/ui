@@ -3,18 +3,19 @@
   "name": "radio",
   "type": "registry:ui",
   "title": "Radio",
-  "description": "Wheel Shed industrial drafting Radio primitive built on Base UI.",
+  "description": "Represent one option inside a radio group.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/radio.tsx",
       "type": "registry:ui",
-      "content": "import { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface RadioProps extends RadioPrimitive.Root.Props {}\n\nexport function Radio({ className, ...props }: RadioProps) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio\"\n      className={cn(\n        \"inline-flex size-[16px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-ws-rule-strong bg-ws-bg\",\n        \"outline-none transition-[transform,border-color] duration-150 ease-[var(--ws-ease-out)]\",\n        \"hover:border-ws-accent focus-visible:border-ws-accent\",\n        \"data-[checked]:border-ws-ink\",\n        \"active:scale-[0.94] disabled:pointer-events-none disabled:opacity-40\",\n        className,\n      )}\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        data-slot=\"radio-indicator\"\n        className=\"size-[6px] rounded-full bg-ws-accent transition-transform duration-150 ease-[var(--ws-ease-out)] data-[starting-style]:scale-50 data-[ending-style]:scale-50\"\n      />\n    </RadioPrimitive.Root>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface RadioProps extends RadioPrimitive.Root.Props {}\n\nexport function Radio({ className, children, ...props }: RadioProps) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio\"\n      className={cn(\n        \"ws-focus relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ws-ink/45 bg-ws-surface-raised shadow-ws-control\",\n        \"after:absolute after:-inset-1 after:content-[''] transition-colors duration-150 hover:border-ws-ink data-checked:border-ws-ink data-checked:bg-ws-ink\",\n        \"data-invalid:border-ws-danger data-disabled:pointer-events-none data-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      {children ?? (\n        <RadioPrimitive.Indicator\n          data-slot=\"radio-indicator\"\n          className=\"size-1.5 rounded-full bg-ws-bg forced-colors:bg-[Highlight]\"\n        />\n      )}\n    </RadioPrimitive.Root>\n  );\n}\n"
     }
   ]
 }

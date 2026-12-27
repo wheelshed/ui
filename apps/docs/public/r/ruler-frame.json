@@ -3,15 +3,16 @@
   "name": "ruler-frame",
   "type": "registry:ui",
   "title": "Ruler Frame",
-  "description": "Wheel Shed industrial drafting Ruler Frame primitive built on Base UI.",
+  "description": "Add reference ticks to the top and left edges of a canvas.",
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/ruler-frame.tsx",
       "type": "registry:ui",
-      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface RulerFrameProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Position rulers fixed to the viewport or relative to this container */\n  mode?: \"viewport\" | \"contained\";\n  /** Show subtle 3px origin pip inside top-left corner cell */\n  originPip?: boolean;\n}\n\nexport function RulerFrame({\n  className,\n  mode = \"contained\",\n  originPip = true,\n  children,\n  ...props\n}: RulerFrameProps) {\n  const pos = mode === \"viewport\" ? \"fixed\" : \"absolute\";\n\n  return (\n    <div\n      data-slot=\"ruler-frame\"\n      data-mode={mode}\n      className={cn(\n        \"relative\",\n        mode === \"contained\" && \"overflow-hidden border border-ws-rule bg-ws-bg\",\n        className,\n      )}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className={cn(\n          pos,\n          \"top-0 left-0 z-20 hidden size-6 place-items-center border-r border-b border-ws-rule bg-ws-bg pointer-events-none sm:grid\",\n        )}\n      >\n        {originPip ? <span className=\"size-[3px] rounded-full bg-ws-rule-strong\" /> : null}\n      </div>\n      <div\n        aria-hidden=\"true\"\n        className={cn(\n          pos,\n          \"ws-ruler-x top-0 right-0 left-6 z-10 hidden h-6 pointer-events-none sm:block\",\n        )}\n      />\n      <div\n        aria-hidden=\"true\"\n        className={cn(\n          pos,\n          \"ws-ruler-y top-6 bottom-0 left-0 z-10 hidden w-6 pointer-events-none sm:block\",\n        )}\n      />\n      <div className=\"sm:pt-6 sm:pl-6\">{children}</div>\n    </div>\n  );\n}\n"
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface RulerFrameProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Position rulers fixed to the viewport or relative to this container */\n  mode?: \"viewport\" | \"contained\";\n  /** Show subtle 3px origin pip inside top-left corner cell */\n  originPip?: boolean;\n}\n\nexport function RulerFrame({\n  className,\n  mode = \"contained\",\n  originPip = true,\n  children,\n  ...props\n}: RulerFrameProps) {\n  const pos = mode === \"viewport\" ? \"fixed\" : \"absolute\";\n\n  return (\n    <div\n      data-slot=\"ruler-frame\"\n      data-mode={mode}\n      className={cn(\n        \"relative\",\n        mode === \"contained\" && \"overflow-hidden border border-ws-rule bg-ws-bg\",\n        className,\n      )}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className={cn(\n          pos,\n          \"top-0 left-0 z-20 grid size-6 place-items-center border-r border-b border-ws-rule bg-ws-bg pointer-events-none\",\n        )}\n      >\n        {originPip ? <span className=\"size-[3px] rounded-full bg-ws-rule-strong\" /> : null}\n      </div>\n      <div\n        aria-hidden=\"true\"\n        className={cn(pos, \"ws-ruler-x top-0 right-0 left-6 z-10 h-6 pointer-events-none\")}\n      />\n      <div\n        aria-hidden=\"true\"\n        className={cn(pos, \"ws-ruler-y top-6 bottom-0 left-0 z-10 w-6 pointer-events-none\")}\n      />\n      <div className=\"pt-6 pl-6\">{children}</div>\n    </div>\n  );\n}\n"
     }
   ]
 }

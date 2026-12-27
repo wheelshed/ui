@@ -1,3 +1,5 @@
+"use client";
+
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import { X } from "lucide-react";
 import { cn } from "../lib/cn";
@@ -16,8 +18,7 @@ export function AutocompleteInputGroup({
     <AutocompletePrimitive.InputGroup
       data-slot="autocomplete-input-group"
       className={cn(
-        "flex h-[30px] w-full items-center gap-1 rounded-ws-sm border border-ws-rule-tick bg-ws-bg px-2.5",
-        "transition-[border-color] duration-150 hover:border-ws-rule-strong focus-within:border-ws-accent",
+        "ws-control flex min-h-8 w-full min-w-0 items-center gap-1 ps-2.5 pe-1",
         className,
       )}
       {...props}
@@ -30,8 +31,7 @@ export function AutocompleteInput({ className, ...props }: AutocompletePrimitive
     <AutocompletePrimitive.Input
       data-slot="autocomplete-input"
       className={cn(
-        "h-full min-w-0 flex-1 bg-transparent text-[13px] text-ws-ink outline-none",
-        "placeholder:font-ws-mono placeholder:text-[11px] placeholder:tracking-[0.04em] placeholder:text-ws-label",
+        "h-[30px] min-w-0 flex-1 bg-transparent text-base text-ws-ink outline-none placeholder:text-ws-label sm:text-sm",
         className,
       )}
       {...props}
@@ -46,9 +46,10 @@ export function AutocompleteClear({
 }: AutocompletePrimitive.Clear.Props) {
   return (
     <AutocompletePrimitive.Clear
+      aria-label="Clear"
       data-slot="autocomplete-clear"
       className={cn(
-        "inline-flex size-5 shrink-0 cursor-pointer items-center justify-center text-ws-muted outline-none hover:text-ws-ink",
+        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
         className,
       )}
       {...props}
@@ -60,22 +61,31 @@ export function AutocompleteClear({
 
 export function AutocompletePopup({
   className,
+  positionerProps,
   sideOffset = 5,
+  side = "bottom",
+  align = "start",
+  anchor,
   children,
   ...props
-}: AutocompletePrimitive.Popup.Props & { sideOffset?: number }) {
+}: AutocompletePrimitive.Popup.Props & {
+  positionerProps?: AutocompletePrimitive.Positioner.Props;
+  sideOffset?: number;
+} & Pick<AutocompletePrimitive.Positioner.Props, "side" | "align" | "anchor">) {
   return (
     <AutocompletePrimitive.Portal>
-      <AutocompletePrimitive.Positioner sideOffset={sideOffset} className="z-50 outline-none">
+      <AutocompletePrimitive.Positioner
+        sideOffset={sideOffset}
+        side={side}
+        align={align}
+        anchor={anchor}
+        className="z-50 outline-none"
+        collisionPadding={8}
+        {...positionerProps}
+      >
         <AutocompletePrimitive.Popup
           data-slot="autocomplete-popup"
-          className={cn(
-            "min-w-[var(--anchor-width)] origin-[var(--transform-origin)] rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-1 text-ws-ink shadow-[var(--ws-shadow-popup)] outline-none",
-            "transition-[transform,opacity] duration-140 ease-[var(--ws-ease-out)]",
-            "data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0",
-            "data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0",
-            className,
-          )}
+          className={cn("ws-popup flex min-w-(--anchor-width) flex-col p-1", className)}
           {...props}
         >
           {children}
@@ -89,7 +99,10 @@ export function AutocompleteList({ className, ...props }: AutocompletePrimitive.
   return (
     <AutocompletePrimitive.List
       data-slot="autocomplete-list"
-      className={cn("max-h-[240px] overflow-y-auto outline-none", className)}
+      className={cn(
+        "max-h-[min(20rem,calc(var(--available-height)-10px))] overflow-y-auto overscroll-contain outline-none",
+        className,
+      )}
       {...props}
     />
   );
@@ -100,7 +113,7 @@ export function AutocompleteItem({ className, ...props }: AutocompletePrimitive.
     <AutocompletePrimitive.Item
       data-slot="autocomplete-item"
       className={cn(
-        "flex cursor-pointer items-center rounded-ws-sm px-2 py-1.5 text-[12.5px] text-ws-ink select-none outline-none",
+        "flex cursor-pointer items-center min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
         "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
@@ -113,10 +126,23 @@ export function AutocompleteEmpty({ className, ...props }: AutocompletePrimitive
   return (
     <AutocompletePrimitive.Empty
       data-slot="autocomplete-empty"
-      className={cn(
-        "px-2 py-3 text-center font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label empty:p-0",
-        className,
-      )}
+      className={cn("px-3 py-5 text-center text-sm text-ws-muted empty:p-0", className)}
+      {...props}
+    />
+  );
+}
+
+export const AutocompleteStatus = AutocompletePrimitive.Status;
+export const AutocompleteRow = AutocompletePrimitive.Row;
+
+export function AutocompleteGroupLabel({
+  className,
+  ...props
+}: AutocompletePrimitive.GroupLabel.Props) {
+  return (
+    <AutocompletePrimitive.GroupLabel
+      data-slot="autocomplete-group-label"
+      className={cn("px-2 py-1.5 text-xs font-medium text-ws-muted", className)}
       {...props}
     />
   );

@@ -6,4 +6,5 @@
     }
   </style>
   <path class="ink" fill-rule="evenodd" d="M32 8A48 48 0 0 1 56 49.5A48 48 0 0 1 8 49.5A48 48 0 0 1 32 8ZM24 28H40V44H24Z"/>
+  <path d="M27 31h10v10H27z" fill="#f05414"/>
 </svg>

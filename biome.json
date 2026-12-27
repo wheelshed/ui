@@ -11,7 +11,9 @@
       "!**/.source",
       "!**/public/r",
       "!**/generated",
-      "!**/public"
+      "!**/public",
+      "e2e/**",
+      "playwright.config.ts"
     ]
   },
   "formatter": {
@@ -23,7 +25,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "a11y": {
         "noSvgWithoutTitle": "off",
         "noLabelWithoutControl": "off"

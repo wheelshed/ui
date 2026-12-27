@@ -6,6 +6,13 @@ export default defineConfig({
   dts: true,
   clean: true,
   unbundle: true,
+  // Output is one file per source module. The package check verifies client directives.
+  inputOptions: {
+    onLog(level, log, forward) {
+      if (log.code === "MODULE_LEVEL_DIRECTIVE" && log.message.includes("use client")) return;
+      forward(level, log);
+    },
+  },
   sourcemap: true,
   copy: [{ from: "src/styles", to: "dist" }],
   deps: {

@@ -3,20 +3,20 @@
   "name": "toggle",
   "type": "registry:ui",
   "title": "Toggle",
-  "description": "Wheel Shed industrial drafting Toggle primitive built on Base UI.",
+  "description": "Turn a single option on or off and keep its state visible.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@1.10.0",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "status-dot",
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/toggle.tsx",
       "type": "registry:ui",
-      "content": "import { Toggle as TogglePrimitive } from \"@base-ui/react/toggle\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst toggleVariants = cva(\n  [\n    \"group inline-flex shrink-0 items-center justify-center gap-[7px] select-none whitespace-nowrap\",\n    \"rounded-ws-sm border border-ws-rule-tick bg-ws-bg text-ws-muted\",\n    \"font-ws-mono text-[11px] leading-none uppercase tracking-[0.08em] tabular-nums\",\n    \"outline-none transition-[transform,border-color,color,background-color] duration-150 ease-[var(--ws-ease-out)]\",\n    \"hover:border-ws-accent hover:text-ws-ink\",\n    \"focus-visible:border-ws-accent focus-visible:text-ws-ink\",\n    \"active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40 cursor-pointer\",\n  ],\n  {\n    variants: {\n      variant: {\n        /** Signature Wheel Shed hardware switch: border/text stay uniform, only 5px LED switches orange/grey */\n        hardware: \"\",\n        /** Segmented fill toggle for toolbar & group selections */\n        surface: \"data-[pressed]:bg-ws-surface data-[pressed]:text-ws-ink\",\n      },\n      size: {\n        sm: \"h-[26px] px-2 text-[10px] gap-[5px]\",\n        md: \"h-[28px] px-2.5 text-[11px]\",\n        lg: \"h-[34px] px-3.5 text-[11px]\",\n      },\n    },\n    defaultVariants: {\n      variant: \"hardware\",\n      size: \"md\",\n    },\n  },\n);\n\nexport interface ToggleProps extends TogglePrimitive.Props, VariantProps<typeof toggleVariants> {\n  /** Show the 5px hardware status dot (defaults true for hardware variant) */\n  indicator?: boolean;\n}\n\nexport function Toggle({\n  className,\n  variant = \"hardware\",\n  size,\n  indicator,\n  children,\n  ...props\n}: ToggleProps) {\n  const showDot = indicator ?? variant === \"hardware\";\n\n  return (\n    <TogglePrimitive\n      data-slot=\"toggle\"\n      className={cn(toggleVariants({ variant, size }), className)}\n      {...props}\n    >\n      {showDot ? (\n        <span\n          aria-hidden=\"true\"\n          data-slot=\"status-dot\"\n          className=\"inline-block size-[5px] shrink-0 rounded-full bg-ws-muted opacity-42 transition-[background-color,opacity] duration-180 group-data-[pressed]:bg-ws-accent group-data-[pressed]:opacity-100\"\n        />\n      ) : null}\n      {children}\n    </TogglePrimitive>\n  );\n}\n\nexport { toggleVariants };\n"
+      "content": "\"use client\";\n\nimport { Toggle as TogglePrimitive } from \"@base-ui/react/toggle\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/wheelshed\";\n\nconst toggleVariants = cva(\n  [\n    \"ws-focus group/toggle inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-ws-sm border border-ws-rule-tick bg-ws-surface-raised font-ws-sans text-sm font-medium text-ws-muted select-none\",\n    \"transition-[background-color,color,scale] duration-150 hover:bg-ws-surface hover:text-ws-ink data-pressed:text-ws-ink data-disabled:pointer-events-none data-disabled:opacity-50 motion-safe:active:scale-[0.98]\",\n  ],\n  {\n    variants: {\n      variant: {\n        hardware: \"shadow-ws-control\",\n        surface: \"data-pressed:bg-ws-ink data-pressed:text-ws-bg\",\n      },\n      size: {\n        sm: \"h-7 gap-1.5 px-2.5 text-[13px]\",\n        md: \"h-8 px-3\",\n        lg: \"h-10 px-4 text-[15px]\",\n      },\n    },\n    defaultVariants: { variant: \"hardware\", size: \"md\" },\n  },\n);\n\nexport interface ToggleProps extends TogglePrimitive.Props, VariantProps<typeof toggleVariants> {\n  indicator?: boolean;\n}\n\nexport function Toggle({\n  className,\n  variant = \"hardware\",\n  size,\n  indicator,\n  children,\n  ...props\n}: ToggleProps) {\n  return (\n    <TogglePrimitive\n      data-slot=\"toggle\"\n      className={cn(toggleVariants({ variant, size }), className)}\n      {...props}\n    >\n      {(indicator ?? variant === \"hardware\") && (\n        <span\n          aria-hidden=\"true\"\n          data-slot=\"status-dot\"\n          className=\"size-1.5 shrink-0 rounded-full bg-ws-muted/40 transition-colors group-data-pressed/toggle:bg-ws-accent\"\n        />\n      )}\n      {children}\n    </TogglePrimitive>\n  );\n}\n\nexport { toggleVariants };\n"
     }
   ]
 }

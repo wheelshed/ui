@@ -1,376 +1,468 @@
+import { Button } from "@wheelshed/ui/button";
 import {
-  Button,
-  Separator,
-  Tabs,
-  TabsList,
-  TabsPanel,
-  TabsTab,
-  useToastManager,
-} from "@wheelshed/ui";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Copy } from "lucide-react";
-import { type Locale, t, UI_COPY } from "../docs/i18n";
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronRight,
+  Link2,
+} from "lucide-react";
+import { type ReactNode, Suspense, use, useEffect, useLayoutEffect, useState } from "react";
+import { type Entry, GROUPS } from "../docs/catalog";
+import { exampleCode, getSource } from "../docs/examples";
+import { guideContent } from "../docs/guides";
+import type { BiText, Locale } from "../docs/i18n";
+import { commands, cssImports, type InstallOptions, useInstall } from "../docs/install";
+import { type Prop, reference } from "../docs/reference";
 import {
-  buildComponentMarkdown,
-  type DocPage,
-  getPageHref,
-  getPageTitle,
-  ORDERED_PAGES,
+  componentHref,
+  EXAMPLES,
+  PAGES,
+  REPO,
+  type resolveRoute,
+  SITE,
+  sourceHref,
 } from "../docs/registry";
-import type { ComponentDoc, GuideDoc } from "../docs/types";
-import { COMPONENT_SOURCES } from "../generated/sources";
-import { CodeBlock } from "./code-block";
+import { CopyButton } from "./copy";
 import { DemoFrame } from "./demo-frame";
+import { Install } from "./install";
+import { Footer, Sidebar } from "./navigation";
 
-export interface TocItem {
-  id: string;
-  label: string;
-  depth?: number;
+type Route = ReturnType<typeof resolveRoute>;
+type PageProps = { locale: Locale; route: Route };
+type Topic = { id: string; title: string; content: ReactNode; minor?: boolean };
+type Section = Pick<Topic, "id" | "title" | "minor">;
+
+const sourceSets = new Map<string, Promise<BiText[]>>();
+function loadExamples(slug: string) {
+  let sources = sourceSets.get(slug);
+  if (!sources) {
+    const ids = [slug, ...(EXAMPLES[slug] ?? []).map((ex) => `${slug}-${ex.id}`)];
+    sources = Promise.all(ids.map(getSource));
+    sourceSets.set(slug, sources);
+  }
+  return sources;
 }
 
-export function getTocForPage(page: DocPage, locale: Locale): TocItem[] {
-  if (page.kind === "guide") {
-    return page.doc.sections.map((s) => ({
-      id: s.id,
-      label: t(s.title, locale),
-    }));
-  }
-  const items: TocItem[] = [
-    { id: "installation", label: t(UI_COPY.installation, locale) },
-    { id: "anatomy", label: t(UI_COPY.anatomy, locale) },
+function baseHref(entry: Entry) {
+  return entry.baseUiSlug ? `https://base-ui.com/react/components/${entry.baseUiSlug}` : null;
+}
+
+function markdown(
+  entry: Entry,
+  locale: Locale,
+  sources: string[],
+  options: InstallOptions,
+  props: Prop[],
+) {
+  const zh = locale === "zh";
+  const href = baseHref(entry);
+  const info = commands(sources.join("\n"), options, entry.slug);
+  const snippet = (lang: string, code: string) =>
+    [`\`\`\`${lang}`, code.trimEnd(), "```"].join("\n");
+  const previews = [
+    { id: "preview", title: { zh: "示例", en: "Example" } },
+    ...(EXAMPLES[entry.slug] ?? []),
   ];
-  if (page.doc.examples && page.doc.examples.length > 0) {
-    items.push({ id: "examples", label: t(UI_COPY.examples, locale) });
-    for (const ex of page.doc.examples) {
-      items.push({ id: `ex-${ex.id}`, label: t(ex.title, locale), depth: 1 });
-    }
-  }
-  items.push({ id: "api", label: t(UI_COPY.apiReference, locale) });
-  return items;
+  return [
+    `# ${entry.title}${zh ? ` · ${entry.titleZh}` : ""}`,
+    entry.description[locale],
+    SITE + componentHref(entry.slug),
+    zh ? "## 安装" : "## Installation",
+    ...(options.method === "package"
+      ? [snippet("sh", info.package), snippet("css", cssImports)]
+      : options.method === "cli"
+        ? [
+            snippet("sh", info.cli),
+            ...(info.icons
+              ? [zh ? "示例图标依赖 lucide-react。" : "The examples use lucide-react icons."]
+              : []),
+          ]
+        : [
+            zh
+              ? "手动复制以下清单中的文件和注册依赖。"
+              : "Copy the files and registry dependencies in the following manifests.",
+            ...info.deps.map((name) => `${SITE}r/${name}.json`),
+          ]),
+    ...previews.flatMap((ex, i) => [
+      `## ${ex.title[locale]}`,
+      snippet("tsx", exampleCode(sources[i]!, options.local)),
+    ]),
+    zh ? "## 常用属性" : "## Common props",
+    props
+      .map(
+        (row) =>
+          "- `" +
+          row.name +
+          "` · `" +
+          row.type +
+          "`" +
+          (row.initial ? (zh ? "（默认 " : " (default ") + row.initial + (zh ? "）" : ")") : "") +
+          " — " +
+          row.help[locale],
+      )
+      .join("\n"),
+    `[GitHub](${sourceHref(entry)})`,
+    ...(href ? [`[Base UI](${href})`] : []),
+  ].join("\n\n");
 }
 
-function PrevNextNav({
-  current,
-  locale,
-  onNavigate,
-}: {
-  current: DocPage;
-  locale: Locale;
-  onNavigate: (href: string) => void;
-}) {
-  const curHref = getPageHref(current);
-  const idx = ORDERED_PAGES.findIndex((p) => getPageHref(p) === curHref);
-  const prev = idx > 0 ? ORDERED_PAGES[idx - 1] : undefined;
-  const next = idx >= 0 && idx < ORDERED_PAGES.length - 1 ? ORDERED_PAGES[idx + 1] : undefined;
-
+function ApiTable({ locale, entry, props }: { locale: Locale; entry: Entry; props: Prop[] }) {
+  const zh = locale === "zh";
+  const base = baseHref(entry);
   return (
-    <nav
-      aria-label="Pagination"
-      className="mt-14 grid grid-cols-2 gap-3 border-t border-ws-rule pt-6"
-    >
-      <div>
-        {prev ? (
-          <button
-            type="button"
-            onClick={() => onNavigate(getPageHref(prev))}
-            className="group flex w-full cursor-pointer flex-col items-start gap-1 rounded-ws-sm border border-ws-rule bg-ws-bg px-3.5 py-2.5 text-left outline-none transition-[border-color] duration-150 hover:border-ws-rule-strong focus-visible:border-ws-accent"
-          >
-            <span className="inline-flex items-center gap-1 font-ws-mono text-[10px] uppercase tracking-[0.08em] text-ws-label">
-              <ArrowLeft className="size-3" strokeWidth={1.6} />
-              {t(UI_COPY.previous, locale)}
-            </span>
-            <span className="text-[13.5px] font-medium text-ws-ink">
-              {getPageTitle(prev, locale)}
-            </span>
-          </button>
-        ) : null}
-      </div>
-      <div>
-        {next ? (
-          <button
-            type="button"
-            onClick={() => onNavigate(getPageHref(next))}
-            className="group flex w-full cursor-pointer flex-col items-end gap-1 rounded-ws-sm border border-ws-rule bg-ws-bg px-3.5 py-2.5 text-right outline-none transition-[border-color] duration-150 hover:border-ws-rule-strong focus-visible:border-ws-accent"
-          >
-            <span className="inline-flex items-center gap-1 font-ws-mono text-[10px] uppercase tracking-[0.08em] text-ws-label">
-              {t(UI_COPY.next, locale)}
-              <ArrowRight className="size-3" strokeWidth={1.6} />
-            </span>
-            <span className="text-[13.5px] font-medium text-ws-ink">
-              {getPageTitle(next, locale)}
-            </span>
-          </button>
-        ) : null}
-      </div>
-    </nav>
-  );
-}
-
-export function GuideView({
-  doc,
-  locale,
-  onNavigate,
-}: {
-  doc: GuideDoc;
-  locale: Locale;
-  onNavigate: (href: string) => void;
-}) {
-  return (
-    <article className="w-full">
-      <header className="mb-8">
-        <div className="mb-2 font-ws-mono text-[10.5px] uppercase tracking-[0.1em] text-ws-label">
-          {t(UI_COPY.overview, locale)}
-        </div>
-        <h1 className="m-0 font-ws-sans text-[28px] leading-[1.15] font-bold tracking-[-0.035em] text-ws-ink sm:text-[32px]">
-          {t(doc.title, locale)}
-        </h1>
-        <p className="mt-2.5 mb-0 text-[15px] leading-relaxed text-ws-muted">
-          {t(doc.description, locale)}
-        </p>
-      </header>
-
-      <div className="flex flex-col gap-10">
-        {doc.sections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-20">
-            <h2 className="mt-0 mb-3.5 font-ws-sans text-[18px] font-semibold tracking-[-0.02em] text-ws-ink">
-              {t(section.title, locale)}
-            </h2>
-            {section.content(locale)}
-          </section>
-        ))}
-      </div>
-
-      <PrevNextNav current={{ kind: "guide", doc }} locale={locale} onNavigate={onNavigate} />
-    </article>
-  );
-}
-
-export function ComponentView({
-  doc,
-  locale,
-  onNavigate,
-}: {
-  doc: ComponentDoc;
-  locale: Locale;
-  onNavigate: (href: string) => void;
-}) {
-  const toast = useToastManager();
-  const srcInfo = COMPONENT_SOURCES[doc.slug];
-  const sourceUrl = srcInfo
-    ? `https://github.com/wheelshed/ui/blob/main/${srcInfo.repoPath}`
-    : "https://github.com/wheelshed/ui";
-  const baseUiUrl = doc.baseUiSlug
-    ? `https://base-ui.com/react/components/${doc.baseUiSlug}`
-    : null;
-
-  const copyMarkdown = () => {
-    const md = buildComponentMarkdown(doc, locale);
-    navigator.clipboard?.writeText(md).catch(() => {});
-    toast.add({
-      title: t(UI_COPY.copied, locale),
-      description: `${doc.title} Markdown`,
-      type: "success",
-    });
-  };
-
-  return (
-    <article className="w-full">
-      {/* Header */}
-      <header className="mb-7">
-        <div className="mb-2 font-ws-mono text-[10.5px] uppercase tracking-[0.1em] text-ws-label">
-          {doc.section === "drafting" ? t(UI_COPY.drafting, locale) : t(UI_COPY.components, locale)}
-        </div>
-        <div className="flex flex-wrap items-baseline gap-2.5">
-          <h1 className="m-0 font-ws-sans text-[28px] leading-[1.15] font-bold tracking-[-0.035em] text-ws-ink sm:text-[32px]">
-            {doc.title}
-          </h1>
-          {locale === "zh" ? (
-            <span className="font-ws-sans text-[17px] font-normal text-ws-muted">
-              {doc.titleZh}
-            </span>
-          ) : null}
-        </div>
-        <p className="mt-2.5 mb-0 text-[15px] leading-relaxed text-ws-muted">
-          {t(doc.description, locale)}
-        </p>
-
-        {/* Action Links (aligned with coss.com/ui & base-ui.com) */}
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button size="sm" onClick={copyMarkdown}>
-            <Copy className="size-3" strokeWidth={1.6} />
-            <span>{t(UI_COPY.copyMarkdown, locale)}</span>
-          </Button>
-          <Button
-            size="sm"
-            render={
-              <a
-                href={sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="no-underline"
-              />
-            }
-          >
-            <span>{t(UI_COPY.viewSource, locale)}</span>
-            <ArrowUpRight className="size-3" strokeWidth={1.6} />
-          </Button>
-          {baseUiUrl ? (
-            <Button
-              size="sm"
-              render={
-                <a
-                  href={baseUiUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="no-underline"
-                />
-              }
-            >
-              <span>{t(UI_COPY.baseUiDocs, locale)}</span>
-              <ArrowUpRight className="size-3" strokeWidth={1.6} />
-            </Button>
-          ) : null}
-        </div>
-      </header>
-
-      {/* Primary Interactive Preview | Code */}
-      <DemoFrame
-        preview={doc.renderHero(locale)}
-        code={doc.heroCode}
-        locale={locale}
-        minHeight="240px"
-      />
-
-      {/* Installation */}
-      <section id="installation" className="mt-11 scroll-mt-20">
-        <h2 className="mt-0 mb-3.5 font-ws-sans text-[19px] font-semibold tracking-[-0.02em] text-ws-ink">
-          {t(UI_COPY.installation, locale)}
-        </h2>
-        <Tabs defaultValue="cli">
-          <TabsList>
-            <TabsTab value="cli">{t(UI_COPY.cliTab, locale)}</TabsTab>
-            <TabsTab value="npm">{t(UI_COPY.npmTab, locale)}</TabsTab>
-            <TabsTab value="manual">{t(UI_COPY.manualTab, locale)}</TabsTab>
-          </TabsList>
-          <TabsPanel value="cli" className="pt-3">
-            <CodeBlock
-              locale={locale}
-              lang="bash"
-              filename="terminal"
-              code={`pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/${doc.slug}.json`}
-            />
-          </TabsPanel>
-          <TabsPanel value="npm" className="pt-3">
-            <CodeBlock
-              locale={locale}
-              lang="bash"
-              filename="terminal"
-              code={`pnpm add @wheelshed/ui @base-ui/react`}
-            />
-          </TabsPanel>
-          <TabsPanel value="manual" className="pt-3">
-            <CodeBlock
-              locale={locale}
-              lang="tsx"
-              filename={`components/ui/${doc.slug}.tsx`}
-              code={srcInfo?.source ?? doc.anatomy}
-              maxHeight="420px"
-            />
-          </TabsPanel>
-        </Tabs>
-      </section>
-
-      {/* Anatomy */}
-      <section id="anatomy" className="mt-11 scroll-mt-20">
-        <h2 className="mt-0 mb-3.5 font-ws-sans text-[19px] font-semibold tracking-[-0.02em] text-ws-ink">
-          {t(UI_COPY.anatomy, locale)}
-        </h2>
-        <CodeBlock locale={locale} lang="tsx" filename="anatomy.tsx" code={doc.anatomy} />
-      </section>
-
-      {/* Variant Examples */}
-      {doc.examples && doc.examples.length > 0 ? (
-        <section id="examples" className="mt-11 scroll-mt-20">
-          <h2 className="mt-0 mb-5 font-ws-sans text-[19px] font-semibold tracking-[-0.02em] text-ws-ink">
-            {t(UI_COPY.examples, locale)}
-          </h2>
-          <div className="flex flex-col gap-9">
-            {doc.examples.map((ex) => (
-              <div key={ex.id} id={`ex-${ex.id}`} className="scroll-mt-20">
-                <h3 className="mt-0 mb-2 font-ws-sans text-[15px] font-semibold tracking-[-0.015em] text-ws-ink">
-                  {t(ex.title, locale)}
-                </h3>
-                {ex.description ? (
-                  <p className="mt-0 mb-3 text-[13.5px] text-ws-muted">
-                    {t(ex.description, locale)}
-                  </p>
-                ) : null}
-                <DemoFrame
-                  preview={ex.render(locale)}
-                  code={ex.code}
-                  locale={locale}
-                  minHeight="170px"
-                />
-              </div>
+    <>
+      <p className="note">
+        {zh
+          ? "以下是常用属性。带前缀的属性属于对应的子组件。"
+          : "Common props are listed below. A prefix identifies the part that accepts the prop."}{" "}
+        {base && (
+          <a href={base} className="text-link" rel="noreferrer" target="_blank">
+            {zh ? "完整的 Base UI API" : "Full Base UI reference"} ↗
+          </a>
+        )}
+      </p>
+      <div className="api-table">
+        <table>
+          <caption className="sr-only">
+            {entry.title} {zh ? "属性" : "props"}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">{zh ? "属性" : "Prop"}</th>
+              <th scope="col">{zh ? "类型与说明" : "Type and usage"}</th>
+              <th scope="col">{zh ? "默认值" : "Default"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {props.map((row) => (
+              <tr key={row.name}>
+                <th scope="row">
+                  <code>{row.name}</code>
+                </th>
+                <td>
+                  <code>{row.type}</code>
+                  <div className="mt-1.5 text-ws-muted">{row.help[locale]}</div>
+                </td>
+                <td>{row.initial ? <code>{row.initial}</code> : "—"}</td>
+              </tr>
             ))}
-          </div>
-        </section>
-      ) : null}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
 
-      {/* API Reference */}
-      <section id="api" className="mt-11 scroll-mt-20">
-        <h2 className="mt-0 mb-3.5 font-ws-sans text-[19px] font-semibold tracking-[-0.02em] text-ws-ink">
-          {t(UI_COPY.apiReference, locale)}
-        </h2>
-        {doc.props && doc.props.length > 0 ? (
-          <div className="mb-4 overflow-x-auto rounded-ws-md border border-ws-rule">
-            <table className="w-full border-collapse text-left text-[12.5px]">
-              <thead>
-                <tr className="border-b border-ws-rule bg-ws-surface/55 font-ws-mono text-[10px] uppercase tracking-[0.08em] text-ws-label">
-                  <th className="px-3 py-2 font-medium">{t(UI_COPY.propCol, locale)}</th>
-                  <th className="px-3 py-2 font-medium">{t(UI_COPY.typeCol, locale)}</th>
-                  <th className="px-3 py-2 font-medium">{t(UI_COPY.defaultCol, locale)}</th>
-                  <th className="px-3 py-2 font-medium">{t(UI_COPY.descCol, locale)}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-ws-rule">
-                {doc.props.map((row) => (
-                  <tr key={row.name}>
-                    <td className="px-3 py-2.5 font-ws-mono text-[11.5px] text-ws-ink">
-                      {row.name}
-                    </td>
-                    <td className="px-3 py-2.5 font-ws-mono text-[11px] text-ws-accent">
-                      {row.type}
-                    </td>
-                    <td className="px-3 py-2.5 font-ws-mono text-[11px] text-ws-muted">
-                      {row.defaultVal}
-                    </td>
-                    <td className="px-3 py-2.5 text-ws-muted">{t(row.description, locale)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+function Layout({
+  locale,
+  route,
+  topics,
+  title,
+  summary,
+  actions,
+  preview,
+}: PageProps & {
+  title: ReactNode;
+  summary: string;
+  topics: Topic[];
+  actions?: ReactNode;
+  preview?: ReactNode;
+}) {
+  const zh = locale === "zh";
+  const { href, section, component } = route;
+  const current = PAGES.findIndex((p) => p.href === href);
+  const prev = PAGES[current - 1];
+  const next = PAGES[current + 1];
+  const previewTitle = zh ? "预览" : "Preview";
+  const sections: Section[] = preview
+    ? [{ id: "preview", title: previewTitle }, ...topics]
+    : topics;
+  const ids = sections.map((t) => t.id).join(" ");
+  const [active, setActive] = useState(section || sections[0]?.id);
+  useLayoutEffect(() => {
+    if (!section || !ids.split(" ").includes(section)) return;
+    document.getElementById(section)?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [section, ids]);
+  useEffect(() => {
+    const nodes = ids.split(" ").map((id) => document.getElementById(id));
+    const update = () => {
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = end
+        ? nodes.at(-1)
+        : nodes.filter((node) => node && node.getBoundingClientRect().top <= 116).at(-1);
+      setActive((current ?? nodes[0])?.id);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [ids]);
+  function goTo(id: string) {
+    const hash = `${href}?section=${id}`;
+    if (location.hash === hash) document.getElementById(id)?.scrollIntoView({ block: "start" });
+    else location.hash = hash;
+  }
+  const onPage = zh ? "本页目录" : "On this page";
+  const anchor = (id: string) => `${href}?section=${id}`;
+  const links = (item: Section) => (
+    <a
+      key={item.id}
+      href={anchor(item.id)}
+      data-minor={item.minor || undefined}
+      aria-current={active === item.id ? "location" : undefined}
+      onClick={(e) => {
+        if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
+          goTo(item.id);
+        }
+      }}
+    >
+      {item.title}
+    </a>
+  );
+  return (
+    <>
+      <main id="main" tabIndex={-1} className="article-wrap">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-ws-muted">
+          <div className="flex items-center gap-1.5">
+            <a
+              href={component ? "#/components" : "#/docs/introduction"}
+              className="hover:text-ws-ink"
+            >
+              {component ? (zh ? "组件" : "Components") : zh ? "文档" : "Docs"}
+            </a>
+            <ChevronRight className="size-3.5 text-ws-label" />
+            <span>
+              {component ? GROUPS[component.group][locale] : zh ? "快速上手" : "Getting started"}
+            </span>
           </div>
-        ) : null}
-        <p className="m-0 text-[13.5px] leading-relaxed text-ws-muted">
-          {t(UI_COPY.baseUiPassthrough, locale)}
-          {baseUiUrl ? (
-            <>
-              {" "}
-              <a
-                href={baseUiUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-ws-mono text-[12px] text-ws-ink underline decoration-ws-rule-strong underline-offset-4 hover:text-ws-accent"
-              >
-                base-ui.com/react/components/{doc.baseUiSlug} ↗
-              </a>
-            </>
-          ) : null}
+          <label className="mobile-toc">
+            {onPage}
+            <ChevronDown className="size-3.5" />
+            <select value={active} aria-label={onPage} onChange={(e) => goTo(e.target.value)}>
+              <option value="">{onPage}</option>
+              {sections.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <h1 className="page-heading">{title}</h1>
+        <p className="page-description">{summary}</p>
+        {actions}
+        {preview && (
+          <section id="preview">
+            <h2 className="sr-only">{previewTitle}</h2>
+            {preview}
+          </section>
+        )}
+        {topics.map(({ id, title, minor, content }) => {
+          const Heading = minor ? "h3" : "h2";
+          return (
+            <section key={id} className={minor ? "topic subtopic" : "topic"}>
+              <Heading id={id}>
+                <a href={anchor(id)}>
+                  {title}
+                  <Link2 aria-hidden="true" className="size-4" />
+                </a>
+              </Heading>
+              {content}
+            </section>
+          );
+        })}
+        <nav className="pager" aria-label={zh ? "上一篇与下一篇" : "More pages"}>
+          {prev && (
+            <a href={prev.href}>
+              <span>
+                <ArrowLeft className="size-3.5" />
+                {zh ? "上一篇" : "Previous"}
+              </span>
+              {prev.title[locale]}
+            </a>
+          )}
+          {next && (
+            <a href={next.href} className="ms-auto text-end">
+              <span className="justify-end">
+                {zh ? "下一篇" : "Next"}
+                <ArrowRight className="size-3.5" />
+              </span>
+              {next.title[locale]}
+            </a>
+          )}
+        </nav>
+      </main>
+      <aside className="doc-aside">
+        <nav className="toc" aria-label={onPage}>
+          <h2>{onPage}</h2>
+          {sections.map(links)}
+        </nav>
+        <a
+          href={
+            REPO +
+            "/edit/main/apps/docs/src/" +
+            (component ? `examples/${component.slug}.tsx` : "docs/guides.tsx")
+          }
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-[13px] text-ws-muted hover:text-ws-ink"
+        >
+          {zh
+            ? component
+              ? "编辑示例"
+              : "编辑本页"
+            : component
+              ? "Edit example"
+              : "Edit this page"}
+          <ArrowUpRight className="size-3.5" />
+        </a>
+      </aside>
+    </>
+  );
+}
+
+function ComponentPage({ route, locale, entry }: PageProps & { entry: Entry }) {
+  const zh = locale === "zh";
+  const options = useInstall();
+  const sources = use(loadExamples(entry.slug)).map((source) => source[locale]);
+  const props = reference[entry.slug]!;
+  const base = baseHref(entry);
+  const variants = EXAMPLES[entry.slug] ?? [];
+  const topics: Topic[] = [
+    {
+      id: "installation",
+      title: zh ? "安装" : "Installation",
+      content: (
+        <Install
+          locale={locale}
+          primary={entry.slug}
+          source={sources.join("\n")}
+          options={options}
+        />
+      ),
+    },
+    ...(variants.length
+      ? [{ id: "examples", title: zh ? "更多示例" : "Examples", content: null }]
+      : []),
+    ...variants.map(({ id, title }, i) => ({
+      id: `ex-${id}`,
+      title: title[locale],
+      minor: true,
+      content: (
+        <DemoFrame
+          id={`${entry.slug}-${id}`}
+          source={sources[i + 1]!}
+          locale={locale}
+          options={options}
+        />
+      ),
+    })),
+    {
+      id: "api",
+      title: zh ? "API 参考" : "API reference",
+      content: <ApiTable locale={locale} entry={entry} props={props} />,
+    },
+  ];
+  const actions = (
+    <div className="mt-4 mb-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-[13px]">
+      <CopyButton
+        showLabel
+        label={zh ? "复制 Markdown" : "Copy Markdown"}
+        text={markdown(entry, locale, sources, options, props)}
+        locale={locale}
+      />
+      <a href={sourceHref(entry)} target="_blank" rel="noreferrer" className="doc-link">
+        {zh ? "源码" : "Source"}
+        <ArrowUpRight />
+      </a>
+      {base && (
+        <a href={base} target="_blank" rel="noreferrer" className="doc-link">
+          Base UI
+          <ArrowUpRight />
+        </a>
+      )}
+    </div>
+  );
+  return (
+    <Layout
+      locale={locale}
+      route={route}
+      topics={topics}
+      title={
+        <>
+          {entry.title}
+          {zh && (
+            <span className="ms-3 text-[0.65em] font-medium tracking-normal text-ws-muted">
+              {entry.titleZh}
+            </span>
+          )}
+        </>
+      }
+      summary={entry.description[locale]}
+      actions={actions}
+      preview={<DemoFrame id={entry.slug} source={sources[0]!} locale={locale} options={options} />}
+    />
+  );
+}
+
+function GuidePage({ locale, route, guide }: PageProps & { guide: NonNullable<Route["guide"]> }) {
+  const options = useInstall();
+  const buttonSource = use(getSource("button"))[locale];
+  const { summary, topics } = guideContent(guide.slug, locale, options, buttonSource);
+  return (
+    <Layout
+      locale={locale}
+      route={route}
+      topics={topics}
+      title={guide.title[locale]}
+      summary={summary}
+    />
+  );
+}
+
+export default function Docs({ locale, route }: PageProps) {
+  const zh = locale === "zh";
+  if (!route.guide && !route.component)
+    return (
+      <main tabIndex={-1} id="main" className="site-wrap page-main">
+        <h1 className="page-heading">{zh ? "找不到该页面" : "Page not found"}</h1>
+        <p className="page-description">
+          {zh
+            ? "这个链接可能已过期。可以使用搜索或浏览组件目录。"
+            : "This link may be out of date. Search the docs or browse the component list."}
         </p>
-      </section>
-
-      <Separator className="mt-10 opacity-0" />
-      <PrevNextNav current={{ kind: "component", doc }} locale={locale} onNavigate={onNavigate} />
-    </article>
+        <Button className="mt-6" render={<a href="#/components" />}>
+          {zh ? "浏览组件" : "Browse components"}
+          <ArrowRight />
+        </Button>
+      </main>
+    );
+  return (
+    <>
+      <div className="site-wrap docs-grid">
+        <div className="sidebar-wrap">
+          <Sidebar href={route.href} locale={locale} />
+        </div>
+        <Suspense
+          key={route.href}
+          fallback={
+            <div className="article-wrap text-sm text-ws-muted" role="status">
+              {zh ? "载入文档中…" : "Loading docs…"}
+            </div>
+          }
+        >
+          {route.component && (
+            <ComponentPage route={route} locale={locale} entry={route.component} />
+          )}
+          {route.guide && <GuidePage route={route} locale={locale} guide={route.guide} />}
+        </Suspense>
+      </div>
+      <Footer locale={locale} />
+    </>
   );
 }

@@ -1,9 +1,11 @@
+"use client";
+
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
 import type * as React from "react";
 import { cn } from "../lib/cn";
 
 export interface SeparatorProps extends SeparatorPrimitive.Props {
-  /** Optional centered uppercase mono label for drafting section breaks */
+  /** Optional label for horizontal section breaks */
   label?: React.ReactNode;
 }
 
@@ -13,20 +15,15 @@ export function Separator({
   label,
   ...props
 }: SeparatorProps) {
-  if (label && orientation === "horizontal") {
+  if (label != null && orientation === "horizontal") {
     return (
-      <div
-        data-slot="separator-labeled"
-        className={cn("flex w-full items-center gap-3", className)}
-      >
+      <div data-slot="separator-labeled" className="flex w-full items-center gap-3">
         <SeparatorPrimitive
           orientation="horizontal"
-          className="h-px flex-1 bg-ws-rule"
+          className={cn("h-px flex-1 bg-ws-rule", className)}
           {...props}
         />
-        <span className="font-ws-mono text-[10px] uppercase tracking-[0.1em] text-ws-label select-none">
-          {label}
-        </span>
+        <span className="font-ws-sans text-sm font-medium text-ws-ink select-none">{label}</span>
         <SeparatorPrimitive
           orientation="horizontal"
           className="h-px flex-1 bg-ws-rule"

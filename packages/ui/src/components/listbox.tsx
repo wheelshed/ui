@@ -1,3 +1,5 @@
+"use client";
+
 import { ListboxPreview as ListboxPrimitive } from "@base-ui/react/listbox";
 import { cn } from "../lib/cn";
 
@@ -8,10 +10,7 @@ export function ListboxLabel({ className, ...props }: ListboxPrimitive.Label.Pro
   return (
     <ListboxPrimitive.Label
       data-slot="listbox-label"
-      className={cn(
-        "mb-1.5 block font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label",
-        className,
-      )}
+      className={cn("mb-1.5 block font-ws-sans text-xs font-medium text-ws-muted", className)}
       {...props}
     />
   );
@@ -22,8 +21,7 @@ export function ListboxList({ className, ...props }: ListboxPrimitive.List.Props
     <ListboxPrimitive.List
       data-slot="listbox-list"
       className={cn(
-        "flex flex-col gap-0.5 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1 outline-none",
-        "focus-visible:border-ws-accent",
+        "ws-focus flex max-h-64 flex-col gap-0.5 overflow-y-auto overscroll-contain rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised p-1",
         className,
       )}
       {...props}
@@ -35,10 +33,7 @@ export function ListboxGroupLabel({ className, ...props }: ListboxPrimitive.Grou
   return (
     <ListboxPrimitive.GroupLabel
       data-slot="listbox-group-label"
-      className={cn(
-        "px-2 py-1 font-ws-mono text-[10px] uppercase tracking-[0.1em] text-ws-label",
-        className,
-      )}
+      className={cn("px-2 py-1 font-ws-sans text-xs font-medium text-ws-muted", className)}
       {...props}
     />
   );
@@ -49,14 +44,14 @@ export function ListboxItem({ className, children, ...props }: ListboxPrimitive.
     <ListboxPrimitive.Item
       data-slot="listbox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded-ws-sm px-2 py-1.5 text-[12.5px] text-ws-ink select-none outline-none",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
         "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
     >
       <span className="inline-flex size-3 shrink-0 items-center justify-center">
-        <ListboxPrimitive.ItemIndicator className="size-[5px] rounded-full bg-ws-accent" />
+        <ListboxPrimitive.ItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
       </span>
       <span className="flex-1 truncate">{children}</span>
     </ListboxPrimitive.Item>

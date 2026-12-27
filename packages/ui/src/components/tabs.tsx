@@ -1,3 +1,5 @@
+"use client";
+
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cn } from "../lib/cn";
 
@@ -5,7 +7,10 @@ export function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      className={cn("flex w-full flex-col", className)}
+      className={cn(
+        "flex w-full min-w-0 flex-col data-[orientation=vertical]:flex-row data-[orientation=vertical]:gap-4",
+        className,
+      )}
       {...props}
     />
   );
@@ -15,7 +20,10 @@ export function TabsList({ className, children, ...props }: TabsPrimitive.List.P
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn("relative flex items-center gap-1 border-b border-ws-rule", className)}
+      className={cn(
+        "relative flex min-w-0 items-center gap-1 border-ws-rule data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:border-b data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=vertical]:border-e",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -29,10 +37,8 @@ export function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-tab"
       className={cn(
-        "relative inline-flex h-[32px] shrink-0 cursor-pointer items-center justify-center px-3",
-        "font-ws-mono text-[11px] uppercase tracking-[0.08em] text-ws-muted select-none outline-none",
-        "transition-colors duration-150 hover:text-ws-ink focus-visible:text-ws-accent",
-        "data-[active]:text-ws-ink disabled:pointer-events-none disabled:opacity-40",
+        "ws-focus relative inline-flex h-9 shrink-0 cursor-pointer items-center justify-center px-3 text-sm font-medium text-ws-muted select-none focus-visible:-outline-offset-2",
+        "hover:text-ws-ink data-active:text-ws-ink data-disabled:pointer-events-none data-disabled:opacity-50 data-[orientation=vertical]:justify-start",
         className,
       )}
       {...props}
@@ -45,9 +51,9 @@ export function TabsIndicator({ className, ...props }: TabsPrimitive.Indicator.P
     <TabsPrimitive.Indicator
       data-slot="tabs-indicator"
       className={cn(
-        "pointer-events-none absolute bottom-[-1px] left-0 h-[1.5px] bg-ws-accent",
-        "w-[var(--active-tab-width)] translate-x-[var(--active-tab-left)]",
-        "transition-[transform,width] duration-200 ease-[var(--ws-ease-out)]",
+        "pointer-events-none absolute bg-ws-accent transition-[translate,width,height] duration-150 ease-[var(--ws-ease-out)]",
+        "data-[orientation=horizontal]:bottom-0 data-[orientation=horizontal]:left-0 data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:w-(--active-tab-width) data-[orientation=horizontal]:translate-x-(--active-tab-left)",
+        "data-[orientation=vertical]:-end-px data-[orientation=vertical]:top-0 data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:translate-y-(--active-tab-top)",
         className,
       )}
       {...props}
@@ -59,7 +65,10 @@ export function TabsPanel({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-panel"
-      className={cn("pt-4 outline-none", className)}
+      className={cn(
+        "ws-focus min-w-0 flex-1 pt-4 text-sm data-[orientation=vertical]:pt-1.5",
+        className,
+      )}
       {...props}
     />
   );

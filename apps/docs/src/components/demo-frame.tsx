@@ -1,32 +1,89 @@
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui";
-import type * as React from "react";
-import { type Locale, t, UI_COPY } from "../docs/i18n";
+import { Button } from "@wheelshed/ui/button";
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
+import { CodeXml, Eye, RotateCcw } from "lucide-react";
+import { useState } from "react";
+import { exampleCode } from "../docs/examples";
+import type { Locale } from "../docs/i18n";
+import type { InstallOptions } from "../docs/install";
 import { CodeBlock } from "./code-block";
+import { CopyButton } from "./copy";
+import { LiveExample } from "./gallery";
+import { Hint } from "./navigation";
 
-interface DemoFrameProps {
-  preview: React.ReactNode;
-  code: string;
+export function DemoFrame({
+  id,
+  source,
+  locale,
+  options,
+}: {
+  id: string;
+  source: string;
   locale: Locale;
-  minHeight?: string;
-}
-
-export function DemoFrame({ preview, code, locale, minHeight = "220px" }: DemoFrameProps) {
+  options: InstallOptions;
+}) {
+  const [revision, setRevision] = useState(0);
+  const [showCode, setShowCode] = useState(false);
+  const zh = locale === "zh";
+  const code = exampleCode(source, options.local);
+  const reset = zh ? "重置示例" : "Reset example";
   return (
-    <Tabs defaultValue="preview" className="w-full">
-      <TabsList className="border-b-0">
-        <TabsTab value="preview">{t(UI_COPY.preview, locale)}</TabsTab>
-        <TabsTab value="code">{t(UI_COPY.code, locale)}</TabsTab>
-      </TabsList>
-      <TabsPanel value="preview" className="pt-2">
-        <div
-          style={{ minHeight }}
-          className="ws-dot-grid flex w-full items-center justify-center rounded-ws-md border border-ws-rule p-6 sm:p-10"
+    <Tabs
+      className="example"
+      defaultValue="preview"
+      data-example={id}
+      onValueChange={(v) => setShowCode(v === "code")}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-1 px-2">
+        <TabsList
+          aria-label={zh ? "示例视图" : "Example view"}
+          className="data-[orientation=horizontal]:border-b-0"
         >
-          {preview}
+          <TabsTab value="preview" className="h-11 gap-1.5 px-2 sm:px-3">
+            <Eye className="size-3.5 hidden sm:block" />
+            {zh ? "预览" : "Preview"}
+          </TabsTab>
+          <TabsTab value="code" className="h-11 gap-1.5 px-2 sm:px-3">
+            <CodeXml className="size-3.5 hidden sm:block" />
+            {zh ? "代码" : "Code"}
+          </TabsTab>
+        </TabsList>
+        <div className="flex items-center gap-1 text-ws-muted">
+          {showCode ? (
+            <select
+              className="h-7 rounded px-1 text-xs font-medium hover:text-ws-ink"
+              value={options.local ? "local" : "package"}
+              onChange={(e) => options.setMethod(e.target.value === "local" ? "cli" : "package")}
+              aria-label={zh ? "导入方式" : "Import from"}
+            >
+              <option value="local">{zh ? "本地源码" : "Local files"}</option>
+              <option value="package">{zh ? "整包" : "Package"}</option>
+            </select>
+          ) : (
+            <Hint label={reset}>
+              <Button
+                aria-label={reset}
+                size="icon-sm"
+                variant="ghost"
+                onClick={() => setRevision((r) => r + 1)}
+              >
+                <RotateCcw className="size-3.5" />
+              </Button>
+            </Hint>
+          )}
+          <CopyButton
+            locale={locale}
+            text={code}
+            label={zh ? "复制示例代码" : "Copy example code"}
+          />
+        </div>
+      </div>
+      <TabsPanel value="preview" keepMounted className="border-t border-ws-rule pt-0">
+        <div className="demo-preview">
+          <LiveExample key={revision} id={id} locale={locale} />
         </div>
       </TabsPanel>
-      <TabsPanel value="code" className="pt-2">
-        <CodeBlock code={code} lang="tsx" locale={locale} />
+      <TabsPanel value="code" className="min-w-0 overflow-hidden border-t border-ws-rule pt-0">
+        <CodeBlock code={code} bare locale={locale} />
       </TabsPanel>
     </Tabs>
   );

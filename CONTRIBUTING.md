@@ -1,0 +1,32 @@
+# Contributing to Wheel Shed UI
+
+## Run the site
+
+Use Node.js 22.13 or newer and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:registry
+pnpm dev
+```
+
+Open the local Vite URL with the `/ui/` prefix. The dev server watches component sources. Production builds consume the package entry points.
+
+## Change a component
+
+1. Work in `packages/ui/src/components`. Preserve Base UI props, refs, accessible names and keyboard behavior. Prefer shared tokens in `packages/ui/src/styles` over component-specific colors.
+2. For a new component, export it from `packages/ui/src/index.ts` and add a subpath in `packages/ui/package.json`. Register its description in `apps/docs/src/docs/catalog.ts` and its key props in `reference.ts`.
+3. Add a runnable example to `apps/docs/src/examples/<slug>.tsx`. Import from `@wheelshed/ui/<slug>`. Use `{ zh = false } = {}` for bilingual examples and plain `zh ? … : …` expressions. Each copyable snippet is built from that file. Register additional examples in `EXAMPLES` in `apps/docs/src/docs/registry.ts`.
+4. Add a regression test for interactions or markup you changed. Include loading, disabled and error states where applicable.
+5. Run `pnpm build:registry` and commit the resulting files in `apps/docs/public` and `apps/docs/src/generated` alongside the implementation.
+
+## Verify a change
+
+```sh
+pnpm exec playwright install chromium
+pnpm check
+```
+
+The check regenerates the registry, lints, type-checks, runs Vitest, builds the package and site, verifies the npm file list and compiles every localized example against both distributions. Playwright then exercises the production site, including keyboard paths, mobile navigation and accessibility checks. On macOS it uses Chrome when installed.
+
+For a visual change, include screenshots at desktop and phone widths. For a bug, include the smallest example that reproduces it and the browser or framework version. Please check keyboard focus and dark mode as well as the default appearance.

@@ -1,32 +1,49 @@
-# Wheel Shed UI (`@wheelshed/ui`)
+# @wheelshed/ui
 
-Industrial precision & Swiss technical drafting React component library built on **`@base-ui/react@1.10.0`** and **Tailwind CSS v4**.
+React 19 components for forms, overlays and data-rich interfaces. Built with Base UI and Tailwind CSS v4.
 
-- **40 Base UI Primitives + 3 Drafting Primitives** (`DraftingCanvas`, `RulerFrame`, `StatusDot`)
-- **Dual Distribution**: Installable npm package (`@wheelshed/ui`) + `shadcn`-compatible source registry (`public/r/*.json`)
-- **AI-First**: Ships generated `llms.txt` and `SKILL.md` documenting Base UI's `render` prop protocol
-- **Cloudflare Ready**: Pure static Vite docs showcase with `apps/docs/wrangler.jsonc` for Cloudflare Workers Static Assets
+[Documentation](https://wheelshed.github.io/ui/) · [Component gallery](https://wheelshed.github.io/ui/#/components) · [Source](https://github.com/wheelshed/ui)
 
-## Development
+## Install
 
-```bash
-pnpm install
-pnpm build:registry
-pnpm dev
+```sh
+npm install https://github.com/wheelshed/ui/releases/download/v0.1.0/wheelshed-ui-0.1.0.tgz
 ```
 
-## Build & Verify
+Import the styles once in your Tailwind v4 stylesheet. The package registers its own component directory for class detection.
 
-```bash
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
+```css
+@import "tailwindcss";
+@import "@wheelshed/ui/styles.css";
 ```
 
-## Deploy Docs & Registry to Cloudflare
+## Compose a dialog
 
-```bash
-pnpm build:registry && pnpm build
-cd apps/docs && cf deploy
+```tsx
+import { Button } from "@wheelshed/ui/button";
+import {
+  Dialog,
+  DialogDescription,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from "@wheelshed/ui/dialog";
+
+export function ProjectDetails() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button variant="solid" />}>Project details</DialogTrigger>
+      <DialogPopup>
+        <DialogTitle>Atlas</DialogTitle>
+        <DialogDescription>Three drawings ready to export.</DialogDescription>
+      </DialogPopup>
+    </Dialog>
+  );
+}
 ```
+
+Set `data-theme="light"` or `data-theme="dark"` on the document root to override the system theme. Override `--ws-*` variables after the imports to style the whole library.
+
+See [installation](https://wheelshed.github.io/ui/#/docs/installation) for the shadcn registry and [theming](https://wheelshed.github.io/ui/#/docs/styling) for the token list.
+
+[MIT](https://github.com/wheelshed/ui/blob/main/LICENSE)

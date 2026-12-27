@@ -3,19 +3,19 @@
   "name": "status-dot",
   "type": "registry:ui",
   "title": "Status Dot",
-  "description": "Wheel Shed industrial drafting Status Dot primitive built on Base UI.",
+  "description": "Pair a colored indicator with a short status label.",
   "dependencies": [
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "status-dot",
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/status-dot.tsx",
       "type": "registry:ui",
-      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst statusDotVariants = cva(\n  \"inline-block shrink-0 rounded-full transition-[background-color,opacity] duration-180 ease-out\",\n  {\n    variants: {\n      status: {\n        active: \"bg-ws-accent opacity-100\",\n        idle: \"bg-ws-muted opacity-42\",\n        success: \"bg-ws-success opacity-100\",\n        warning: \"bg-ws-warning opacity-100\",\n        danger: \"bg-ws-danger opacity-100\",\n      },\n      size: {\n        sm: \"size-[5px]\",\n        md: \"size-[6px]\",\n      },\n    },\n    defaultVariants: {\n      status: \"idle\",\n      size: \"sm\",\n    },\n  },\n);\n\nexport interface StatusDotProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof statusDotVariants> {}\n\nexport function StatusDot({ className, status, size, ...props }: StatusDotProps) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      data-slot=\"status-dot\"\n      data-status={status ?? \"idle\"}\n      className={cn(statusDotVariants({ status, size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { statusDotVariants };\n"
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport type * as React from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nconst statusDotVariants = cva(\n  \"inline-block shrink-0 rounded-full transition-[background-color,opacity] duration-180 ease-out\",\n  {\n    variants: {\n      status: {\n        active: \"bg-ws-accent opacity-100\",\n        idle: \"bg-ws-muted opacity-42\",\n        success: \"bg-ws-success opacity-100\",\n        warning: \"bg-ws-warning opacity-100\",\n        danger: \"bg-ws-danger opacity-100\",\n      },\n      size: {\n        sm: \"size-[5px]\",\n        md: \"size-[6px]\",\n      },\n    },\n    defaultVariants: {\n      status: \"idle\",\n      size: \"sm\",\n    },\n  },\n);\n\nexport interface StatusDotProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof statusDotVariants> {}\n\nexport function StatusDot({ className, status, size, ...props }: StatusDotProps) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      data-slot=\"status-dot\"\n      data-status={status ?? \"idle\"}\n      className={cn(statusDotVariants({ status, size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { statusDotVariants };\n"
     }
   ]
 }

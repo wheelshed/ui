@@ -3,19 +3,20 @@
   "name": "avatar",
   "type": "registry:ui",
   "title": "Avatar",
-  "description": "Wheel Shed industrial drafting Avatar primitive built on Base UI.",
+  "description": "Show a profile image with a fallback while it loads or if it fails.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@1.10.0",
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/avatar.tsx",
       "type": "registry:ui",
-      "content": "import { Avatar as AvatarPrimitive } from \"@base-ui/react/avatar\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/utils\";\n\nconst avatarVariants = cva(\n  \"relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-ws-sm border border-ws-rule-tick bg-ws-surface text-ws-ink select-none\",\n  {\n    variants: {\n      size: {\n        sm: \"size-6 text-[10px]\",\n        md: \"size-8 text-[11px]\",\n        lg: \"size-10 text-[12px]\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nexport interface AvatarProps\n  extends AvatarPrimitive.Root.Props,\n    VariantProps<typeof avatarVariants> {}\n\nexport function Avatar({ className, size, ...props }: AvatarProps) {\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      className={cn(avatarVariants({ size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {\n  return (\n    <AvatarPrimitive.Image\n      data-slot=\"avatar-image\"\n      className={cn(\"size-full object-cover\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props) {\n  return (\n    <AvatarPrimitive.Fallback\n      data-slot=\"avatar-fallback\"\n      className={cn(\n        \"flex size-full items-center justify-center font-ws-mono font-medium uppercase tracking-[0.06em] text-ws-muted\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Avatar as AvatarPrimitive } from \"@base-ui/react/avatar\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/wheelshed\";\n\nconst avatarVariants = cva(\n  \"relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-ws-sm border border-ws-rule-tick bg-ws-surface text-ws-ink select-none\",\n  {\n    variants: {\n      size: {\n        sm: \"size-6 text-[10px]\",\n        md: \"size-8 text-[11px]\",\n        lg: \"size-10 text-[12px]\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  },\n);\n\nexport interface AvatarProps\n  extends AvatarPrimitive.Root.Props,\n    VariantProps<typeof avatarVariants> {}\n\nexport function Avatar({ className, size, ...props }: AvatarProps) {\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      className={cn(avatarVariants({ size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {\n  return (\n    <AvatarPrimitive.Image\n      data-slot=\"avatar-image\"\n      className={cn(\"size-full object-cover\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props) {\n  return (\n    <AvatarPrimitive.Fallback\n      data-slot=\"avatar-fallback\"\n      className={cn(\n        \"flex size-full items-center justify-center font-ws-mono font-medium uppercase tracking-[0.06em] text-ws-muted\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

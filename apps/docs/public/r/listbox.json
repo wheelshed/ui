@@ -3,18 +3,19 @@
   "name": "listbox",
   "type": "registry:ui",
   "title": "Listbox",
-  "description": "Wheel Shed industrial drafting Listbox primitive built on Base UI.",
+  "description": "Keep the options visible while people make a selection.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/listbox.tsx",
       "type": "registry:ui",
-      "content": "import { ListboxPreview as ListboxPrimitive } from \"@base-ui/react/listbox\";\nimport { cn } from \"@/lib/utils\";\n\nexport const Listbox = ListboxPrimitive.Root;\nexport const ListboxGroup = ListboxPrimitive.Group;\n\nexport function ListboxLabel({ className, ...props }: ListboxPrimitive.Label.Props) {\n  return (\n    <ListboxPrimitive.Label\n      data-slot=\"listbox-label\"\n      className={cn(\n        \"mb-1.5 block font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ListboxList({ className, ...props }: ListboxPrimitive.List.Props) {\n  return (\n    <ListboxPrimitive.List\n      data-slot=\"listbox-list\"\n      className={cn(\n        \"flex flex-col gap-0.5 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1 outline-none\",\n        \"focus-visible:border-ws-accent\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ListboxGroupLabel({ className, ...props }: ListboxPrimitive.GroupLabel.Props) {\n  return (\n    <ListboxPrimitive.GroupLabel\n      data-slot=\"listbox-group-label\"\n      className={cn(\n        \"px-2 py-1 font-ws-mono text-[10px] uppercase tracking-[0.1em] text-ws-label\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ListboxItem({ className, children, ...props }: ListboxPrimitive.Item.Props) {\n  return (\n    <ListboxPrimitive.Item\n      data-slot=\"listbox-item\"\n      className={cn(\n        \"flex cursor-pointer items-center gap-2 rounded-ws-sm px-2 py-1.5 text-[12.5px] text-ws-ink select-none outline-none\",\n        \"data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40\",\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"inline-flex size-3 shrink-0 items-center justify-center\">\n        <ListboxPrimitive.ItemIndicator className=\"size-[5px] rounded-full bg-ws-accent\" />\n      </span>\n      <span className=\"flex-1 truncate\">{children}</span>\n    </ListboxPrimitive.Item>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { ListboxPreview as ListboxPrimitive } from \"@base-ui/react/listbox\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport const Listbox = ListboxPrimitive.Root;\nexport const ListboxGroup = ListboxPrimitive.Group;\n\nexport function ListboxLabel({ className, ...props }: ListboxPrimitive.Label.Props) {\n  return (\n    <ListboxPrimitive.Label\n      data-slot=\"listbox-label\"\n      className={cn(\"mb-1.5 block font-ws-sans text-xs font-medium text-ws-muted\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function ListboxList({ className, ...props }: ListboxPrimitive.List.Props) {\n  return (\n    <ListboxPrimitive.List\n      data-slot=\"listbox-list\"\n      className={cn(\n        \"ws-focus flex max-h-64 flex-col gap-0.5 overflow-y-auto overscroll-contain rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised p-1\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function ListboxGroupLabel({ className, ...props }: ListboxPrimitive.GroupLabel.Props) {\n  return (\n    <ListboxPrimitive.GroupLabel\n      data-slot=\"listbox-group-label\"\n      className={cn(\"px-2 py-1 font-ws-sans text-xs font-medium text-ws-muted\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function ListboxItem({ className, children, ...props }: ListboxPrimitive.Item.Props) {\n  return (\n    <ListboxPrimitive.Item\n      data-slot=\"listbox-item\"\n      className={cn(\n        \"flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none\",\n        \"data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40\",\n        className,\n      )}\n      {...props}\n    >\n      <span className=\"inline-flex size-3 shrink-0 items-center justify-center\">\n        <ListboxPrimitive.ItemIndicator className=\"size-1.5 rounded-full bg-ws-focus\" />\n      </span>\n      <span className=\"flex-1 truncate\">{children}</span>\n    </ListboxPrimitive.Item>\n  );\n}\n"
     }
   ]
 }

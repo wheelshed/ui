@@ -1,91 +1,143 @@
-import { COMPONENT_SOURCES } from "../generated/sources";
-import { DRAFTING_AND_CONTROL_DOCS } from "./docs-drafting-controls";
-import { MEASUREMENT_AND_NAV_DOCS } from "./docs-measurement-nav";
-import { OVERLAY_AND_SELECT_DOCS } from "./docs-overlays-select";
-import { GUIDES } from "./guides";
-import type { Locale } from "./i18n";
-import type { ComponentDoc, GuideDoc } from "./types";
+import { CATALOG, type Entry, GROUPS } from "./catalog";
+import { REPO } from "./distribution";
+import type { BiText, Locale } from "./i18n";
 
-const ALL_RAW = [
-  ...DRAFTING_AND_CONTROL_DOCS,
-  ...MEASUREMENT_AND_NAV_DOCS,
-  ...OVERLAY_AND_SELECT_DOCS,
+export { REPO, SITE } from "./distribution";
+export const GUIDES = [
+  { slug: "introduction", title: { en: "Introduction", zh: "介绍" } },
+  { slug: "installation", title: { en: "Installation", zh: "安装" } },
+  { slug: "styling", title: { en: "Theming", zh: "主题与样式" } },
+  { slug: "composition", title: { en: "Composition", zh: "组件组合" } },
+  { slug: "ai", title: { en: "For AI agents", zh: "AI 助手" } },
+] as const;
+
+export const NAV = [
+  { slug: "docs", href: "#/docs/introduction", title: { en: "Docs", zh: "文档" } },
+  { slug: "components", href: "#/components", title: { en: "Components", zh: "组件" } },
+  { slug: "bench", href: "#/bench", title: { en: "Workbench", zh: "工作台" } },
+] as const;
+
+export const componentHref = (slug: string) => `#/docs/components/${slug}`;
+export const guideHref = (slug: string) => `#/docs/${slug}`;
+export const sourceHref = (entry: Entry) =>
+  `${REPO}/blob/main/packages/ui/src/components/${entry.group === "drafting" ? "drafting/" : ""}${entry.slug}.tsx`;
+
+export const PAGES = [
+  ...GUIDES.map(({ slug, title }) => ({ href: guideHref(slug), title })),
+  ...CATALOG.map(({ slug, title, titleZh }) => ({
+    href: componentHref(slug),
+    title: { en: title, zh: `${title} · ${titleZh}` },
+  })),
 ];
 
-export const DRAFTING_DOCS: ComponentDoc[] = ALL_RAW.filter((d) => d.section === "drafting").sort(
-  (a, b) => a.title.localeCompare(b.title),
-);
+export const SECTIONS = Object.entries(GROUPS).map(([id, title]) => ({
+  id,
+  title,
+  entries: CATALOG.filter((entry) => entry.group === id),
+}));
 
-export const COMPONENT_DOCS: ComponentDoc[] = ALL_RAW.filter(
-  (d) => d.section === "components",
-).sort((a, b) => a.title.localeCompare(b.title));
+export function resolveRoute(hash: string) {
+  const [path, section] = hash.split("?");
+  const href = !path || path === "#" ? "#/" : path === "#/docs" ? guideHref("introduction") : path;
+  return {
+    href,
+    section: new URLSearchParams(section).get("section"),
+    component: CATALOG.find(({ slug }) => componentHref(slug) === href),
+    guide: GUIDES.find(({ slug }) => guideHref(slug) === href),
+  };
+}
 
-export const ALL_COMPONENT_DOCS: ComponentDoc[] = [...DRAFTING_DOCS, ...COMPONENT_DOCS];
+export function normalize(text: string) {
+  return text.toLowerCase().replace(/[\s_-]+/g, "");
+}
 
-export type DocPage = { kind: "guide"; doc: GuideDoc } | { kind: "component"; doc: ComponentDoc };
+export function matches(entry: Entry, query: string) {
+  return [entry.slug, entry.title, entry.titleZh, entry.description.en, entry.description.zh].some(
+    (text) => normalize(text).includes(normalize(query)),
+  );
+}
 
-export const ORDERED_PAGES: DocPage[] = [
-  ...GUIDES.map((doc): DocPage => ({ kind: "guide", doc })),
-  ...ALL_COMPONENT_DOCS.map((doc): DocPage => ({ kind: "component", doc })),
+export interface SearchResult {
+  href: string;
+  title: BiText;
+  section: BiText;
+  keywords: string[];
+}
+const intro = { en: "Getting started", zh: "入门" };
+const SEARCH: SearchResult[] = [
+  ...NAV.slice(1).map(({ href, title }) => ({
+    href,
+    title,
+    section: { en: "Pages", zh: "页面" },
+    keywords: [],
+  })),
+  ...GUIDES.map(({ slug, title }) => ({
+    href: guideHref(slug),
+    title,
+    section: intro,
+    keywords: [slug],
+  })),
+  ...CATALOG.map((doc) => ({
+    href: componentHref(doc.slug),
+    title: { en: doc.title, zh: `${doc.title} · ${doc.titleZh}` },
+    section: GROUPS[doc.group],
+    keywords: [doc.slug, doc.titleZh, doc.description.zh, doc.description.en],
+  })),
 ];
 
-export function findDocPage(route: string): DocPage {
-  const clean = route.replace(/^#\/?/, "").replace(/^docs\//, "");
-  if (clean.startsWith("components/")) {
-    const slug = clean.slice("components/".length);
-    const found = ALL_COMPONENT_DOCS.find((d) => d.slug === slug);
-    if (found) return { kind: "component", doc: found };
-  }
-  const guide = GUIDES.find((g) => g.slug === clean);
-  if (guide) return { kind: "guide", doc: guide };
-  return { kind: "guide", doc: GUIDES[0]! };
+export function searchDocs(query: string, locale: Locale) {
+  const term = normalize(query);
+  if (!term) return SEARCH;
+  const scored = SEARCH.map((item) => {
+    const names = [
+      item.title.en,
+      item.title.zh,
+      item.title[locale],
+      ...item.keywords.slice(0, 2),
+    ].map(normalize);
+    const score = names.includes(term)
+      ? 0
+      : names.some((n) => n.startsWith(term))
+        ? 1
+        : names.some((n) => n.includes(term))
+          ? 2
+          : item.keywords.some((k) => normalize(k).includes(term))
+            ? 3
+            : 4;
+    return { item, score };
+  });
+  return scored
+    .filter(({ score }) => score < 4)
+    .sort((a, b) => a.score - b.score)
+    .map(({ item }) => item);
 }
 
-export function getPageHref(page: DocPage): string {
-  return page.kind === "guide" ? `#/docs/${page.doc.slug}` : `#/docs/components/${page.doc.slug}`;
-}
-
-export function getPageTitle(page: DocPage, locale: Locale): string {
-  if (page.kind === "guide") return page.doc.title[locale];
-  return locale === "zh" ? `${page.doc.title} ${page.doc.titleZh}` : page.doc.title;
-}
-
-export function buildComponentMarkdown(doc: ComponentDoc, locale: Locale): string {
-  const src = COMPONENT_SOURCES[doc.slug];
-  const lines = [
-    `# ${doc.title}`,
-    "",
-    doc.description[locale],
-    "",
-    "## Installation",
-    "",
-    "```bash",
-    `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/${doc.slug}.json`,
-    "```",
-    "",
-    "## Anatomy",
-    "",
-    "```tsx",
-    doc.anatomy,
-    "```",
-    "",
-    "## Usage",
-    "",
-    "```tsx",
-    doc.heroCode,
-    "```",
-  ];
-  if (src) {
-    lines.push(
-      "",
-      "## Source",
-      "",
-      `\`${src.repoPath}\``,
-      "",
-      "```tsx",
-      src.source.trimEnd(),
-      "```",
-    );
-  }
-  return lines.join("\n");
-}
+export const EXAMPLES: Record<string, Array<{ id: string; title: BiText }>> = {
+  button: [
+    { id: "variants", title: { en: "Variants", zh: "样式变体" } },
+    { id: "sizes", title: { en: "Sizes and icons", zh: "尺寸与图标" } },
+    { id: "loading", title: { en: "Loading", zh: "加载状态" } },
+    { id: "link", title: { en: "Link", zh: "作为链接" } },
+    { id: "status", title: { en: "Status indicator", zh: "状态指示" } },
+  ],
+  checkbox: [{ id: "states", title: { en: "Mixed and disabled", zh: "半选与禁用" } }],
+  combobox: [{ id: "multiple", title: { en: "Multiple selection", zh: "多选标签" } }],
+  dialog: [{ id: "scroll", title: { en: "Scrollable content", zh: "滚动内容" } }],
+  drawer: [{ id: "bottom", title: { en: "Bottom sheet", zh: "底部面板" } }],
+  input: [
+    { id: "sizes", title: { en: "Sizes", zh: "尺寸" } },
+    { id: "states", title: { en: "Read-only, disabled and invalid", zh: "只读、禁用与校验错误" } },
+  ],
+  menu: [{ id: "submenu", title: { en: "Submenu", zh: "子菜单" } }],
+  progress: [{ id: "indeterminate", title: { en: "Indeterminate", zh: "未知进度" } }],
+  select: [
+    { id: "groups", title: { en: "Grouped options", zh: "分组选项" } },
+    { id: "multiple", title: { en: "Multiple selection", zh: "多选" } },
+  ],
+  slider: [
+    { id: "range", title: { en: "Range", zh: "区间选择" } },
+    { id: "vertical", title: { en: "Vertical", zh: "垂直方向" } },
+  ],
+  tabs: [{ id: "vertical", title: { en: "Vertical", zh: "垂直方向" } }],
+  "toggle-group": [{ id: "multiple", title: { en: "Multiple selection", zh: "多选" } }],
+};

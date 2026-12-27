@@ -32,26 +32,20 @@ export function RulerFrame({
         aria-hidden="true"
         className={cn(
           pos,
-          "top-0 left-0 z-20 hidden size-6 place-items-center border-r border-b border-ws-rule bg-ws-bg pointer-events-none sm:grid",
+          "top-0 left-0 z-20 grid size-6 place-items-center border-r border-b border-ws-rule bg-ws-bg pointer-events-none",
         )}
       >
         {originPip ? <span className="size-[3px] rounded-full bg-ws-rule-strong" /> : null}
       </div>
       <div
         aria-hidden="true"
-        className={cn(
-          pos,
-          "ws-ruler-x top-0 right-0 left-6 z-10 hidden h-6 pointer-events-none sm:block",
-        )}
+        className={cn(pos, "ws-ruler-x top-0 right-0 left-6 z-10 h-6 pointer-events-none")}
       />
       <div
         aria-hidden="true"
-        className={cn(
-          pos,
-          "ws-ruler-y top-6 bottom-0 left-0 z-10 hidden w-6 pointer-events-none sm:block",
-        )}
+        className={cn(pos, "ws-ruler-y top-6 bottom-0 left-0 z-10 w-6 pointer-events-none")}
       />
-      <div className="sm:pt-6 sm:pl-6">{children}</div>
+      <div className="pt-6 pl-6">{children}</div>
     </div>
   );
 }

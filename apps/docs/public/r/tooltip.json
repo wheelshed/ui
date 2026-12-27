@@ -3,18 +3,19 @@
   "name": "tooltip",
   "type": "registry:ui",
   "title": "Tooltip",
-  "description": "Wheel Shed industrial drafting Tooltip primitive built on Base UI.",
+  "description": "Explain a control on hover or keyboard focus.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/tooltip.tsx",
       "type": "registry:ui",
-      "content": "import { Tooltip as TooltipPrimitive } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\nexport const TooltipProvider = TooltipPrimitive.Provider;\nexport const Tooltip = TooltipPrimitive.Root;\nexport const TooltipTrigger = TooltipPrimitive.Trigger;\n\nexport interface TooltipPopupProps extends TooltipPrimitive.Popup.Props {\n  side?: TooltipPrimitive.Positioner.Props[\"side\"];\n  align?: TooltipPrimitive.Positioner.Props[\"align\"];\n  sideOffset?: number;\n}\n\nexport function TooltipPopup({\n  className,\n  side = \"top\",\n  align = \"center\",\n  sideOffset = 6,\n  children,\n  ...props\n}: TooltipPopupProps) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        className=\"z-50 outline-none\"\n      >\n        <TooltipPrimitive.Popup\n          data-slot=\"tooltip-popup\"\n          className={cn(\n            \"origin-[var(--transform-origin)] rounded-ws-sm border border-ws-ink bg-ws-ink px-2 py-1 text-ws-bg\",\n            \"font-ws-mono text-[10px] leading-tight uppercase tracking-[0.08em] shadow-[var(--ws-shadow-popup)]\",\n            \"transition-[transform,opacity] duration-125 ease-[var(--ws-ease-out)]\",\n            \"data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0\",\n            \"data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0\",\n            \"data-[instant]:duration-0\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </TooltipPrimitive.Popup>\n      </TooltipPrimitive.Positioner>\n    </TooltipPrimitive.Portal>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Tooltip as TooltipPrimitive } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport const TooltipProvider = TooltipPrimitive.Provider;\nexport const Tooltip = TooltipPrimitive.Root;\nexport const TooltipTrigger = TooltipPrimitive.Trigger;\n\nexport interface TooltipPopupProps extends TooltipPrimitive.Popup.Props {\n  side?: TooltipPrimitive.Positioner.Props[\"side\"];\n  align?: TooltipPrimitive.Positioner.Props[\"align\"];\n  positionerProps?: TooltipPrimitive.Positioner.Props;\n  sideOffset?: number;\n}\n\nexport function TooltipPopup({\n  className,\n  positionerProps,\n  side = \"top\",\n  align = \"center\",\n  sideOffset = 6,\n  children,\n  ...props\n}: TooltipPopupProps) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        className=\"z-50 outline-none\"\n        collisionPadding={8}\n        {...positionerProps}\n      >\n        <TooltipPrimitive.Popup\n          data-slot=\"tooltip-popup\"\n          className={cn(\n            \"ws-popup max-w-[min(20rem,var(--available-width))] rounded-ws-sm border-transparent bg-ws-ink px-2.5 py-1.5 text-[13px] leading-snug text-ws-bg\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </TooltipPrimitive.Popup>\n      </TooltipPrimitive.Positioner>\n    </TooltipPrimitive.Portal>\n  );\n}\n"
     }
   ]
 }

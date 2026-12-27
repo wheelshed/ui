@@ -3,18 +3,19 @@
   "name": "field",
   "type": "registry:ui",
   "title": "Field",
-  "description": "Wheel Shed industrial drafting Field primitive built on Base UI.",
+  "description": "Connect a control to its label, hint and validation message.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/field.tsx",
       "type": "registry:ui",
-      "content": "import { Field as FieldPrimitive } from \"@base-ui/react/field\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Field({ className, ...props }: FieldPrimitive.Root.Props) {\n  return (\n    <FieldPrimitive.Root\n      data-slot=\"field\"\n      className={cn(\"flex w-full flex-col gap-1.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {\n  return (\n    <FieldPrimitive.Label\n      data-slot=\"field-label\"\n      className={cn(\n        \"font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label select-none\",\n        \"data-[disabled]:opacity-45\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function FieldDescription({ className, ...props }: FieldPrimitive.Description.Props) {\n  return (\n    <FieldPrimitive.Description\n      data-slot=\"field-description\"\n      className={cn(\"text-[12px] leading-relaxed text-ws-muted\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {\n  return (\n    <FieldPrimitive.Error\n      data-slot=\"field-error\"\n      className={cn(\"font-ws-mono text-[10.5px] tracking-[0.04em] text-ws-danger\", className)}\n      {...props}\n    />\n  );\n}\n\nexport const FieldControl = FieldPrimitive.Control;\nexport const FieldItem = FieldPrimitive.Item;\nexport const FieldValidity = FieldPrimitive.Validity;\n"
+      "content": "\"use client\";\n\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Field({ className, ...props }: FieldPrimitive.Root.Props) {\n  return (\n    <FieldPrimitive.Root\n      data-slot=\"field\"\n      className={cn(\"flex min-w-0 w-full flex-col gap-1.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {\n  return (\n    <FieldPrimitive.Label\n      data-slot=\"field-label\"\n      className={cn(\n        \"font-ws-sans text-sm font-medium text-ws-ink select-none\",\n        \"data-[disabled]:opacity-45\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function FieldDescription({ className, ...props }: FieldPrimitive.Description.Props) {\n  return (\n    <FieldPrimitive.Description\n      data-slot=\"field-description\"\n      className={cn(\"text-[13px] leading-5 text-ws-muted\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {\n  return (\n    <FieldPrimitive.Error\n      data-slot=\"field-error\"\n      className={cn(\"text-[13px] leading-5 text-ws-danger\", className)}\n      {...props}\n    />\n  );\n}\n\nexport const FieldControl = FieldPrimitive.Control;\nexport const FieldItem = FieldPrimitive.Item;\nexport const FieldValidity = FieldPrimitive.Validity;\n"
     }
   ]
 }

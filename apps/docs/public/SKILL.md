@@ -1,30 +1,38 @@
 ---
 name: wheelshed-ui
-description: Use @wheelshed/ui (industrial Swiss drafting React components built on @base-ui/react) cleanly without Radix asChild mismatches.
+description: Build React interfaces with Wheel Shed UI and Base UI composition.
 ---
 
-# Wheel Shed UI Usage Guide
+# Wheel Shed UI
 
-## Imports & Styling
+> React 19 components built on Base UI and Tailwind CSS v4.
+
+## Installation
+
+- Install with `pnpm add https://github.com/wheelshed/ui/releases/download/v0.1.0/wheelshed-ui-0.1.0.tgz`. Import `tailwindcss` then `@wheelshed/ui/styles.css` in your global CSS.
+- To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.
+- Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.
+
+
+## Example
+
 ```tsx
-import "@wheelshed/ui/styles.css";
 import { Button } from "@wheelshed/ui/button";
-import { Dialog, DialogPopup, DialogTrigger, DialogTitle } from "@wheelshed/ui/dialog";
+import { Dialog, DialogPopup, DialogTitle, DialogTrigger } from "@wheelshed/ui/dialog";
+
+export function Details() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button />}>View details</DialogTrigger>
+      <DialogPopup>
+        <DialogTitle>Project details</DialogTitle>
+      </DialogPopup>
+    </Dialog>
+  );
+}
 ```
 
-## Base UI Composition (Use `render`, Never `asChild`)
-```tsx
-<Dialog>
-  <DialogTrigger render={<Button variant="default" dot="active" />}>
-    Inspect Spec
-  </DialogTrigger>
-  <DialogPopup>
-    <DialogTitle>Tolerance Calibration</DialogTitle>
-  </DialogPopup>
-</Dialog>
-```
-
-## Design Discipline
-- Preserve 1px hairline borders, 2px/4px tight architectural radii, and `tabular-nums` on numeric readouts.
-- Keep hardware toggles (`Toggle`, `Button` with `dot`) consistent in height (28px desktop / 26px mobile) and border color; express active state via the 5px Signal Orange status dot.
-- Available subpaths (43): `accordion`, `alert-dialog`, `autocomplete`, `avatar`, `button`, `checkbox-group`, `checkbox`, `collapsible`, `combobox`, `context-menu`, `dialog`, `drafting-canvas`, `ruler-frame`, `status-dot`, `drawer`, `field`, `fieldset`, `form`, `input`, `listbox`, `menu`, `menubar`, `meter`, `navigation-menu`, `number-field`, `otp-field`, `password-field`, `popover`, `preview-card`, `progress`, `radio-group`, `radio`, `scroll-area`, `select`, `separator`, `slider`, `switch`, `tabs`, `toast`, `toggle-group`, `toggle`, `toolbar`, `tooltip`.
+- Keep labels associated with each control. Use Field, FieldLabel, FieldError and a named input for form validation.
+- Expose a name for icon-only buttons and use DialogTitle in each dialog.
+- Use `data-theme="light"` or `data-theme="dark"` on the document root so portal content inherits the same theme.
+- See [the component index](https://wheelshed.github.io/ui/llms.txt) and [source registry](https://wheelshed.github.io/ui/r/index.json).

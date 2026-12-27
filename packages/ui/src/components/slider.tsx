@@ -1,13 +1,28 @@
+"use client";
+
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
+import { createContext, useContext } from "react";
 import { cn } from "../lib/cn";
 
-export function Slider({ className, ...props }: SliderPrimitive.Root.Props) {
+const ThumbCount = createContext(1);
+
+export function Slider<Value extends number | readonly number[]>({
+  className,
+  children,
+  ...props
+}: SliderPrimitive.Root.Props<Value>) {
+  const value = props.value ?? props.defaultValue;
   return (
     <SliderPrimitive.Root
       data-slot="slider"
-      className={cn("flex w-full flex-col gap-2 select-none", className)}
+      className={cn(
+        "group/slider flex w-full min-w-0 flex-col gap-2 select-none data-[orientation=vertical]:h-48 data-[orientation=vertical]:w-fit data-[orientation=vertical]:items-center",
+        className,
+      )}
       {...props}
-    />
+    >
+      <ThumbCount value={Array.isArray(value) ? value.length : 1}>{children}</ThumbCount>
+    </SliderPrimitive.Root>
   );
 }
 
@@ -15,10 +30,7 @@ export function SliderLabel({ className, ...props }: SliderPrimitive.Label.Props
   return (
     <SliderPrimitive.Label
       data-slot="slider-label"
-      className={cn(
-        "font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label",
-        className,
-      )}
+      className={cn("text-sm font-medium text-ws-ink", className)}
       {...props}
     />
   );
@@ -28,28 +40,35 @@ export function SliderValue({ className, ...props }: SliderPrimitive.Value.Props
   return (
     <SliderPrimitive.Value
       data-slot="slider-value"
-      className={cn(
-        "font-ws-mono text-[11px] text-ws-ink tabular-nums tracking-[0.04em]",
-        className,
-      )}
+      className={cn("font-ws-mono text-[13px] text-ws-ink tabular-nums", className)}
       {...props}
     />
   );
 }
 
 export interface SliderControlProps extends SliderPrimitive.Control.Props {
-  /** Number of caliper graduation ticks rendered beneath the track (0 disables) */
+  /** Includes both endpoints. Use zero to hide the scale. */
   ticks?: number;
+  /** Names for individual range inputs, in ascending order. */
+  thumbLabels?: readonly string[];
 }
 
-export function SliderControl({ className, ticks = 0, children, ...props }: SliderControlProps) {
+export function SliderControl({
+  className,
+  ticks = 0,
+  thumbLabels,
+  children,
+  ...props
+}: SliderControlProps) {
+  const count = useContext(ThumbCount);
+  const graduations = Math.min(201, Math.max(0, Math.floor(ticks)));
   return (
-    <div className="flex w-full flex-col gap-1.5">
+    <div className="flex w-full flex-col gap-1 group-data-[orientation=vertical]/slider:min-h-0 group-data-[orientation=vertical]/slider:flex-1 group-data-[orientation=vertical]/slider:flex-row">
       <SliderPrimitive.Control
         data-slot="slider-control"
         className={cn(
-          "relative flex h-5 w-full touch-none items-center cursor-pointer",
-          "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+          "relative flex h-6 w-full touch-none cursor-pointer items-center justify-center data-[orientation=vertical]:h-full data-[orientation=vertical]:w-6",
+          "data-disabled:pointer-events-none data-disabled:opacity-50",
           className,
         )}
         {...props}
@@ -57,27 +76,31 @@ export function SliderControl({ className, ticks = 0, children, ...props }: Slid
         {children ?? (
           <SliderTrack>
             <SliderIndicator />
-            <SliderThumb />
+            {Array.from({ length: count }, (_, index) => (
+              <SliderThumb key={index} index={index} aria-label={thumbLabels?.[index]} />
+            ))}
           </SliderTrack>
         )}
       </SliderPrimitive.Control>
-      {ticks > 1 ? (
+      {graduations > 1 && (
         <div
           aria-hidden="true"
           data-slot="slider-ticks"
-          className="flex w-full items-start justify-between px-[5px]"
+          className="flex w-full items-start justify-between group-data-[orientation=vertical]/slider:w-auto group-data-[orientation=vertical]/slider:flex-col-reverse"
         >
-          {Array.from({ length: ticks }).map((_, i) => {
-            const major = i === 0 || i === ticks - 1 || i % 4 === 0;
-            return (
-              <span
-                key={i}
-                className={cn("w-px", major ? "h-[6px] bg-ws-rule-strong" : "h-[3px] bg-ws-rule")}
-              />
-            );
-          })}
+          {Array.from({ length: graduations }, (_, i) => (
+            <span
+              key={i}
+              className={cn(
+                "w-px group-data-[orientation=vertical]/slider:h-px",
+                i % 4 === 0 || i === graduations - 1
+                  ? "h-1.5 bg-ws-muted group-data-[orientation=vertical]/slider:w-1.5"
+                  : "h-[3px] bg-ws-rule-strong group-data-[orientation=vertical]/slider:w-[3px]",
+              )}
+            />
+          ))}
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
@@ -86,7 +109,10 @@ export function SliderTrack({ className, ...props }: SliderPrimitive.Track.Props
   return (
     <SliderPrimitive.Track
       data-slot="slider-track"
-      className={cn("relative h-[2px] w-full bg-ws-rule-strong", className)}
+      className={cn(
+        "relative h-1 w-full rounded-full bg-ws-rule data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
+        className,
+      )}
       {...props}
     />
   );
@@ -96,26 +122,29 @@ export function SliderIndicator({ className, ...props }: SliderPrimitive.Indicat
   return (
     <SliderPrimitive.Indicator
       data-slot="slider-indicator"
-      className={cn("h-full bg-ws-accent", className)}
+      className={cn("rounded-full bg-ws-accent", className)}
       {...props}
     />
   );
 }
 
-export function SliderThumb({ className, ...props }: SliderPrimitive.Thumb.Props) {
+export function SliderThumb({ className, children, ...props }: SliderPrimitive.Thumb.Props) {
   return (
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
       className={cn(
-        "flex h-[16px] w-[10px] items-center justify-center rounded-[1px] border border-ws-ink bg-ws-bg outline-none",
-        "transition-[transform,border-color] duration-140 ease-[var(--ws-ease-out)]",
-        "hover:border-ws-accent focus-visible:border-ws-accent active:scale-[0.94]",
-        "data-[dragging]:border-ws-accent data-[dragging]:scale-[1.06]",
+        "flex h-5 w-3 items-center justify-center rounded-[3px] border border-ws-ink bg-ws-surface-raised shadow-ws-control after:absolute after:-inset-2",
+        "data-[orientation=vertical]:h-3 data-[orientation=vertical]:w-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ws-focus hover:border-ws-focus data-dragging:border-ws-focus",
         className,
       )}
       {...props}
     >
-      <span aria-hidden="true" className="h-[6px] w-[1.5px] bg-ws-accent" />
+      {children ?? (
+        <span
+          aria-hidden="true"
+          className="h-2 w-0.5 bg-ws-accent group-data-[orientation=vertical]/slider:rotate-90"
+        />
+      )}
     </SliderPrimitive.Thumb>
   );
 }

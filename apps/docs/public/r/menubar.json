@@ -3,18 +3,19 @@
   "name": "menubar",
   "type": "registry:ui",
   "title": "Menubar",
-  "description": "Wheel Shed industrial drafting Menubar primitive built on Base UI.",
+  "description": "Move between adjacent application menus with the arrow keys.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/menubar.tsx",
       "type": "registry:ui",
-      "content": "import { Menubar as MenubarPrimitive } from \"@base-ui/react/menubar\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface MenubarProps extends MenubarPrimitive.Props {}\n\nexport function Menubar({ className, ...props }: MenubarProps) {\n  return (\n    <MenubarPrimitive\n      data-slot=\"menubar\"\n      className={cn(\n        \"inline-flex items-center gap-1 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Menubar as MenubarPrimitive } from \"@base-ui/react/menubar\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface MenubarProps extends MenubarPrimitive.Props {}\n\nexport function Menubar({ className, ...props }: MenubarProps) {\n  return (\n    <MenubarPrimitive\n      data-slot=\"menubar\"\n      className={cn(\n        \"inline-flex items-center gap-1 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

@@ -1,73 +1,57 @@
 import fs from "node:fs";
 import path from "node:path";
+import { CATALOG } from "../apps/docs/src/docs/catalog";
+import { PACKAGE_SPEC, SITE } from "../apps/docs/src/docs/distribution";
 
-const ROOT = path.resolve(import.meta.dirname, "..");
-const REGISTRY_INDEX = path.join(ROOT, "apps/docs/public/r/index.json");
-const OUT_DIR = path.join(ROOT, "apps/docs/public");
-
-interface IndexItem {
-  name: string;
-  type: string;
-  title: string;
-  description: string;
-}
-
-const registry = JSON.parse(fs.readFileSync(REGISTRY_INDEX, "utf8")) as {
-  items: IndexItem[];
-};
-const uiItems = registry.items.filter((i) => i.type === "registry:ui");
-
-const llmsTxt = `# Wheel Shed UI (@wheelshed/ui)
-
-> Industrial precision & Swiss technical drafting React component library built on @base-ui/react@1.10.0.
-
-## Key Rules
-- Built on Base UI (\`@base-ui/react\`), NOT Radix UI.
-- Use Base UI's \`render\` prop for composition (e.g. \`<DialogTrigger render={<Button />}>Open</DialogTrigger>\`). Never use Radix \`asChild\`.
-- Styled with Tailwind CSS v4 + CSS custom property tokens (\`--ws-bg\`, \`--ws-ink\`, \`--ws-accent\`).
-- Strictly ration Signal Orange (\`--ws-accent\`) to 5px status dots, slider/tab/radio precision indicators, and focus/hover 1px hairline borders.
-- Import tokens once: \`import "@wheelshed/ui/styles.css";\`
-
-## Installation
-- npm package: \`pnpm add @wheelshed/ui @base-ui/react\`
-- Registry copy-paste: \`npx shadcn@latest add https://wheelshed.github.io/ui/r/{name}.json\`
-
-## Components (${uiItems.length})
-${uiItems.map((item) => `- \`${item.name}\` (\`@wheelshed/ui/${item.name}\`) — ${item.description}`).join("\n")}
-`;
-
-const skillMd = `---
+const out = path.resolve(import.meta.dirname, "../apps/docs/public");
+const home = SITE;
+const lines = [
+  "# Wheel Shed UI",
+  "",
+  "> React 19 components built on Base UI and Tailwind CSS v4.",
+  "",
+  "## Installation",
+  "",
+  `- Install with \`pnpm add ${PACKAGE_SPEC}\`. Import \`tailwindcss\` then \`@wheelshed/ui/styles.css\` in your global CSS.`,
+  "- To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.",
+  "- Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.",
+  "",
+  "## Components",
+  "",
+  ...CATALOG.map(
+    ({ slug, title, description }) =>
+      `- [${title}](${home}r/${slug}.json) — ${description.en} Import from \`@wheelshed/ui/${slug}\`.`,
+  ),
+];
+const skill = `---
 name: wheelshed-ui
-description: Use @wheelshed/ui (industrial Swiss drafting React components built on @base-ui/react) cleanly without Radix asChild mismatches.
+description: Build React interfaces with Wheel Shed UI and Base UI composition.
 ---
 
-# Wheel Shed UI Usage Guide
+${lines.slice(0, 10).join("\n")}
 
-## Imports & Styling
+## Example
+
 \`\`\`tsx
-import "@wheelshed/ui/styles.css";
 import { Button } from "@wheelshed/ui/button";
-import { Dialog, DialogPopup, DialogTrigger, DialogTitle } from "@wheelshed/ui/dialog";
+import { Dialog, DialogPopup, DialogTitle, DialogTrigger } from "@wheelshed/ui/dialog";
+
+export function Details() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button />}>View details</DialogTrigger>
+      <DialogPopup>
+        <DialogTitle>Project details</DialogTitle>
+      </DialogPopup>
+    </Dialog>
+  );
+}
 \`\`\`
 
-## Base UI Composition (Use \`render\`, Never \`asChild\`)
-\`\`\`tsx
-<Dialog>
-  <DialogTrigger render={<Button variant="default" dot="active" />}>
-    Inspect Spec
-  </DialogTrigger>
-  <DialogPopup>
-    <DialogTitle>Tolerance Calibration</DialogTitle>
-  </DialogPopup>
-</Dialog>
-\`\`\`
-
-## Design Discipline
-- Preserve 1px hairline borders, 2px/4px tight architectural radii, and \`tabular-nums\` on numeric readouts.
-- Keep hardware toggles (\`Toggle\`, \`Button\` with \`dot\`) consistent in height (28px desktop / 26px mobile) and border color; express active state via the 5px Signal Orange status dot.
-- Available subpaths (${uiItems.length}): ${uiItems.map((i) => `\`${i.name}\``).join(", ")}.
+- Keep labels associated with each control. Use Field, FieldLabel, FieldError and a named input for form validation.
+- Expose a name for icon-only buttons and use DialogTitle in each dialog.
+- Use \`data-theme="light"\` or \`data-theme="dark"\` on the document root so portal content inherits the same theme.
+- See [the component index](${home}llms.txt) and [source registry](${home}r/index.json).
 `;
-
-fs.writeFileSync(path.join(OUT_DIR, "llms.txt"), llmsTxt);
-fs.writeFileSync(path.join(OUT_DIR, "SKILL.md"), skillMd);
-console.log(`Built llms.txt & SKILL.md (${uiItems.length} components) -> ${OUT_DIR}`);
+fs.writeFileSync(path.join(out, "llms.txt"), `${lines.join("\n")}\n`);
+fs.writeFileSync(path.join(out, "SKILL.md"), skill);

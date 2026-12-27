@@ -1,3 +1,5 @@
+"use client";
+
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
 import { cn } from "../lib/cn";
 

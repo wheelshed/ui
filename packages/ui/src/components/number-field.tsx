@@ -1,3 +1,5 @@
+"use client";
+
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
 import { Minus, Plus } from "lucide-react";
 import type * as React from "react";
@@ -7,7 +9,7 @@ export function NumberField({ className, ...props }: NumberFieldPrimitive.Root.P
   return (
     <NumberFieldPrimitive.Root
       data-slot="number-field"
-      className={cn("inline-flex flex-col gap-1.5", className)}
+      className={cn("inline-flex min-w-0 flex-col gap-1.5", className)}
       {...props}
     />
   );
@@ -22,7 +24,7 @@ export function NumberFieldScrubArea({
     <NumberFieldPrimitive.ScrubArea
       data-slot="number-field-scrub"
       className={cn(
-        "inline-flex cursor-ew-resize items-center gap-1.5 select-none font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label",
+        "inline-flex w-fit cursor-ew-resize items-center gap-1.5 text-sm font-medium text-ws-ink select-none data-disabled:cursor-default",
         className,
       )}
       {...props}
@@ -38,31 +40,34 @@ export function NumberFieldScrubArea({
 export interface NumberFieldGroupProps extends NumberFieldPrimitive.Group.Props {
   /** Optional unit readout on the right of the numeric input (e.g. mm, °, RPM) */
   unit?: React.ReactNode;
+  incrementLabel?: string;
+  decrementLabel?: string;
 }
 
-export function NumberFieldGroup({ className, unit, children, ...props }: NumberFieldGroupProps) {
+export function NumberFieldGroup({
+  className,
+  unit,
+  incrementLabel = "Increase",
+  decrementLabel = "Decrease",
+  children,
+  ...props
+}: NumberFieldGroupProps) {
   return (
     <NumberFieldPrimitive.Group
       data-slot="number-field-group"
-      className={cn(
-        "inline-flex h-[30px] items-stretch overflow-hidden rounded-ws-sm border border-ws-rule-tick bg-ws-bg",
-        "transition-[border-color] duration-150 ease-[var(--ws-ease-out)]",
-        "hover:border-ws-rule-strong focus-within:border-ws-accent",
-        "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
-        className,
-      )}
+      className={cn("ws-control inline-flex h-8 min-w-0 items-stretch overflow-hidden", className)}
       {...props}
     >
       {children ?? (
         <>
-          <NumberFieldDecrement />
+          <NumberFieldDecrement aria-label={decrementLabel} />
           <NumberFieldInput />
           {unit ? (
-            <span className="inline-flex items-center pr-2 font-ws-mono text-[10px] uppercase tracking-[0.06em] text-ws-label select-none">
+            <span className="inline-flex items-center pe-2 font-ws-mono text-xs text-ws-muted select-none">
               {unit}
             </span>
           ) : null}
-          <NumberFieldIncrement />
+          <NumberFieldIncrement aria-label={incrementLabel} />
         </>
       )}
     </NumberFieldPrimitive.Group>
@@ -74,7 +79,7 @@ export function NumberFieldInput({ className, ...props }: NumberFieldPrimitive.I
     <NumberFieldPrimitive.Input
       data-slot="number-field-input"
       className={cn(
-        "w-[68px] min-w-0 flex-1 bg-transparent px-2 text-center font-ws-mono text-[12px] text-ws-ink tabular-nums outline-none",
+        "w-20 min-w-0 flex-1 bg-transparent px-1.5 text-center text-base text-ws-ink tabular-nums outline-none sm:text-sm",
         className,
       )}
       {...props}
@@ -89,16 +94,16 @@ export function NumberFieldDecrement({
 }: NumberFieldPrimitive.Decrement.Props) {
   return (
     <NumberFieldPrimitive.Decrement
+      aria-label="Decrease"
       data-slot="number-field-decrement"
       className={cn(
-        "inline-flex w-[28px] shrink-0 cursor-pointer items-center justify-center border-r border-ws-rule bg-ws-bg text-ws-muted outline-none",
-        "transition-[background-color,color] duration-120 hover:bg-ws-surface hover:text-ws-ink active:bg-ws-surface",
-        "disabled:pointer-events-none disabled:opacity-35",
+        "ws-focus inline-flex w-8 shrink-0 cursor-pointer items-center justify-center border-e border-ws-rule text-ws-muted focus-visible:-outline-offset-2",
+        "transition-colors duration-100 hover:bg-ws-surface hover:text-ws-ink active:bg-ws-rule data-disabled:pointer-events-none data-disabled:opacity-40",
         className,
       )}
       {...props}
     >
-      {children ?? <Minus className="size-3" strokeWidth={1.8} />}
+      {children ?? <Minus className="size-3.5" strokeWidth={1.8} />}
     </NumberFieldPrimitive.Decrement>
   );
 }
@@ -110,16 +115,16 @@ export function NumberFieldIncrement({
 }: NumberFieldPrimitive.Increment.Props) {
   return (
     <NumberFieldPrimitive.Increment
+      aria-label="Increase"
       data-slot="number-field-increment"
       className={cn(
-        "inline-flex w-[28px] shrink-0 cursor-pointer items-center justify-center border-l border-ws-rule bg-ws-bg text-ws-muted outline-none",
-        "transition-[background-color,color] duration-120 hover:bg-ws-surface hover:text-ws-ink active:bg-ws-surface",
-        "disabled:pointer-events-none disabled:opacity-35",
+        "ws-focus inline-flex w-8 shrink-0 cursor-pointer items-center justify-center border-s border-ws-rule text-ws-muted focus-visible:-outline-offset-2",
+        "transition-colors duration-100 hover:bg-ws-surface hover:text-ws-ink active:bg-ws-rule data-disabled:pointer-events-none data-disabled:opacity-40",
         className,
       )}
       {...props}
     >
-      {children ?? <Plus className="size-3" strokeWidth={1.8} />}
+      {children ?? <Plus className="size-3.5" strokeWidth={1.8} />}
     </NumberFieldPrimitive.Increment>
   );
 }

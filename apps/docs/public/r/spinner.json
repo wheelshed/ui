@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "Indicate ongoing work without displaying a percentage.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/spinner.tsx",
+      "type": "registry:ui",
+      "content": "import { LoaderCircle } from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Spinner({ className, ...props }: ComponentProps<typeof LoaderCircle>) {\n  return (\n    <LoaderCircle\n      data-slot=\"spinner\"\n      role=\"img\"\n      aria-label=\"Loading\"\n      className={cn(\"size-4 shrink-0 motion-safe:animate-spin\", className)}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

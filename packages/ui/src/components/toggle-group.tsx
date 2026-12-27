@@ -1,19 +1,29 @@
+"use client";
+
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import { cn } from "../lib/cn";
 
-export interface ToggleGroupProps extends ToggleGroupPrimitive.Props {
-  /** Join child toggles with shared 1px structural borders */
+export interface ToggleGroupProps<Value extends string = string>
+  extends ToggleGroupPrimitive.Props<Value> {
   attached?: boolean;
 }
 
-export function ToggleGroup({ className, attached = true, ...props }: ToggleGroupProps) {
+export function ToggleGroup<Value extends string>({
+  className,
+  attached = true,
+  orientation = "horizontal",
+  ...props
+}: ToggleGroupProps<Value>) {
   return (
     <ToggleGroupPrimitive
       data-slot="toggle-group"
+      orientation={orientation}
       className={cn(
-        "inline-flex items-center",
+        "inline-flex data-[orientation=vertical]:flex-col [&>[data-slot=toggle]:focus-visible]:z-10",
         attached
-          ? "[&>[data-slot=toggle]]:rounded-none [&>[data-slot=toggle]:first-child]:rounded-l-ws-sm [&>[data-slot=toggle]:last-child]:rounded-r-ws-sm [&>[data-slot=toggle]:not(:first-child)]:-ml-px [&>[data-slot=toggle]:hover]:z-10 [&>[data-slot=toggle]:focus-visible]:z-10"
+          ? orientation === "vertical"
+            ? "[&>[data-slot=toggle]:not(:first-child)]:-mt-px [&>[data-slot=toggle]:not(:first-child)]:rounded-t-none [&>[data-slot=toggle]:not(:last-child)]:rounded-b-none"
+            : "[&>[data-slot=toggle]:not(:first-child)]:-ms-px [&>[data-slot=toggle]:not(:first-child)]:rounded-s-none [&>[data-slot=toggle]:not(:last-child)]:rounded-e-none"
           : "gap-2",
         className,
       )}

@@ -6,549 +6,993 @@
     {
       "name": "tokens",
       "type": "registry:style",
-      "title": "Wheel Shed Drafting Tokens",
-      "description": "Vellum light & obsidian graphite dark design tokens with Tailwind v4 @theme inline."
+      "title": "Wheel Shed theme",
+      "description": "Wheel Shed colors, typography and shared control styles for Tailwind CSS v4."
     },
     {
       "name": "utils",
       "type": "registry:lib",
-      "title": "ClassName Utility",
-      "description": "clsx + tailwind-merge helper.",
+      "title": "Wheel Shed class names",
+      "description": "Merge utility classes and Base UI state callbacks.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
-      ]
-    },
-    {
-      "name": "accordion",
-      "type": "registry:ui",
-      "title": "Accordion",
-      "description": "Wheel Shed industrial drafting Accordion primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
       ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "alert-dialog",
-      "type": "registry:ui",
-      "title": "Alert Dialog",
-      "description": "Wheel Shed industrial drafting Alert Dialog primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "autocomplete",
-      "type": "registry:ui",
-      "title": "Autocomplete",
-      "description": "Wheel Shed industrial drafting Autocomplete primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "avatar",
-      "type": "registry:ui",
-      "title": "Avatar",
-      "description": "Wheel Shed industrial drafting Avatar primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "utils"
+      "files": [
+        {
+          "path": "lib/wheelshed.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Wheel Shed industrial drafting Button primitive built on Base UI.",
+      "description": "Trigger an action, submit a form or follow a link.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@1.10.0",
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "status-dot",
-        "utils"
-      ]
-    },
-    {
-      "name": "checkbox-group",
-      "type": "registry:ui",
-      "title": "Checkbox Group",
-      "description": "Wheel Shed industrial drafting Checkbox Group primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
+        "https://wheelshed.github.io/ui/r/spinner.json",
+        "https://wheelshed.github.io/ui/r/status-dot.json",
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
       ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "checkbox",
-      "type": "registry:ui",
-      "title": "Checkbox",
-      "description": "Wheel Shed industrial drafting Checkbox primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "collapsible",
-      "type": "registry:ui",
-      "title": "Collapsible",
-      "description": "Wheel Shed industrial drafting Collapsible primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "combobox",
-      "type": "registry:ui",
-      "title": "Combobox",
-      "description": "Wheel Shed industrial drafting Combobox primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "context-menu",
-      "type": "registry:ui",
-      "title": "Context Menu",
-      "description": "Wheel Shed industrial drafting Context Menu primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "dialog",
-      "type": "registry:ui",
-      "title": "Dialog",
-      "description": "Wheel Shed industrial drafting Dialog primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "drafting-canvas",
-      "type": "registry:ui",
-      "title": "Drafting Canvas",
-      "description": "Wheel Shed industrial drafting Drafting Canvas primitive built on Base UI.",
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "ruler-frame",
-      "type": "registry:ui",
-      "title": "Ruler Frame",
-      "description": "Wheel Shed industrial drafting Ruler Frame primitive built on Base UI.",
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "status-dot",
-      "type": "registry:ui",
-      "title": "Status Dot",
-      "description": "Wheel Shed industrial drafting Status Dot primitive built on Base UI.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "status-dot",
-        "utils"
-      ]
-    },
-    {
-      "name": "drawer",
-      "type": "registry:ui",
-      "title": "Drawer",
-      "description": "Wheel Shed industrial drafting Drawer primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "field",
-      "type": "registry:ui",
-      "title": "Field",
-      "description": "Wheel Shed industrial drafting Field primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "fieldset",
-      "type": "registry:ui",
-      "title": "Fieldset",
-      "description": "Wheel Shed industrial drafting Fieldset primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "form",
-      "type": "registry:ui",
-      "title": "Form",
-      "description": "Wheel Shed industrial drafting Form primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "input",
-      "type": "registry:ui",
-      "title": "Input",
-      "description": "Wheel Shed industrial drafting Input primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "listbox",
-      "type": "registry:ui",
-      "title": "Listbox",
-      "description": "Wheel Shed industrial drafting Listbox primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "menu",
-      "type": "registry:ui",
-      "title": "Menu",
-      "description": "Wheel Shed industrial drafting Menu primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "menubar",
-      "type": "registry:ui",
-      "title": "Menubar",
-      "description": "Wheel Shed industrial drafting Menubar primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "meter",
-      "type": "registry:ui",
-      "title": "Meter",
-      "description": "Wheel Shed industrial drafting Meter primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "navigation-menu",
-      "type": "registry:ui",
-      "title": "Navigation Menu",
-      "description": "Wheel Shed industrial drafting Navigation Menu primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "number-field",
-      "type": "registry:ui",
-      "title": "Number Field",
-      "description": "Wheel Shed industrial drafting Number Field primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "otp-field",
-      "type": "registry:ui",
-      "title": "OTP Field",
-      "description": "Wheel Shed industrial drafting OTP Field primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "password-field",
-      "type": "registry:ui",
-      "title": "Password Field",
-      "description": "Wheel Shed industrial drafting Password Field primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "popover",
-      "type": "registry:ui",
-      "title": "Popover",
-      "description": "Wheel Shed industrial drafting Popover primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "preview-card",
-      "type": "registry:ui",
-      "title": "Preview Card",
-      "description": "Wheel Shed industrial drafting Preview Card primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "progress",
-      "type": "registry:ui",
-      "title": "Progress",
-      "description": "Wheel Shed industrial drafting Progress primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "radio-group",
-      "type": "registry:ui",
-      "title": "Radio Group",
-      "description": "Wheel Shed industrial drafting Radio Group primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "radio",
-      "type": "registry:ui",
-      "title": "Radio",
-      "description": "Wheel Shed industrial drafting Radio primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "scroll-area",
-      "type": "registry:ui",
-      "title": "Scroll Area",
-      "description": "Wheel Shed industrial drafting Scroll Area primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "select",
-      "type": "registry:ui",
-      "title": "Select",
-      "description": "Wheel Shed industrial drafting Select primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "separator",
-      "type": "registry:ui",
-      "title": "Separator",
-      "description": "Wheel Shed industrial drafting Separator primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "slider",
-      "type": "registry:ui",
-      "title": "Slider",
-      "description": "Wheel Shed industrial drafting Slider primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "switch",
-      "type": "registry:ui",
-      "title": "Switch",
-      "description": "Wheel Shed industrial drafting Switch primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "tabs",
-      "type": "registry:ui",
-      "title": "Tabs",
-      "description": "Wheel Shed industrial drafting Tabs primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ]
-    },
-    {
-      "name": "toast",
-      "type": "registry:ui",
-      "title": "Toast",
-      "description": "Wheel Shed industrial drafting Toast primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "status-dot",
-        "utils"
-      ]
-    },
-    {
-      "name": "toggle-group",
-      "type": "registry:ui",
-      "title": "Toggle Group",
-      "description": "Wheel Shed industrial drafting Toggle Group primitive built on Base UI.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "utils"
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Wheel Shed industrial drafting Toggle primitive built on Base UI.",
+      "description": "Turn a single option on or off and keep its state visible.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@1.10.0",
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "status-dot",
-        "utils"
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Choose one or more modes from a row of buttons.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "toolbar",
       "type": "registry:ui",
       "title": "Toolbar",
-      "description": "Wheel Shed industrial drafting Toolbar primitive built on Base UI.",
+      "description": "Group related actions into one tab stop with arrow key navigation.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
-        "utils"
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Connect a control to its label, hint and validation message.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fieldset",
+      "type": "registry:ui",
+      "title": "Fieldset",
+      "description": "Give related controls a shared, accessible name.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/fieldset.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Validate named fields together and handle the submitted values.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Collect a single line of text with native input types and validation.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "Type a number, drag its label or adjust the value in steps.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:ui",
+      "title": "OTP Field",
+      "description": "Enter or paste a one-time code across a row of inputs.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "title": "Password Field",
+      "description": "Let people check a password before they submit it.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Edit multiple lines of plain text inside or outside a field.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Suggest matches as people type while allowing a custom value.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Select an option independently or show a partial selection.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox-group",
+      "type": "registry:ui",
+      "title": "Checkbox Group",
+      "description": "Manage multiple checkboxes as one list of selected values.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Search a list and choose one or more matching options.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "Keep the options visible while people make a selection.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Represent one option inside a radio group.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Choose exactly one option from a visible set.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Choose from a fixed set of options in a popup.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Adjust a value or a range by dragging or using the arrow keys.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Change a setting that takes effect immediately.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Ask for confirmation before a consequential action.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Offer actions for an item on right-click or long press.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Keep focus on a short task without leaving the current page.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Open a panel from the edge of the screen and swipe to dismiss it.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Present actions, links and preferences in a keyboard-friendly popup.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Place a small interactive panel next to its trigger.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preview-card",
+      "type": "registry:ui",
+      "title": "Preview Card",
+      "description": "Preview the destination of a link on hover or keyboard focus.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Wheel Shed industrial drafting Tooltip primitive built on Base UI.",
+      "description": "Explain a control on hover or keyboard focus.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react@1.10.0"
       ],
       "registryDependencies": [
-        "utils"
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Expand one or more sections to read their contents.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Show optional details below a trigger.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "Move between adjacent application menus with the arrow keys.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Organize site links into panels that share a single viewport.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch between related views in the same space.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Show a profile image with a fallback while it loads or if it fails.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Label a status or category in a small amount of space.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Group content and its actions inside a single surface.",
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Show a keyboard shortcut alongside the action it performs.",
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Scroll through a bounded region with a native viewport.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Separate adjacent content vertically or horizontally.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Compare rows of data in a native table with horizontal scrolling.",
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Keep an important message next to the content it concerns.",
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Show a measurement within a known range, such as storage used.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Show how much of a task is complete, even when its duration is unknown.",
+      "dependencies": [
+        "@base-ui/react@1.10.0"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Reserve the shape of content while data loads.",
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Indicate ongoing work without displaying a percentage.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Show a short-lived message with an optional follow-up action.",
+      "dependencies": [
+        "@base-ui/react@1.10.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/status-dot.json",
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drafting-canvas",
+      "type": "registry:ui",
+      "title": "Drafting Canvas",
+      "description": "Use a 24 px dot grid as a reference for a diagram or editor.",
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drafting-canvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ruler-frame",
+      "type": "registry:ui",
+      "title": "Ruler Frame",
+      "description": "Add reference ticks to the top and left edges of a canvas.",
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ruler-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status Dot",
+      "description": "Pair a colored indicator with a short status label.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://wheelshed.github.io/ui/r/tokens.json",
+        "https://wheelshed.github.io/ui/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/status-dot.tsx",
+          "type": "registry:ui"
+        }
       ]
     }
   ]

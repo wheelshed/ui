@@ -1,3 +1,5 @@
+"use client";
+
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { cn } from "../lib/cn";
 
@@ -10,7 +12,7 @@ export function ScrollArea({ className, children, ...props }: ScrollAreaPrimitiv
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full overscroll-contain outline-none"
+        className="size-full overscroll-contain ws-focus"
       >
         <ScrollAreaPrimitive.Content>{children}</ScrollAreaPrimitive.Content>
       </ScrollAreaPrimitive.Viewport>

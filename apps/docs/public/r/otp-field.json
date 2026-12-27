@@ -3,18 +3,19 @@
   "name": "otp-field",
   "type": "registry:ui",
   "title": "OTP Field",
-  "description": "Wheel Shed industrial drafting OTP Field primitive built on Base UI.",
+  "description": "Enter or paste a one-time code across a row of inputs.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/otp-field.tsx",
       "type": "registry:ui",
-      "content": "import { OTPField as OTPFieldPrimitive } from \"@base-ui/react/otp-field\";\nimport { cn } from \"@/lib/utils\";\n\nexport function OTPField({ className, ...props }: OTPFieldPrimitive.Root.Props) {\n  return (\n    <OTPFieldPrimitive.Root\n      data-slot=\"otp-field\"\n      className={cn(\"inline-flex items-center gap-1.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function OTPFieldInput({ className, ...props }: OTPFieldPrimitive.Input.Props) {\n  return (\n    <OTPFieldPrimitive.Input\n      data-slot=\"otp-field-input\"\n      className={cn(\n        \"h-[34px] w-[32px] rounded-ws-sm border border-ws-rule-tick bg-ws-bg text-center\",\n        \"font-ws-mono text-[13px] font-medium text-ws-ink tabular-nums outline-none\",\n        \"transition-[border-color,background-color] duration-150 ease-[var(--ws-ease-out)]\",\n        \"hover:border-ws-rule-strong focus-visible:border-ws-accent focus-visible:border-b-2\",\n        \"data-[invalid]:border-ws-danger disabled:pointer-events-none disabled:opacity-45\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function OTPFieldSeparator({ className, ...props }: OTPFieldPrimitive.Separator.Props) {\n  return (\n    <OTPFieldPrimitive.Separator\n      data-slot=\"otp-field-separator\"\n      className={cn(\"mx-0.5 h-px w-2 bg-ws-rule-strong\", className)}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { OTPField as OTPFieldPrimitive } from \"@base-ui/react/otp-field\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function OTPField({ className, ...props }: OTPFieldPrimitive.Root.Props) {\n  return (\n    <OTPFieldPrimitive.Root\n      data-slot=\"otp-field\"\n      className={cn(\"inline-flex min-w-0 max-w-full items-center gap-1 sm:gap-1.5\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function OTPFieldInput({ className, ...props }: OTPFieldPrimitive.Input.Props) {\n  return (\n    <OTPFieldPrimitive.Input\n      data-slot=\"otp-field-input\"\n      className={cn(\n        \"ws-control h-10 w-9 min-w-0 text-center font-ws-mono text-base tabular-nums\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function OTPFieldSeparator({ className, ...props }: OTPFieldPrimitive.Separator.Props) {\n  return (\n    <OTPFieldPrimitive.Separator\n      data-slot=\"otp-field-separator\"\n      className={cn(\"mx-0.5 h-px w-2 shrink-0 bg-ws-rule-strong\", className)}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

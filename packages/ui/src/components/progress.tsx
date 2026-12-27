@@ -1,3 +1,5 @@
+"use client";
+
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import { cn } from "../lib/cn";
 
@@ -15,10 +17,7 @@ export function ProgressLabel({ className, ...props }: ProgressPrimitive.Label.P
   return (
     <ProgressPrimitive.Label
       data-slot="progress-label"
-      className={cn(
-        "font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label",
-        className,
-      )}
+      className={cn("font-ws-sans text-sm font-medium text-ws-ink", className)}
       {...props}
     />
   );
@@ -28,10 +27,7 @@ export function ProgressValue({ className, ...props }: ProgressPrimitive.Value.P
   return (
     <ProgressPrimitive.Value
       data-slot="progress-value"
-      className={cn(
-        "font-ws-mono text-[11px] text-ws-ink tabular-nums tracking-[0.04em]",
-        className,
-      )}
+      className={cn("font-ws-mono text-[13px] text-ws-ink tabular-nums", className)}
       {...props}
     />
   );
@@ -41,7 +37,7 @@ export function ProgressTrack({ className, children, ...props }: ProgressPrimiti
   return (
     <ProgressPrimitive.Track
       data-slot="progress-track"
-      className={cn("relative h-[3px] w-full overflow-hidden bg-ws-rule", className)}
+      className={cn("relative h-1.5 w-full overflow-hidden rounded-full bg-ws-rule", className)}
       {...props}
     >
       {children ?? <ProgressIndicator />}
@@ -54,8 +50,7 @@ export function ProgressIndicator({ className, ...props }: ProgressPrimitive.Ind
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
       className={cn(
-        "h-full bg-ws-ink transition-[width] duration-240 ease-[var(--ws-ease-out)]",
-        "data-[complete]:bg-ws-accent",
+        "h-full rounded-full bg-ws-ink transition-[width] duration-200 ease-[var(--ws-ease-out)] data-complete:bg-ws-success data-indeterminate:w-1/3 motion-safe:data-indeterminate:animate-[ws-progress_1.25s_ease-in-out_infinite]",
         className,
       )}
       {...props}

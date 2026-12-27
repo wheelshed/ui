@@ -3,18 +3,19 @@
   "name": "fieldset",
   "type": "registry:ui",
   "title": "Fieldset",
-  "description": "Wheel Shed industrial drafting Fieldset primitive built on Base UI.",
+  "description": "Give related controls a shared, accessible name.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/fieldset.tsx",
       "type": "registry:ui",
-      "content": "import { Fieldset as FieldsetPrimitive } from \"@base-ui/react/fieldset\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Fieldset({ className, ...props }: FieldsetPrimitive.Root.Props) {\n  return (\n    <FieldsetPrimitive.Root\n      data-slot=\"fieldset\"\n      className={cn(\n        \"flex flex-col gap-3 rounded-ws-sm border border-ws-rule bg-ws-bg p-4\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props) {\n  return (\n    <FieldsetPrimitive.Legend\n      data-slot=\"fieldset-legend\"\n      className={cn(\n        \"px-1.5 font-ws-mono text-[10.5px] uppercase tracking-[0.1em] text-ws-label\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Fieldset as FieldsetPrimitive } from \"@base-ui/react/fieldset\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Fieldset({ className, ...props }: FieldsetPrimitive.Root.Props) {\n  return (\n    <FieldsetPrimitive.Root\n      data-slot=\"fieldset\"\n      className={cn(\n        \"flex flex-col gap-3 rounded-ws-sm border border-ws-rule bg-ws-bg p-4\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props) {\n  return (\n    <FieldsetPrimitive.Legend\n      data-slot=\"fieldset-legend\"\n      className={cn(\"px-1.5 font-ws-sans text-sm font-medium text-ws-ink\", className)}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

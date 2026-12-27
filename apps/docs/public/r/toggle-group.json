@@ -3,18 +3,19 @@
   "name": "toggle-group",
   "type": "registry:ui",
   "title": "Toggle Group",
-  "description": "Wheel Shed industrial drafting Toggle Group primitive built on Base UI.",
+  "description": "Choose one or more modes from a row of buttons.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react@1.10.0"
   ],
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/toggle-group.tsx",
       "type": "registry:ui",
-      "content": "import { ToggleGroup as ToggleGroupPrimitive } from \"@base-ui/react/toggle-group\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ToggleGroupProps extends ToggleGroupPrimitive.Props {\n  /** Join child toggles with shared 1px structural borders */\n  attached?: boolean;\n}\n\nexport function ToggleGroup({ className, attached = true, ...props }: ToggleGroupProps) {\n  return (\n    <ToggleGroupPrimitive\n      data-slot=\"toggle-group\"\n      className={cn(\n        \"inline-flex items-center\",\n        attached\n          ? \"[&>[data-slot=toggle]]:rounded-none [&>[data-slot=toggle]:first-child]:rounded-l-ws-sm [&>[data-slot=toggle]:last-child]:rounded-r-ws-sm [&>[data-slot=toggle]:not(:first-child)]:-ml-px [&>[data-slot=toggle]:hover]:z-10 [&>[data-slot=toggle]:focus-visible]:z-10\"\n          : \"gap-2\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { ToggleGroup as ToggleGroupPrimitive } from \"@base-ui/react/toggle-group\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface ToggleGroupProps<Value extends string = string>\n  extends ToggleGroupPrimitive.Props<Value> {\n  attached?: boolean;\n}\n\nexport function ToggleGroup<Value extends string>({\n  className,\n  attached = true,\n  orientation = \"horizontal\",\n  ...props\n}: ToggleGroupProps<Value>) {\n  return (\n    <ToggleGroupPrimitive\n      data-slot=\"toggle-group\"\n      orientation={orientation}\n      className={cn(\n        \"inline-flex data-[orientation=vertical]:flex-col [&>[data-slot=toggle]:focus-visible]:z-10\",\n        attached\n          ? orientation === \"vertical\"\n            ? \"[&>[data-slot=toggle]:not(:first-child)]:-mt-px [&>[data-slot=toggle]:not(:first-child)]:rounded-t-none [&>[data-slot=toggle]:not(:last-child)]:rounded-b-none\"\n            : \"[&>[data-slot=toggle]:not(:first-child)]:-ms-px [&>[data-slot=toggle]:not(:first-child)]:rounded-s-none [&>[data-slot=toggle]:not(:last-child)]:rounded-e-none\"\n          : \"gap-2\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

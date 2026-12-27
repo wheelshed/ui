@@ -1,9 +1,11 @@
+"use client";
+
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { cn } from "../lib/cn";
 
-export interface RadioGroupProps extends RadioGroupPrimitive.Props {}
+export type RadioGroupProps<Value = unknown> = RadioGroupPrimitive.Props<Value>;
 
-export function RadioGroup({ className, ...props }: RadioGroupProps) {
+export function RadioGroup<Value>({ className, ...props }: RadioGroupProps<Value>) {
   return (
     <RadioGroupPrimitive
       data-slot="radio-group"

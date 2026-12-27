@@ -1,77 +1,42 @@
-/* Wheel Shed UI — Design Tokens (Vellum Light & Obsidian Graphite Dark) */
-
 :root {
-  --ws-bg: #f2f0e9;
-  --ws-surface: #eae7de;
-  --ws-surface-raised: #f7f5ef;
-  --ws-ink: #201f1d;
-  --ws-muted: #69665f;
-  --ws-label: rgba(32, 31, 29, 0.63);
-  --ws-rule: rgba(32, 31, 29, 0.12);
-  --ws-rule-strong: rgba(32, 31, 29, 0.24);
-  --ws-rule-tick: rgba(32, 31, 29, 0.16);
-  --ws-dot-grid: rgba(32, 31, 29, 0.055);
-  --ws-accent: #ff4d00;
-  --ws-accent-subtle: rgba(255, 77, 0, 0.1);
-  --ws-danger: #c9311a;
-  --ws-danger-subtle: rgba(201, 49, 26, 0.1);
-  --ws-success: #2d6a4f;
-  --ws-warning: #b07219;
-  --ws-backdrop: rgba(32, 31, 29, 0.28);
-  --ws-shadow-popup: 0 6px 20px -4px rgba(32, 31, 29, 0.12), 0 1px 3px rgba(32, 31, 29, 0.06);
-  --ws-radius-sm: 2px;
-  --ws-radius-md: 4px;
+  color-scheme: light dark;
+  --ws-bg: light-dark(#fcfcfb, #151515);
+  --ws-surface: light-dark(#f3f3f1, #292928);
+  --ws-surface-raised: light-dark(#ffffff, #20201f);
+  --ws-ink: light-dark(#1b1b1a, #f2f2ef);
+  --ws-muted: light-dark(#61615d, #b3b3ae);
+  --ws-label: light-dark(#696965, #a6a6a1);
+  --ws-rule: light-dark(#e4e4e0, #373735);
+  --ws-rule-strong: light-dark(#c5c5c0, #50504d);
+  --ws-rule-tick: light-dark(#d6d6d1, #474743);
+  --ws-dot-grid: light-dark(#dcdcd6, #393937);
+  --ws-accent: light-dark(#f05414, #ff753e);
+  --ws-accent-subtle: light-dark(#fff0e7, #40281d);
+  --ws-focus: light-dark(#bb4008, #ff986d);
+  --ws-danger: light-dark(#b02429, #ff8986);
+  --ws-danger-subtle: light-dark(#fff0f0, #412223);
+  --ws-success: light-dark(#136944, #68d6a0);
+  --ws-warning: light-dark(#915109, #e7ad57);
+  --ws-backdrop: light-dark(rgb(20 20 20 / 32%), rgb(0 0 0 / 60%));
+  --ws-shadow-control: 0 1px 2px rgb(0 0 0 / 6%), inset 0 1px 0 rgb(255 255 255 / 5%);
+  --ws-shadow-popup: 0 2px 5px -2px rgb(0 0 0 / 9%), 0 10px 32px -8px rgb(0 0 0 / 16%);
+  --ws-radius-sm: 6px;
+  --ws-radius-md: 10px;
   --ws-ruler-size: 24px;
   --ws-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ws-font-sans:
-    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Helvetica Neue",
-    Arial, sans-serif;
-  --ws-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.light) {
-    --ws-bg: #141413;
-    --ws-surface: #1b1b19;
-    --ws-surface-raised: #22221f;
-    --ws-ink: #e5e3db;
-    --ws-muted: #8d8a82;
-    --ws-label: rgba(229, 227, 219, 0.56);
-    --ws-rule: rgba(229, 227, 219, 0.12);
-    --ws-rule-strong: rgba(229, 227, 219, 0.24);
-    --ws-rule-tick: rgba(229, 227, 219, 0.16);
-    --ws-dot-grid: rgba(229, 227, 219, 0.05);
-    --ws-accent: #ff5a14;
-    --ws-accent-subtle: rgba(255, 90, 20, 0.14);
-    --ws-danger: #e5482e;
-    --ws-danger-subtle: rgba(229, 72, 46, 0.14);
-    --ws-success: #52b788;
-    --ws-warning: #d99b38;
-    --ws-backdrop: rgba(0, 0, 0, 0.56);
-    --ws-shadow-popup: 0 8px 28px -4px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.32);
-  }
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ws-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root[data-theme="dark"],
 .dark {
-  --ws-bg: #141413;
-  --ws-surface: #1b1b19;
-  --ws-surface-raised: #22221f;
-  --ws-ink: #e5e3db;
-  --ws-muted: #8d8a82;
-  --ws-label: rgba(229, 227, 219, 0.56);
-  --ws-rule: rgba(229, 227, 219, 0.12);
-  --ws-rule-strong: rgba(229, 227, 219, 0.24);
-  --ws-rule-tick: rgba(229, 227, 219, 0.16);
-  --ws-dot-grid: rgba(229, 227, 219, 0.05);
-  --ws-accent: #ff5a14;
-  --ws-accent-subtle: rgba(255, 90, 20, 0.14);
-  --ws-danger: #e5482e;
-  --ws-danger-subtle: rgba(229, 72, 46, 0.14);
-  --ws-success: #52b788;
-  --ws-warning: #d99b38;
-  --ws-backdrop: rgba(0, 0, 0, 0.56);
-  --ws-shadow-popup: 0 8px 28px -4px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.32);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"],
+.light {
+  color-scheme: light;
 }
 
 @theme inline {
@@ -86,11 +51,14 @@
   --color-ws-rule-tick: var(--ws-rule-tick);
   --color-ws-accent: var(--ws-accent);
   --color-ws-accent-subtle: var(--ws-accent-subtle);
+  --color-ws-focus: var(--ws-focus);
   --color-ws-danger: var(--ws-danger);
   --color-ws-danger-subtle: var(--ws-danger-subtle);
   --color-ws-success: var(--ws-success);
   --color-ws-warning: var(--ws-warning);
   --color-ws-backdrop: var(--ws-backdrop);
+  --shadow-ws-control: var(--ws-shadow-control);
+  --shadow-ws-popup: var(--ws-shadow-popup);
   --radius-ws-sm: var(--ws-radius-sm);
   --radius-ws-md: var(--ws-radius-md);
   --font-ws-sans: var(--ws-font-sans);

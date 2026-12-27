@@ -1,3 +1,5 @@
+"use client";
+
 import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 import { cn } from "../lib/cn";
 
@@ -15,10 +17,7 @@ export function MeterLabel({ className, ...props }: MeterPrimitive.Label.Props) 
   return (
     <MeterPrimitive.Label
       data-slot="meter-label"
-      className={cn(
-        "font-ws-mono text-[10.5px] uppercase tracking-[0.08em] text-ws-label",
-        className,
-      )}
+      className={cn("font-ws-sans text-sm font-medium text-ws-ink", className)}
       {...props}
     />
   );
@@ -28,10 +27,7 @@ export function MeterValue({ className, ...props }: MeterPrimitive.Value.Props) 
   return (
     <MeterPrimitive.Value
       data-slot="meter-value"
-      className={cn(
-        "font-ws-mono text-[11px] text-ws-ink tabular-nums tracking-[0.04em]",
-        className,
-      )}
+      className={cn("font-ws-mono text-[13px] text-ws-ink tabular-nums", className)}
       {...props}
     />
   );
@@ -46,10 +42,7 @@ export function MeterTrack({ className, notches = 4, children, ...props }: Meter
   return (
     <MeterPrimitive.Track
       data-slot="meter-track"
-      className={cn(
-        "relative h-[6px] w-full overflow-hidden rounded-[1px] border border-ws-rule bg-ws-surface",
-        className,
-      )}
+      className={cn("relative h-2 w-full overflow-hidden rounded-xs bg-ws-rule", className)}
       {...props}
     >
       {children ?? <MeterIndicator />}
@@ -72,7 +65,7 @@ export function MeterIndicator({ className, ...props }: MeterPrimitive.Indicator
     <MeterPrimitive.Indicator
       data-slot="meter-indicator"
       className={cn(
-        "h-full bg-ws-accent transition-[width] duration-240 ease-[var(--ws-ease-out)]",
+        "h-full bg-ws-accent transition-[width] duration-150 ease-[var(--ws-ease-out)]",
         className,
       )}
       {...props}

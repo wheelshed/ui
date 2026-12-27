@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "Compare rows of data in a native table with horizontal scrolling.",
+  "registryDependencies": [
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/table.tsx",
+      "type": "registry:ui",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Table({ className, ...props }: ComponentProps<\"table\">) {\n  return (\n    <div data-slot=\"table-container\" className=\"ws-focus relative w-full overflow-x-auto\">\n      <table\n        data-slot=\"table\"\n        className={cn(\"w-full text-start text-sm text-ws-ink\", className)}\n        {...props}\n      />\n    </div>\n  );\n}\n\nexport function TableCaption({ className, ...props }: ComponentProps<\"caption\">) {\n  return (\n    <caption\n      data-slot=\"table-caption\"\n      className={cn(\"mt-3 caption-bottom text-[13px] text-ws-muted\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TableHeader({ className, ...props }: ComponentProps<\"thead\">) {\n  return (\n    <thead\n      data-slot=\"table-header\"\n      className={cn(\"border-b border-ws-rule\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TableBody({ className, ...props }: ComponentProps<\"tbody\">) {\n  return (\n    <tbody data-slot=\"table-body\" className={cn(\"divide-y divide-ws-rule\", className)} {...props} />\n  );\n}\n\nexport function TableFooter({ className, ...props }: ComponentProps<\"tfoot\">) {\n  return (\n    <tfoot\n      data-slot=\"table-footer\"\n      className={cn(\"border-t border-ws-rule bg-ws-surface font-medium\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TableRow({ className, ...props }: ComponentProps<\"tr\">) {\n  return (\n    <tr\n      data-slot=\"table-row\"\n      className={cn(\"hover:bg-ws-surface/70 aria-selected:bg-ws-surface\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function TableHead({ className, ...props }: ComponentProps<\"th\">) {\n  return (\n    <th\n      data-slot=\"table-head\"\n      scope=\"col\"\n      className={cn(\n        \"h-10 px-3 text-start text-[13px] font-medium whitespace-nowrap text-ws-muted\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function TableCell({ className, ...props }: ComponentProps<\"td\">) {\n  return (\n    <td data-slot=\"table-cell\" className={cn(\"px-3 py-3 align-middle\", className)} {...props} />\n  );\n}\n"
+    }
+  ]
+}

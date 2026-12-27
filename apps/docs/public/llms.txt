@@ -1,59 +1,63 @@
-# Wheel Shed UI (@wheelshed/ui)
+# Wheel Shed UI
 
-> Industrial precision & Swiss technical drafting React component library built on @base-ui/react@1.10.0.
-
-## Key Rules
-- Built on Base UI (`@base-ui/react`), NOT Radix UI.
-- Use Base UI's `render` prop for composition (e.g. `<DialogTrigger render={<Button />}>Open</DialogTrigger>`). Never use Radix `asChild`.
-- Styled with Tailwind CSS v4 + CSS custom property tokens (`--ws-bg`, `--ws-ink`, `--ws-accent`).
-- Strictly ration Signal Orange (`--ws-accent`) to 5px status dots, slider/tab/radio precision indicators, and focus/hover 1px hairline borders.
-- Import tokens once: `import "@wheelshed/ui/styles.css";`
+> React 19 components built on Base UI and Tailwind CSS v4.
 
 ## Installation
-- npm package: `pnpm add @wheelshed/ui @base-ui/react`
-- Registry copy-paste: `npx shadcn@latest add https://wheelshed.github.io/ui/r/{name}.json`
 
-## Components (43)
-- `accordion` (`@wheelshed/ui/accordion`) — Wheel Shed industrial drafting Accordion primitive built on Base UI.
-- `alert-dialog` (`@wheelshed/ui/alert-dialog`) — Wheel Shed industrial drafting Alert Dialog primitive built on Base UI.
-- `autocomplete` (`@wheelshed/ui/autocomplete`) — Wheel Shed industrial drafting Autocomplete primitive built on Base UI.
-- `avatar` (`@wheelshed/ui/avatar`) — Wheel Shed industrial drafting Avatar primitive built on Base UI.
-- `button` (`@wheelshed/ui/button`) — Wheel Shed industrial drafting Button primitive built on Base UI.
-- `checkbox-group` (`@wheelshed/ui/checkbox-group`) — Wheel Shed industrial drafting Checkbox Group primitive built on Base UI.
-- `checkbox` (`@wheelshed/ui/checkbox`) — Wheel Shed industrial drafting Checkbox primitive built on Base UI.
-- `collapsible` (`@wheelshed/ui/collapsible`) — Wheel Shed industrial drafting Collapsible primitive built on Base UI.
-- `combobox` (`@wheelshed/ui/combobox`) — Wheel Shed industrial drafting Combobox primitive built on Base UI.
-- `context-menu` (`@wheelshed/ui/context-menu`) — Wheel Shed industrial drafting Context Menu primitive built on Base UI.
-- `dialog` (`@wheelshed/ui/dialog`) — Wheel Shed industrial drafting Dialog primitive built on Base UI.
-- `drafting-canvas` (`@wheelshed/ui/drafting-canvas`) — Wheel Shed industrial drafting Drafting Canvas primitive built on Base UI.
-- `ruler-frame` (`@wheelshed/ui/ruler-frame`) — Wheel Shed industrial drafting Ruler Frame primitive built on Base UI.
-- `status-dot` (`@wheelshed/ui/status-dot`) — Wheel Shed industrial drafting Status Dot primitive built on Base UI.
-- `drawer` (`@wheelshed/ui/drawer`) — Wheel Shed industrial drafting Drawer primitive built on Base UI.
-- `field` (`@wheelshed/ui/field`) — Wheel Shed industrial drafting Field primitive built on Base UI.
-- `fieldset` (`@wheelshed/ui/fieldset`) — Wheel Shed industrial drafting Fieldset primitive built on Base UI.
-- `form` (`@wheelshed/ui/form`) — Wheel Shed industrial drafting Form primitive built on Base UI.
-- `input` (`@wheelshed/ui/input`) — Wheel Shed industrial drafting Input primitive built on Base UI.
-- `listbox` (`@wheelshed/ui/listbox`) — Wheel Shed industrial drafting Listbox primitive built on Base UI.
-- `menu` (`@wheelshed/ui/menu`) — Wheel Shed industrial drafting Menu primitive built on Base UI.
-- `menubar` (`@wheelshed/ui/menubar`) — Wheel Shed industrial drafting Menubar primitive built on Base UI.
-- `meter` (`@wheelshed/ui/meter`) — Wheel Shed industrial drafting Meter primitive built on Base UI.
-- `navigation-menu` (`@wheelshed/ui/navigation-menu`) — Wheel Shed industrial drafting Navigation Menu primitive built on Base UI.
-- `number-field` (`@wheelshed/ui/number-field`) — Wheel Shed industrial drafting Number Field primitive built on Base UI.
-- `otp-field` (`@wheelshed/ui/otp-field`) — Wheel Shed industrial drafting OTP Field primitive built on Base UI.
-- `password-field` (`@wheelshed/ui/password-field`) — Wheel Shed industrial drafting Password Field primitive built on Base UI.
-- `popover` (`@wheelshed/ui/popover`) — Wheel Shed industrial drafting Popover primitive built on Base UI.
-- `preview-card` (`@wheelshed/ui/preview-card`) — Wheel Shed industrial drafting Preview Card primitive built on Base UI.
-- `progress` (`@wheelshed/ui/progress`) — Wheel Shed industrial drafting Progress primitive built on Base UI.
-- `radio-group` (`@wheelshed/ui/radio-group`) — Wheel Shed industrial drafting Radio Group primitive built on Base UI.
-- `radio` (`@wheelshed/ui/radio`) — Wheel Shed industrial drafting Radio primitive built on Base UI.
-- `scroll-area` (`@wheelshed/ui/scroll-area`) — Wheel Shed industrial drafting Scroll Area primitive built on Base UI.
-- `select` (`@wheelshed/ui/select`) — Wheel Shed industrial drafting Select primitive built on Base UI.
-- `separator` (`@wheelshed/ui/separator`) — Wheel Shed industrial drafting Separator primitive built on Base UI.
-- `slider` (`@wheelshed/ui/slider`) — Wheel Shed industrial drafting Slider primitive built on Base UI.
-- `switch` (`@wheelshed/ui/switch`) — Wheel Shed industrial drafting Switch primitive built on Base UI.
-- `tabs` (`@wheelshed/ui/tabs`) — Wheel Shed industrial drafting Tabs primitive built on Base UI.
-- `toast` (`@wheelshed/ui/toast`) — Wheel Shed industrial drafting Toast primitive built on Base UI.
-- `toggle-group` (`@wheelshed/ui/toggle-group`) — Wheel Shed industrial drafting Toggle Group primitive built on Base UI.
-- `toggle` (`@wheelshed/ui/toggle`) — Wheel Shed industrial drafting Toggle primitive built on Base UI.
-- `toolbar` (`@wheelshed/ui/toolbar`) — Wheel Shed industrial drafting Toolbar primitive built on Base UI.
-- `tooltip` (`@wheelshed/ui/tooltip`) — Wheel Shed industrial drafting Tooltip primitive built on Base UI.
+- Install with `pnpm add https://github.com/wheelshed/ui/releases/download/v0.1.0/wheelshed-ui-0.1.0.tgz`. Import `tailwindcss` then `@wheelshed/ui/styles.css` in your global CSS.
+- To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.
+- Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.
+
+## Components
+
+- [Button](https://wheelshed.github.io/ui/r/button.json) — Trigger an action, submit a form or follow a link. Import from `@wheelshed/ui/button`.
+- [Toggle](https://wheelshed.github.io/ui/r/toggle.json) — Turn a single option on or off and keep its state visible. Import from `@wheelshed/ui/toggle`.
+- [Toggle Group](https://wheelshed.github.io/ui/r/toggle-group.json) — Choose one or more modes from a row of buttons. Import from `@wheelshed/ui/toggle-group`.
+- [Toolbar](https://wheelshed.github.io/ui/r/toolbar.json) — Group related actions into one tab stop with arrow key navigation. Import from `@wheelshed/ui/toolbar`.
+- [Field](https://wheelshed.github.io/ui/r/field.json) — Connect a control to its label, hint and validation message. Import from `@wheelshed/ui/field`.
+- [Fieldset](https://wheelshed.github.io/ui/r/fieldset.json) — Give related controls a shared, accessible name. Import from `@wheelshed/ui/fieldset`.
+- [Form](https://wheelshed.github.io/ui/r/form.json) — Validate named fields together and handle the submitted values. Import from `@wheelshed/ui/form`.
+- [Input](https://wheelshed.github.io/ui/r/input.json) — Collect a single line of text with native input types and validation. Import from `@wheelshed/ui/input`.
+- [Number Field](https://wheelshed.github.io/ui/r/number-field.json) — Type a number, drag its label or adjust the value in steps. Import from `@wheelshed/ui/number-field`.
+- [OTP Field](https://wheelshed.github.io/ui/r/otp-field.json) — Enter or paste a one-time code across a row of inputs. Import from `@wheelshed/ui/otp-field`.
+- [Password Field](https://wheelshed.github.io/ui/r/password-field.json) — Let people check a password before they submit it. Import from `@wheelshed/ui/password-field`.
+- [Textarea](https://wheelshed.github.io/ui/r/textarea.json) — Edit multiple lines of plain text inside or outside a field. Import from `@wheelshed/ui/textarea`.
+- [Autocomplete](https://wheelshed.github.io/ui/r/autocomplete.json) — Suggest matches as people type while allowing a custom value. Import from `@wheelshed/ui/autocomplete`.
+- [Checkbox](https://wheelshed.github.io/ui/r/checkbox.json) — Select an option independently or show a partial selection. Import from `@wheelshed/ui/checkbox`.
+- [Checkbox Group](https://wheelshed.github.io/ui/r/checkbox-group.json) — Manage multiple checkboxes as one list of selected values. Import from `@wheelshed/ui/checkbox-group`.
+- [Combobox](https://wheelshed.github.io/ui/r/combobox.json) — Search a list and choose one or more matching options. Import from `@wheelshed/ui/combobox`.
+- [Listbox](https://wheelshed.github.io/ui/r/listbox.json) — Keep the options visible while people make a selection. Import from `@wheelshed/ui/listbox`.
+- [Radio](https://wheelshed.github.io/ui/r/radio.json) — Represent one option inside a radio group. Import from `@wheelshed/ui/radio`.
+- [Radio Group](https://wheelshed.github.io/ui/r/radio-group.json) — Choose exactly one option from a visible set. Import from `@wheelshed/ui/radio-group`.
+- [Select](https://wheelshed.github.io/ui/r/select.json) — Choose from a fixed set of options in a popup. Import from `@wheelshed/ui/select`.
+- [Slider](https://wheelshed.github.io/ui/r/slider.json) — Adjust a value or a range by dragging or using the arrow keys. Import from `@wheelshed/ui/slider`.
+- [Switch](https://wheelshed.github.io/ui/r/switch.json) — Change a setting that takes effect immediately. Import from `@wheelshed/ui/switch`.
+- [Alert Dialog](https://wheelshed.github.io/ui/r/alert-dialog.json) — Ask for confirmation before a consequential action. Import from `@wheelshed/ui/alert-dialog`.
+- [Context Menu](https://wheelshed.github.io/ui/r/context-menu.json) — Offer actions for an item on right-click or long press. Import from `@wheelshed/ui/context-menu`.
+- [Dialog](https://wheelshed.github.io/ui/r/dialog.json) — Keep focus on a short task without leaving the current page. Import from `@wheelshed/ui/dialog`.
+- [Drawer](https://wheelshed.github.io/ui/r/drawer.json) — Open a panel from the edge of the screen and swipe to dismiss it. Import from `@wheelshed/ui/drawer`.
+- [Menu](https://wheelshed.github.io/ui/r/menu.json) — Present actions, links and preferences in a keyboard-friendly popup. Import from `@wheelshed/ui/menu`.
+- [Popover](https://wheelshed.github.io/ui/r/popover.json) — Place a small interactive panel next to its trigger. Import from `@wheelshed/ui/popover`.
+- [Preview Card](https://wheelshed.github.io/ui/r/preview-card.json) — Preview the destination of a link on hover or keyboard focus. Import from `@wheelshed/ui/preview-card`.
+- [Tooltip](https://wheelshed.github.io/ui/r/tooltip.json) — Explain a control on hover or keyboard focus. Import from `@wheelshed/ui/tooltip`.
+- [Accordion](https://wheelshed.github.io/ui/r/accordion.json) — Expand one or more sections to read their contents. Import from `@wheelshed/ui/accordion`.
+- [Collapsible](https://wheelshed.github.io/ui/r/collapsible.json) — Show optional details below a trigger. Import from `@wheelshed/ui/collapsible`.
+- [Menubar](https://wheelshed.github.io/ui/r/menubar.json) — Move between adjacent application menus with the arrow keys. Import from `@wheelshed/ui/menubar`.
+- [Navigation Menu](https://wheelshed.github.io/ui/r/navigation-menu.json) — Organize site links into panels that share a single viewport. Import from `@wheelshed/ui/navigation-menu`.
+- [Tabs](https://wheelshed.github.io/ui/r/tabs.json) — Switch between related views in the same space. Import from `@wheelshed/ui/tabs`.
+- [Avatar](https://wheelshed.github.io/ui/r/avatar.json) — Show a profile image with a fallback while it loads or if it fails. Import from `@wheelshed/ui/avatar`.
+- [Badge](https://wheelshed.github.io/ui/r/badge.json) — Label a status or category in a small amount of space. Import from `@wheelshed/ui/badge`.
+- [Card](https://wheelshed.github.io/ui/r/card.json) — Group content and its actions inside a single surface. Import from `@wheelshed/ui/card`.
+- [Kbd](https://wheelshed.github.io/ui/r/kbd.json) — Show a keyboard shortcut alongside the action it performs. Import from `@wheelshed/ui/kbd`.
+- [Scroll Area](https://wheelshed.github.io/ui/r/scroll-area.json) — Scroll through a bounded region with a native viewport. Import from `@wheelshed/ui/scroll-area`.
+- [Separator](https://wheelshed.github.io/ui/r/separator.json) — Separate adjacent content vertically or horizontally. Import from `@wheelshed/ui/separator`.
+- [Table](https://wheelshed.github.io/ui/r/table.json) — Compare rows of data in a native table with horizontal scrolling. Import from `@wheelshed/ui/table`.
+- [Alert](https://wheelshed.github.io/ui/r/alert.json) — Keep an important message next to the content it concerns. Import from `@wheelshed/ui/alert`.
+- [Meter](https://wheelshed.github.io/ui/r/meter.json) — Show a measurement within a known range, such as storage used. Import from `@wheelshed/ui/meter`.
+- [Progress](https://wheelshed.github.io/ui/r/progress.json) — Show how much of a task is complete, even when its duration is unknown. Import from `@wheelshed/ui/progress`.
+- [Skeleton](https://wheelshed.github.io/ui/r/skeleton.json) — Reserve the shape of content while data loads. Import from `@wheelshed/ui/skeleton`.
+- [Spinner](https://wheelshed.github.io/ui/r/spinner.json) — Indicate ongoing work without displaying a percentage. Import from `@wheelshed/ui/spinner`.
+- [Toast](https://wheelshed.github.io/ui/r/toast.json) — Show a short-lived message with an optional follow-up action. Import from `@wheelshed/ui/toast`.
+- [Drafting Canvas](https://wheelshed.github.io/ui/r/drafting-canvas.json) — Use a 24 px dot grid as a reference for a diagram or editor. Import from `@wheelshed/ui/drafting-canvas`.
+- [Ruler Frame](https://wheelshed.github.io/ui/r/ruler-frame.json) — Add reference ticks to the top and left edges of a canvas. Import from `@wheelshed/ui/ruler-frame`.
+- [Status Dot](https://wheelshed.github.io/ui/r/status-dot.json) — Pair a colored indicator with a short status label. Import from `@wheelshed/ui/status-dot`.

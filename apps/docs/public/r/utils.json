@@ -2,17 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "utils",
   "type": "registry:lib",
-  "title": "ClassName Utility",
-  "description": "clsx + tailwind-merge helper.",
+  "title": "Wheel Shed class names",
+  "description": "Merge utility classes and Base UI state callbacks.",
   "dependencies": [
     "clsx",
     "tailwind-merge"
   ],
   "files": [
     {
-      "path": "lib/utils.ts",
+      "path": "lib/wheelshed.ts",
       "type": "registry:lib",
-      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n"
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\ntype StateClass<State> = (state: State) => string | undefined;\n\n// Base UI resolves className callbacks after computing the current part's state.\n// Keep them lazy so overrides like (state) => state.checked ? \"...\" : \"\" work.\nexport function cn(...inputs: ClassValue[]): string;\nexport function cn<State>(\n  ...inputs: (ClassValue | StateClass<State>)[]\n): string | StateClass<State>;\nexport function cn<State>(...inputs: (ClassValue | StateClass<State>)[]) {\n  if (inputs.some((input) => typeof input === \"function\")) {\n    return (state: State) =>\n      twMerge(clsx(inputs.map((input) => (typeof input === \"function\" ? input(state) : input))));\n  }\n  return twMerge(clsx(inputs));\n}\n"
     }
   ]
 }

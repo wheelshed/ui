@@ -3,15 +3,16 @@
   "name": "drafting-canvas",
   "type": "registry:ui",
   "title": "Drafting Canvas",
-  "description": "Wheel Shed industrial drafting Drafting Canvas primitive built on Base UI.",
+  "description": "Use a 24 px dot grid as a reference for a diagram or editor.",
   "registryDependencies": [
-    "utils"
+    "https://wheelshed.github.io/ui/r/tokens.json",
+    "https://wheelshed.github.io/ui/r/utils.json"
   ],
   "files": [
     {
       "path": "components/ui/drafting-canvas.tsx",
       "type": "registry:ui",
-      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DraftingCanvasProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Whether to show the 24px vellum/obsidian dot matrix */\n  dots?: boolean;\n}\n\nexport function DraftingCanvas({\n  className,\n  dots = true,\n  children,\n  ...props\n}: DraftingCanvasProps) {\n  return (\n    <div\n      data-slot=\"drafting-canvas\"\n      className={cn(\n        \"ws-root relative text-ws-ink transition-colors duration-200\",\n        dots ? \"ws-dot-grid\" : \"bg-ws-bg\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n}\n"
+      "content": "import type * as React from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface DraftingCanvasProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Whether to show the 24px vellum/obsidian dot matrix */\n  dots?: boolean;\n}\n\nexport function DraftingCanvas({\n  className,\n  dots = true,\n  children,\n  ...props\n}: DraftingCanvasProps) {\n  return (\n    <div\n      data-slot=\"drafting-canvas\"\n      className={cn(\n        \"ws-root relative text-ws-ink transition-colors duration-200\",\n        dots ? \"ws-dot-grid\" : \"bg-ws-bg\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  );\n}\n"
     }
   ]
 }
