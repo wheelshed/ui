@@ -1,7 +1,8 @@
 import { Button } from "@wheelshed/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
-import { CodeXml, Eye, RotateCcw } from "lucide-react";
+import { CodeXml, Eye, FolderDown, RotateCcw } from "lucide-react";
 import { useState } from "react";
+import { projectPath } from "../docs/distribution";
 import { exampleCode } from "../docs/examples";
 import type { Locale } from "../docs/i18n";
 import type { InstallOptions } from "../docs/install";
@@ -25,6 +26,8 @@ export function DemoFrame({
   const [showCode, setShowCode] = useState(false);
   const zh = locale === "zh";
   const code = exampleCode(source, options.local);
+  const download = zh ? "下载示例项目 (.zip)" : "Download example project (.zip)";
+  const url = import.meta.env.BASE_URL + projectPath(id, locale, options.local);
   const reset = zh ? "重置示例" : "Reset example";
   return (
     <Tabs
@@ -70,6 +73,16 @@ export function DemoFrame({
               </Button>
             </Hint>
           )}
+          <Hint label={download}>
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label={download}
+              render={<a download href={url} />}
+            >
+              <FolderDown className="size-3.5" />
+            </Button>
+          </Hint>
           <CopyButton
             locale={locale}
             text={code}

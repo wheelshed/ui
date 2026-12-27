@@ -1,10 +1,11 @@
 import { Button } from "@wheelshed/ui/button";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FolderDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { CodeBlock } from "../components/code-block";
 import { DemoFrame } from "../components/demo-frame";
 import { Install } from "../components/install";
 import { CATALOG } from "./catalog";
+import { projectPath } from "./distribution";
 import { exampleCode } from "./examples";
 import type { Locale } from "./i18n";
 import type { InstallOptions } from "./install";
@@ -118,9 +119,40 @@ export function guideContent(
     case "installation":
       return {
         summary: zh
-          ? "从一个已配置 Tailwind CSS v4 的 React 19 项目开始。下面以 Button 为例，其他组件可以在各自的文档页单独添加。"
-          : "Start with a React 19 project configured for Tailwind CSS v4. This guide adds a Button. Each component page has its own install command.",
+          ? "下载一个可以直接运行的示例，或将 Button 添加到已有的 React 19 和 Tailwind CSS v4 项目。"
+          : "Try a runnable example or add a button to an existing React 19 project with Tailwind CSS v4.",
         topics: [
+          topic(
+            "starter",
+            zh ? "新建示例项目" : "Try a starter project",
+            <>
+              <p>
+                {zh
+                  ? "下载带有 React、TypeScript 和 Tailwind CSS 的 Vite 项目。解压后进入项目目录，用 Node.js 22.13 或更高版本运行下面两条命令。"
+                  : "Download a Vite project with React, TypeScript and Tailwind CSS. Unzip it, open the project directory and run these commands with Node.js 22.13 or later."}
+              </p>
+              <Button
+                render={
+                  <a
+                    href={import.meta.env.BASE_URL + projectPath("button", locale, options.local)}
+                    download
+                  />
+                }
+              >
+                <FolderDown /> {zh ? "下载按钮示例 (.zip)" : "Download button starter (.zip)"}
+              </Button>
+              {code(
+                `${options.manager} install\n${options.manager} run dev`,
+                zh ? "启动开发服务器" : "Start the dev server",
+                "bash",
+              )}
+              <p>
+                {zh
+                  ? "每个示例都可以单独下载。项目语言和导入方式会跟随当前设置。已有项目可直接继续下一步。"
+                  : "Each example has its own download. The project follows your language and import settings. If you already have an app, skip to the next step."}
+              </p>
+            </>,
+          ),
           topic(
             "setup",
             zh ? "准备项目" : "Prepare your project",

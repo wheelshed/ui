@@ -8,6 +8,8 @@ React components for building tools. Built with [Base UI](https://base-ui.com/re
 
 ## Try it
 
+[Download the button starter](https://wheelshed.github.io/ui/projects/en/source/wheelshed-button.zip). Unzip it and run `npm install` and `npm run dev` inside the project directory with Node.js 22.13 or later. Each example has its own Vite project with the same code you see in the docs.
+
 - [Rename a project](https://wheelshed.github.io/ui/#/docs/components/dialog) with a controlled dialog. Cancel with Escape and check where focus returns.
 - [Filter and tag skills](https://wheelshed.github.io/ui/#/docs/components/combobox?section=ex-multiple) with a multi-select combobox.
 - [Set a price range](https://wheelshed.github.io/ui/#/docs/components/slider?section=ex-range) with two individually named thumbs.

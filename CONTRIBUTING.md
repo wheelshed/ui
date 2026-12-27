@@ -31,6 +31,6 @@ pnpm exec playwright install chromium
 pnpm check
 ```
 
-The check regenerates the registry, lints, type-checks, runs Vitest, builds the package and site, verifies the npm file list and compiles every localized example against both distributions. Playwright then exercises the production site, including keyboard paths, mobile navigation and accessibility checks. On macOS it uses Chrome when installed.
+The check regenerates the registry, lints, type-checks, runs Vitest, builds the package and site, verifies the npm file list and compiles every localized example against both distributions. It also opens every starter ZIP, compares the example with the displayed source and checks each imported dependency. Vite generates the archives in `apps/docs/dist/projects` during builds and serves them on demand in development. Playwright then exercises the production site, including keyboard paths, mobile navigation and accessibility checks. On macOS it uses Chrome when installed.
 
 For a visual change, include screenshots at desktop and phone widths. For a bug, include the smallest example that reproduces it and the browser or framework version. Please check keyboard focus and dark mode as well as the default appearance.

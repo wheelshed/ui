@@ -1,4 +1,6 @@
+import { readFile } from "node:fs/promises";
 import { AxeBuilder } from "@axe-core/playwright";
+import { strFromU8, unzipSync } from "fflate";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
 import { componentHref, EXAMPLES } from "../apps/docs/src/docs/registry";
 import { expect, test } from "./fixture";
@@ -180,4 +182,34 @@ test("long snippets can be reached and scrolled with a keyboard", async ({ page 
   await expect(snippet).toBeFocused();
   await snippet.press("ArrowRight");
   await expect.poll(() => snippet.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+});
+
+test("the downloaded Vite project contains the visible example in either install mode", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto(componentHref("button"));
+  const example = page.locator('[data-example="button"]');
+  await example.getByRole("tab", { name: "Code", exact: true }).click();
+  for (const mode of ["source", "package"]) {
+    if (mode === "package") {
+      await example.getByLabel("Import from").selectOption("package");
+      await page.getByRole("button", { name: /切换到简体中文/ }).click();
+    }
+    const link = example.getByRole("link", { name: /Download example project|下载示例项目/ });
+    await expect(link).toHaveAttribute(
+      "href",
+      `/ui/projects/${mode === "source" ? "en" : "zh"}/${mode}/wheelshed-button.zip`,
+    );
+    const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+    expect(download.suggestedFilename()).toBe("wheelshed-button.zip");
+    const files = unzipSync(await readFile(await download.path()));
+    const source = strFromU8(files["wheelshed-button/src/example.tsx"]!);
+    expect(source.trimEnd()).toBe(await example.locator("code").textContent());
+    expect(source).toContain(mode === "source" ? "Add to project" : "加入项目");
+    expect(Boolean(files["wheelshed-button/src/components/ui/button.tsx"])).toBe(mode === "source");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      360,
+    );
+  }
 });

@@ -7,6 +7,7 @@ import { BLOCKS, blockId, blockUsage } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
 import { reference } from "../apps/docs/src/docs/reference";
 import { EXAMPLES } from "../apps/docs/src/docs/registry";
+import { checkExampleProject } from "./check-example-project.ts";
 import { localizeExample } from "./localize-example.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -105,6 +106,8 @@ try {
       const localized = await localizeExample(source, locale);
       write(`package/${locale}/${id}.tsx`, localized);
       const local = localized.replaceAll("@wheelshed/ui/", "@/components/ui/");
+      checkExampleProject(docs, id, locale, true, local);
+      checkExampleProject(docs, id, locale, false, localized);
       if (isBlock) {
         const name = blockId(id, locale);
         assert.equal(read(path.join(dir, "components", `${name}.tsx`)), local);
@@ -135,7 +138,7 @@ try {
       }),
     );
   console.log(
-    `Verified ${pkg.name}@${pkg.version} (${pack.size} bytes), ${slugs.length} components, ${ids.length} examples and ${BLOCKS.length} blocks in both languages and install modes.`,
+    `Verified ${pkg.name}@${pkg.version} (${pack.size} bytes), ${slugs.length} components, ${ids.length} examples and ${BLOCKS.length} blocks in both languages and install modes, including ${(ids.length + BLOCKS.length) * 4} downloadable projects.`,
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

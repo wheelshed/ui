@@ -1,5 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["scripts/example-project.ts", "scripts/localize-example.ts", "LICENSE"],
   "globalPassThroughEnv": ["REGISTRY_URL"],
   "tasks": {
     "build": {

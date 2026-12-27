@@ -8,6 +8,8 @@
 
 ## 试用
 
+[下载中文按钮示例](https://wheelshed.github.io/ui/projects/zh/source/wheelshed-button.zip)。解压后进入项目目录，在 Node.js 22.13 或更新版本中依次执行 `npm install` 和 `npm run dev`。文档中每个示例都能单独下载成 Vite 项目。
+
 - [重命名项目](https://wheelshed.github.io/ui/#/docs/components/dialog)，按 Escape 取消，观察焦点如何回到触发按钮。
 - [按关键词选择技能](https://wheelshed.github.io/ui/#/docs/components/combobox?section=ex-multiple)，添加或移除多个标签。
 - [选择价格区间](https://wheelshed.github.io/ui/#/docs/components/slider?section=ex-range)，试试用键盘分别调节两个滑块。
