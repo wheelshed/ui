@@ -14,6 +14,7 @@ React components for building tools. Built with [Base UI](https://base-ui.com/re
 - [Filter and tag skills](https://wheelshed.github.io/ui/docs/components/combobox/?section=ex-multiple) with a multi-select combobox.
 - [Set a price range](https://wheelshed.github.io/ui/docs/components/slider/?section=ex-range) with two individually named thumbs.
 - [Build a theme](https://wheelshed.github.io/ui/docs/styling/) and share a link to both color schemes or copy the CSS.
+- [Resize the file table](https://wheelshed.github.io/ui/blocks/file-table/) on desktop. Select the ruler in the preview toolbar and press Home to try the 320 px layout without losing your filters.
 - [Rotate a Reuleaux triangle](https://wheelshed.github.io/ui/bench/), change units and export the drawing as a physical-size SVG.
 
 The docs run the examples you copy. Pick an installation method and the code samples use the corresponding imports. Choose English or 简体中文 in the header.
@@ -59,10 +60,10 @@ export function Drawings() {
 
 ## Install the package
 
-The [v0.1.0 release](https://github.com/wheelshed/ui/releases/tag/v0.1.0) includes a package archive.
+The [v0.2.0 release](https://github.com/wheelshed/ui/releases/tag/v0.2.0) ships vellum and graphite surfaces, 2 px control corners and 4 px panel corners. If you use a custom accent, regenerate your [theme CSS](https://wheelshed.github.io/ui/docs/styling/?section=override) to include the new `--ws-indicator` color for tracks and selection marks.
 
 ```sh
-npm install https://github.com/wheelshed/ui/releases/download/v0.1.0/wheelshed-ui-0.1.0.tgz
+npm install https://github.com/wheelshed/ui/releases/download/v0.2.0/wheelshed-ui-0.2.0.tgz
 ```
 
 Import the styles once in your global CSS.

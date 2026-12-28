@@ -14,6 +14,7 @@
 - [按关键词选择技能](https://wheelshed.github.io/ui/docs/components/combobox/?section=ex-multiple)，添加或移除多个标签。
 - [选择价格区间](https://wheelshed.github.io/ui/docs/components/slider/?section=ex-range)，试试用键盘分别调节两个滑块。
 - [编辑主题](https://wheelshed.github.io/ui/docs/styling/)，同时预览明暗效果，复制 CSS 或分享主题链接。
+- [调整文件表格宽度](https://wheelshed.github.io/ui/blocks/file-table/)。在桌面预览工具栏点开量尺，按 Home 键查看 320 px 下的布局，筛选条件会保留。
 - [旋转勒洛三角形](https://wheelshed.github.io/ui/bench/)，切换单位并导出保留实际尺寸的 SVG。
 
 通过页头的语言按钮切换中英文。每个示例的代码都来自页面里的实际演示，导入路径会跟着安装方式变化。
@@ -59,10 +60,10 @@ export function Drawings() {
 
 ## 安装整包
 
-可以直接安装 [v0.1.0 发布附件](https://github.com/wheelshed/ui/releases/tag/v0.1.0)。
+[v0.2.0](https://github.com/wheelshed/ui/releases/tag/v0.2.0) 默认使用羊皮纸和石墨配色，控件圆角为 2 px，面板为 4 px。用过自定义强调色的项目可以重新[生成主题 CSS](https://wheelshed.github.io/ui/docs/styling/?section=override)，补上用于滑轨和选中标记的 `--ws-indicator`。
 
 ```sh
-npm install https://github.com/wheelshed/ui/releases/download/v0.1.0/wheelshed-ui-0.1.0.tgz
+npm install https://github.com/wheelshed/ui/releases/download/v0.2.0/wheelshed-ui-0.2.0.tgz
 ```
 
 在全局样式中引入一次

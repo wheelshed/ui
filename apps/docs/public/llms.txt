@@ -4,7 +4,7 @@
 
 ## Installation
 
-- Install with `pnpm add https://github.com/wheelshed/ui/releases/download/v0.1.0/wheelshed-ui-0.1.0.tgz`. Import `tailwindcss` then `@wheelshed/ui/styles.css` in your global CSS.
+- Install with `pnpm add https://github.com/wheelshed/ui/releases/download/v0.2.0/wheelshed-ui-0.2.0.tgz`. Import `tailwindcss` then `@wheelshed/ui/styles.css` in your global CSS.
 - To own the source in an initialized shadcn project, run `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json` and import from `@/components/ui/button`.
 - Use `render={<Button />}` on triggers. Use `nativeButton={false}` when a custom component renders a non-button element.
 
