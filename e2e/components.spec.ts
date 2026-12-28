@@ -124,3 +124,22 @@ test("the workbench converts units and exports a physical-size SVG", async ({ pa
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.getByRole("img", { name: /48 mm/ })).toBeVisible();
 });
+
+test("the home scale carries its reading to the workbench and its SVG export", async ({ page }) => {
+  await page.goto("#/");
+  const scale = page.getByRole("slider", { name: "Rotation" });
+  await expect(scale).toHaveValue("18");
+  await scale.press("End");
+  await scale.press("ArrowLeft");
+  await expect(scale).toHaveValue("359");
+  await page.getByRole("link", { name: "Open workbench" }).click();
+  await expect(page).toHaveURL(/bench\/\?angle=359$/);
+  await expect(page.locator(".bench-control").getByRole("slider")).toHaveValue("359");
+  await page.reload();
+  await expect(page.locator(".bench-control").getByRole("slider")).toHaveValue("359");
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export SVG" }).click();
+  expect(await readFile(await (await file).path(), "utf8")).toContain("rotate(359)");
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect(page.getByRole("slider")).toHaveValue("18");
+});

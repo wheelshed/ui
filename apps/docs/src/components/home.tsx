@@ -1,4 +1,12 @@
 import { Button } from "@wheelshed/ui/button";
+import {
+  Slider,
+  SliderControl,
+  SliderLabel,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from "@wheelshed/ui/slider";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CATALOG } from "../docs/catalog";
 import { benchHref, catalogHref } from "../docs/distribution";
@@ -13,18 +21,27 @@ const featured = ["combobox", "slider", "dialog", "tabs", "checkbox-group", "tab
 );
 
 function Specimen({ locale }: { locale: Locale }) {
-  const { angle, playing, toggle } = useRotation();
+  const { angle, playing, toggle, rotate } = useRotation();
+  const degrees = Math.round(angle);
   return (
     <div className="specimen">
-      <Wheel angle={angle} locale={locale} dimension="48 mm" />
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      <div className="drawing-field">
+        <Wheel angle={angle} locale={locale} dimension="48 mm" />
+      </div>
+      <div className="drawing-tools">
         <RotationButton locale={locale} playing={playing} onClick={toggle} />
-        <span className="min-w-10 font-ws-mono text-[13px] text-ws-muted tabular-nums">
-          {Math.round(angle)}°
-        </span>
+        <Slider className="rotation-scale" min={0} max={360} value={degrees} onValueChange={rotate}>
+          <SliderLabel className="sr-only">{locale === "zh" ? "旋转角度" : "Rotation"}</SliderLabel>
+          <SliderControl className="h-9">
+            <SliderTrack className="angle-track">
+              <SliderThumb className="h-5 w-2.5" />
+            </SliderTrack>
+          </SliderControl>
+          <SliderValue>{([value]) => `${value}°`}</SliderValue>
+        </Slider>
         <a
-          href={benchHref}
-          className="inline-flex items-center gap-1 border-s border-ws-rule-strong ps-4 text-sm font-medium hover:underline"
+          href={degrees === 18 ? benchHref : `${benchHref}?angle=${degrees}`}
+          className="inline-flex items-center gap-1.5 border-s border-ws-rule-strong ps-4 text-sm font-medium hover:underline"
         >
           {locale === "zh" ? "打开工作台" : "Open workbench"}
           <ArrowUpRight className="size-3.5" />

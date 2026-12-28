@@ -36,7 +36,10 @@ function download(source: string) {
 
 export default function Bench({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
-  const wheel = useRotation();
+  const wheel = useRotation(() => {
+    const value = new URLSearchParams(location.search).get("angle") ?? "";
+    return /^\d{1,3}$/.test(value) && Number(value) <= 360 ? Number(value) : 18;
+  });
   const [mm, setMm] = useState(48);
   const [unit, setUnit] = useState<Unit>("mm");
   const [construction, setConstruction] = useState(true);
@@ -65,9 +68,9 @@ export default function Bench({ locale }: { locale: Locale }) {
             ? "旋转勒洛三角形，观察它如何始终贴合正方形的四条边。"
             : "Rotate a Reuleaux triangle and watch how it stays in contact with all four sides of a square."}
         </p>
-        <div className="mt-8 grid min-w-0 overflow-hidden rounded-xl border border-ws-rule bg-ws-surface-raised lg:grid-cols-[minmax(0,1fr)_330px]">
-          <RulerFrame className="min-w-0 border-0 border-b lg:border-e lg:border-b-0">
-            <DraftingCanvas className="grid min-h-64 place-items-center px-2 sm:px-5 lg:min-h-[520px]">
+        <div className="mt-8 bench-panel grid min-w-0 overflow-hidden border border-ws-rule-strong bg-ws-surface-raised lg:grid-cols-[minmax(0,1fr)_330px]">
+          <RulerFrame className="grid min-w-0 border-0 border-b border-ws-rule-tick lg:border-e lg:border-b-0">
+            <DraftingCanvas className="grid h-full min-h-64 place-items-center px-2 sm:px-5 lg:min-h-[520px]">
               <Wheel
                 angle={wheel.angle}
                 scale={mm / 56}
@@ -79,7 +82,7 @@ export default function Bench({ locale }: { locale: Locale }) {
             </DraftingCanvas>
           </RulerFrame>
           <div className="bench-control flex min-w-0 flex-col gap-6 p-5 text-sm sm:p-6">
-            <div className="flex flex-wrap items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between border-b border-ws-rule pb-3">
               <h2 className="text-base font-semibold">{zh ? "几何参数" : "Geometry"}</h2>
               <Button size="sm" variant="ghost" onClick={reset}>
                 <RotateCcw className="size-3.5" />

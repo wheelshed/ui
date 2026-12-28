@@ -60,7 +60,7 @@ export function wheelFile(angle: number, mm: number) {
   );
 }
 
-export function useRotation(initial = 18) {
+export function useRotation(initial: number | (() => number) = 18) {
   const [angle, setAngle] = useState(initial);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
