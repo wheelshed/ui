@@ -18,7 +18,8 @@ export const outline =
     .map(({ x, y }) => `A${side} ${side} 0 0 1 ${x} ${y}`)
     .join("") +
   "Z";
-export const bore = "M-30 -30H30V30H-30Z";
+// Square drive measures 15% of the finished width.
+export const bore = "M-15 -15H15V15H-15Z";
 
 export function pose(angle: number) {
   const points = triangle(angle);

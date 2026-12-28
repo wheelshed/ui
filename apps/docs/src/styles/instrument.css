@@ -115,20 +115,23 @@
   --board: clamp(31rem, 57svh, 42rem);
 }
 .paper {
+  position: relative;
+  container: plate / inline-size;
   display: grid;
+  grid-template-rows: var(--caption) minmax(0, 1fr);
+  --ws-ruler-size: 1.5rem;
   grid-area: drawing;
   min-width: 0;
   background: var(--blueprint);
   border-inline: 1px solid var(--keyline);
 }
 .plate-ruler {
-  --ws-ruler-size: 1.5rem;
   --ws-control-line: light-dark(#446aa7, #819fc8);
   --ws-rule-strong: light-dark(#7593bc, #5c80a8);
   --ws-rule-tick: light-dark(#9fb4d2, #48678d);
   --ws-surface: var(--blueprint);
-  --minor: light-dark(#2866b617, #6aa1ee1c);
-  --major: light-dark(#2866b611, #6aa1ee12);
+  --minor: light-dark(#2866b614, #6aa1ee19);
+  --major: light-dark(#2866b628, #6aa1ee25);
   display: grid;
   background: var(--blueprint);
   border: none;
@@ -166,7 +169,7 @@
 .plate-ruler .drawing-field {
   position: relative;
   display: grid;
-  min-height: calc(var(--board) - var(--ws-ruler-size));
+  min-height: calc(var(--board) - var(--caption) - var(--ws-ruler-size));
   background-color: var(--blueprint);
   color: var(--ws-ink);
   background-image:
@@ -189,12 +192,12 @@
   overflow: visible;
   color: inherit;
 }
-.plate-caption > *,
-.turn-hint {
-  background: var(--blueprint);
-  box-shadow: 0 0 0 3px var(--blueprint);
-}
 .wheel-handle {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 18%;
   touch-action: none;
   cursor: grab;
 }
@@ -202,36 +205,45 @@
   cursor: grabbing;
 }
 .plate-caption,
-.turn-hint {
-  position: absolute;
+.turn-hint,
+.plate-caption a {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  pointer-events: none;
-  z-index: 1;
-  inset-inline: 1.125rem;
-  font: 400 0.8125rem / 1.35 var(--ws-font-mono);
-  letter-spacing: -0.025em;
+  gap: 0.375rem;
 }
 .plate-caption {
-  top: 0.75rem;
+  padding-inline: var(--inset);
+  background-color: var(--ws-bg);
+  border-bottom: 1px solid var(--ws-rule-strong);
+  font: 400 0.8125rem / 1.35 var(--ws-font-mono);
+  letter-spacing: -0.025em;
   justify-content: space-between;
 }
 .plate-caption a {
-  display: inline-flex;
-  align-items: center;
   min-height: 2.125rem;
-  gap: 0.375rem;
-  pointer-events: auto;
-  outline-color: var(--ws-focus);
+  font: 500 0.875rem / 1.35 var(--ws-font-sans);
 }
 .plate-caption a:where(:hover) {
   text-decoration: underline;
 }
 .turn-hint {
-  bottom: 1.125rem;
   color: var(--ws-muted);
-  width: fit-content;
+  pointer-events: none;
+}
+@container plate (width < 33rem) {
+  .turn-hint:has(+ a) {
+    position: absolute;
+    font-size: 0.6875rem;
+    left: calc(var(--ws-ruler-size) + 0.45rem);
+    bottom: 0.25rem;
+    z-index: 1;
+    background-color: var(--blueprint);
+  }
+}
+@container plate (width < 26rem) {
+  .turn-hint:has(+ a) span span {
+    display: none;
+  }
 }
 .bench-control {
   grid-area: controls;
@@ -489,11 +501,6 @@
     gap: 0.65rem;
   }
   .plate-caption {
-    top: 0.25rem;
-    inset-inline: 0.75rem;
-  }
-  .plate-caption,
-  .turn-hint {
     font-size: 0.75rem;
   }
   .parts-list ul {
@@ -501,12 +508,6 @@
   }
   .workbench .page-heading {
     font-size: 2.5rem;
-  }
-}
-@media (width < 55rem) {
-  .plate-ruler .wheel {
-    inset-block-start: 2rem;
-    height: calc(100% - 2.125rem);
   }
 }
 @media (width < 48rem) {
@@ -546,7 +547,8 @@
     margin: 0;
   }
   .bench-panel {
-    --board: clamp(16.75rem, 73vw, 26rem);
+    --board: clamp(17.5rem, 74vw, 26rem);
+    --caption: 2.375rem;
     --inset: 0.875rem;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "drawing" "controls" "output";
@@ -558,12 +560,8 @@
     border-inline: 0;
     border-block-end: 1px solid var(--keyline);
   }
-  .plate-ruler {
+  .paper {
     --ws-ruler-size: 1.375rem;
-  }
-  .turn-hint {
-    bottom: 0.5rem;
-    inset-inline: 0.75rem;
   }
   .bench-control {
     grid-template-rows: auto auto auto;
@@ -713,13 +711,11 @@
   .hero-intro p {
     font-size: 0.875rem;
   }
-  .plate-caption,
-  .turn-hint {
-    inset-inline: 0.5rem;
-    gap: 0.25rem;
+  .plate-caption {
     font-size: 0.6875rem;
   }
   .plate-caption a {
+    font-size: 0.8125rem;
     gap: 0.125rem;
   }
   .bench-panel {

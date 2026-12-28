@@ -38,7 +38,7 @@
   --keyline: light-dark(#1b407b, #85a9d7);
   --blueprint: light-dark(#f0f5fb, #0e2441);
   --arc: light-dark(#113d83, #c4e4ff);
-  --metal: light-dark(#8db4e6, #3474ba);
+  --metal: light-dark(#6096d6, #3474ba);
   --trace: light-dark(#ff5725, #ff7640);
   font-family: var(--ws-font-sans);
   -webkit-font-smoothing: antialiased;
@@ -679,12 +679,13 @@
 }
 
 @media (width < 22rem) {
-  .brand > span {
-    display: none;
+  .brand {
+    gap: 0.2rem;
+    font-size: 1rem;
   }
   .brand svg {
-    width: 29px;
-    height: 29px;
+    width: 21px;
+    height: 21px;
   }
   .site-header .site-wrap {
     gap: 0.25rem;
@@ -693,6 +694,9 @@
 
 /* Let browser font preferences increase text without widening the page. */
 @media (width < 18rem) {
+  .brand > span {
+    display: none;
+  }
   :root {
     --gutter: 12px;
     --header: max(58px, 2.25rem);

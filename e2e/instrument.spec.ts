@@ -99,3 +99,46 @@ test.describe("pocket workbench", () => {
     );
   });
 });
+
+test.describe("native touch gestures", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test("both ways of turning survive a full drag and the surrounding paper scrolls", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "Native multi-event touch input requires CDP.");
+    await page.goto(homeHref);
+    const handle = page.locator(".wheel-handle");
+    await expect(handle).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const session = await page.context().newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 7, radiusX: 4, radiusY: 4 }],
+      });
+    const area = (await handle.boundingBox())!;
+    const x = area.x + area.width / 2;
+    const y = area.y + area.height / 2;
+    const slider = page.getByRole("slider", { name: "Rotation" });
+    await touch("touchStart", x, y);
+    for (let i = 1; i <= 5; i++) await touch("touchMove", x + i * 12, y);
+    await touch("touchEnd");
+    await expect(slider).toHaveValue("78");
+    await touch("touchStart", x + 60, y);
+    for (let i = 1; i <= 8; i++) {
+      const angle = (i * Math.PI) / 16;
+      await touch("touchMove", x + 60 * Math.cos(angle), y + 60 * Math.sin(angle));
+    }
+    await touch("touchEnd");
+    await expect(slider).toHaveValue("168");
+    const paper = (await page.locator(".drawing-field").boundingBox())!;
+    const before = await page.evaluate(() => scrollY);
+    await touch("touchStart", paper.x + 10, y);
+    for (let i = 1; i <= 6; i++) await touch("touchMove", paper.x + 10, y - i * 15);
+    await touch("touchEnd");
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before + 20);
+    await expect(slider).toHaveValue("168");
+    await session.detach();
+  });
+});

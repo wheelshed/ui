@@ -86,7 +86,7 @@ function bearing(x: number, y: number) {
 function useTurn(angle: number, rotate: (n: number) => void) {
   const drag = useRef<Drag | null>(null);
   const [turning, setTurning] = useState(false);
-  type Pointer = PointerEvent<SVGCircleElement>;
+  type Pointer = PointerEvent<HTMLDivElement>;
   useEffect(() => {
     if (!turning) return;
     function cancel(e: KeyboardEvent) {
@@ -247,14 +247,31 @@ export function Wheel({
   const { transform, contacts } = pose(angle);
   const half = (side / 2) * scale;
   // Keep the same scale while editing, zooming out only at the upper limit.
-  const extent = Math.max(151, half + 43);
+  const extent = Math.max(137, half + 37);
+  const offset = 9; // Extra space above the profile for the dimension line.
   const pxPerUnit = size.span / (extent * 2);
   const font = Math.min(15, Math.max(12, 12 * pxPerUnit)) / pxPerUnit;
   // Four minor ruler ticks per square. A tick is a millimetre or 1/16 of an inch.
   const mmPerMark = unit === "in" ? units.in / 16 : 1;
   const step = ((pxPerUnit * side) / defaults.mm) * mmPerMark * 4;
+  const hatch = `${id}-hatch`;
   return (
     <div className="paper">
+      <div className="plate-caption">
+        <span>{zh ? "勒洛三角形" : "Reuleaux triangle"}</span>
+        <div className="turn-hint">
+          <RotateCw aria-hidden="true" className="size-4" />
+          <span>
+            {zh ? "拖动" : "Drag"}
+            <span>{zh ? "图形旋转" : " to rotate"}</span>
+          </span>
+        </div>
+        {href && (
+          <a href={href}>
+            {zh ? "打开工作台" : "Open workbench"} <ArrowUpRight className="size-4" />
+          </a>
+        )}
+      </div>
       <RulerFrame
         originPip={false}
         className="plate-ruler"
@@ -262,19 +279,11 @@ export function Wheel({
       >
         <DraftingCanvas dots={false} className="drawing-field">
           <Graduations width={size.width} height={size.height} step={step} unit={unit} />
-          <div className="plate-caption">
-            <span>{zh ? "勒洛三角形" : "Reuleaux triangle"}</span>
-            {href && (
-              <a href={href}>
-                {zh ? "打开工作台" : "Open workbench"} <ArrowUpRight className="size-4" />
-              </a>
-            )}
-          </div>
           <svg
             id={id}
             ref={svg}
             className="wheel"
-            viewBox={`${-extent} ${-extent} ${extent * 2} ${extent * 2}`}
+            viewBox={`${-extent} ${-extent - offset} ${extent * 2} ${extent * 2}`}
             fill="none"
             aria-label={
               locale === "zh"
@@ -284,7 +293,7 @@ export function Wheel({
             role="img"
           >
             {construction && (
-              <g stroke="currentColor" strokeWidth=".6" strokeOpacity=".45">
+              <g stroke="currentColor" strokeWidth=".6" strokeOpacity=".53">
                 <path d="M-750 0H750M0 -250V250" strokeDasharray="12 4 1.5 4" />
                 <circle r={half} strokeDasharray="3 3" />
               </g>
@@ -295,16 +304,34 @@ export function Wheel({
                 d={outline + bore}
                 fillRule="evenodd"
                 fill={construction ? "var(--metal)" : "var(--arc)"}
-                fillOpacity={construction ? ".48" : "1"}
+                fillOpacity={construction ? ".68" : "1"}
                 stroke="var(--arc)"
-                strokeWidth="2.2"
+                strokeWidth="2.6"
+                vectorEffect="non-scaling-stroke"
               />
               {construction && (
                 <g stroke="var(--arc)" strokeWidth="1">
+                  <defs>
+                    <pattern
+                      id={hatch}
+                      width="6"
+                      height="6"
+                      patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(45)"
+                    >
+                      <path d="M0 0V6" strokeWidth="1.15" strokeOpacity=".68" />
+                    </pattern>
+                  </defs>
+                  <path
+                    d={`${outline}M${polygon}Z`}
+                    fillRule="evenodd"
+                    fill={`url(#${hatch})`}
+                    stroke="none"
+                  />
                   <polygon
                     points={polygon}
-                    fill="var(--metal)"
-                    fillOpacity=".36"
+                    fill="var(--blueprint)"
+                    fillOpacity=".26"
                     strokeDasharray="4 3"
                   />
                   <circle r={side / (2 * Math.sqrt(3))} strokeOpacity=".55" strokeDasharray="2 2" />
@@ -327,9 +354,8 @@ export function Wheel({
                       strokeWidth="1.65"
                     />
                   ))}
-                  <path d={bore} fill="var(--blueprint)" stroke="var(--arc)" strokeWidth="1.8" />
-                  <rect x="-13" y="-13" width="26" height="26" fill="var(--trace)" stroke="none" />
-                  <path d="M-6 0H6M0 -6V6" stroke="#fff" strokeWidth="1.45" />
+                  <path d={bore} fill="#102f66" stroke="var(--arc)" strokeWidth="1.65" />
+                  <path d="M-8 0H8M0 -8V8" stroke="#ff713b" strokeWidth="2.5" />
                 </g>
               )}
             </g>
@@ -339,6 +365,7 @@ export function Wheel({
                   key={["top", "right", "bottom", "left"][i]}
                   transform={`translate(${x * scale} ${y * scale}) rotate(${90 * i})`}
                 >
+                  <path d="M-10 0H10 M0 -11V-18" stroke="var(--ws-indicator)" strokeWidth="1.25" />
                   <path
                     d="M0 -2 L-4.5 -10 H4.5 Z"
                     fill="var(--trace)"
@@ -347,17 +374,18 @@ export function Wheel({
                   />
                 </g>
               ))}
-            <circle
-              className="wheel-handle"
-              r={Math.max(half * 1.1, 46)}
-              fill="transparent"
-              {...turn}
-            />
           </svg>
-          <div className="turn-hint">
-            <RotateCw aria-hidden="true" className="size-4" />
-            {zh ? "拖动图形旋转" : "Drag to rotate"}
-          </div>
+          {/* Chromium can cancel touch drags on an SVG child despite touch-action.
+              Keep a box over the rotating part and leave the rest of the paper scrollable. */}
+          <div
+            aria-hidden="true"
+            className="wheel-handle"
+            style={{
+              width: Math.max(half + 8, 46) * 2 * pxPerUnit,
+              top: `calc(50% + ${offset * pxPerUnit}px)`,
+            }}
+            {...turn}
+          />
         </DraftingCanvas>
       </RulerFrame>
     </div>
