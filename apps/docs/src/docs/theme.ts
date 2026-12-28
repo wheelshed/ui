@@ -1,9 +1,9 @@
 const channel = (hex: string, index: number) => Number.parseInt(hex.slice(index, index + 2), 16);
 
-function mix(hex: string, target: number, amount: number) {
+function mix(hex: string, target: string, amount: number) {
   const rgb = [1, 3, 5].map((i) => {
     const value = channel(hex, i);
-    return Math.round(value + (target - value) * amount)
+    return Math.round(value + (channel(target, i) - value) * amount)
       .toString(16)
       .padStart(2, "0");
   });
@@ -25,7 +25,7 @@ export function contrast(a: string, b: string) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-function readable(seed: string, surface: string, target: number, ratio: number) {
+function readable(seed: string, surface: string, target: string, ratio: number) {
   for (let i = 0; i <= 100; i++) {
     const result = mix(seed, target, i / 100);
     if (contrast(result, surface) >= ratio) return result;
@@ -33,7 +33,7 @@ function readable(seed: string, surface: string, target: number, ratio: number) 
   return mix(seed, target, 1);
 }
 
-export const defaultTheme = { accent: "#f05414", radius: 6 };
+export const defaultTheme = { accent: "#ff4d00", radius: 2 };
 
 export function parseTheme(search: string) {
   const params = new URLSearchParams(search);
@@ -46,16 +46,23 @@ export function parseTheme(search: string) {
 }
 
 export function makeTheme(seed: string, radius: number) {
-  // Compare the slider fill with its track and the focus outline with the surface.
-  const light = readable(seed, "#e4e4e0", 0, 3);
-  const dark = readable(mix(seed, 255, 0.15), "#373735", 255, 3);
+  // Keep the signal color vivid. A slider needs more contrast against its unfilled track.
+  const light = readable(seed, "#f7f5ef", "#000000", 3);
+  const dark = readable(mix(seed, "#ffffff", 0.1), "#232320", "#ffffff", 3);
   const pair = (a: string, b: string) => `light-dark(${a}, ${b})`;
   const variables = {
     "--ws-accent": pair(light, dark),
-    "--ws-accent-subtle": pair(mix(light, 255, 0.9), mix(dark, 0, 0.77)),
-    "--ws-focus": pair(readable(light, "#f3f3f1", 0, 4.5), readable(dark, "#292928", 255, 4.5)),
+    "--ws-indicator": pair(
+      readable(light, "#d6d3ca", "#000000", 3),
+      readable(dark, "#383833", "#ffffff", 3),
+    ),
+    "--ws-accent-subtle": pair(mix(light, "#f7f5ef", 0.88), mix(dark, "#232320", 0.86)),
+    "--ws-focus": pair(
+      readable(light, "#eae7de", "#000000", 5),
+      readable(dark, "#232320", "#ffffff", 5.5),
+    ),
     "--ws-radius-sm": `${radius}px`,
-    "--ws-radius-md": `${radius ? radius + 4 : 0}px`,
+    "--ws-radius-md": `${radius ? radius + 2 : 0}px`,
   };
   const css = [
     ":root {",

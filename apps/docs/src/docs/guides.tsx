@@ -30,6 +30,7 @@ const tokens = [
   "muted",
   "rule",
   "accent",
+  "indicator",
   "focus",
   "success",
   "warning",
@@ -261,8 +262,8 @@ export default function Page() {
             <>
               <p>
                 {zh
-                  ? "选择强调色和圆角，在浅色与深色预览中试用控件。编辑器会根据默认背景调整色值。把生成的 CSS 放在全局样式导入之后。"
-                  : "Pick an accent and a corner radius. Try the controls in both previews. Colors adjust for contrast on the default surfaces. Paste the CSS after your global imports."}
+                  ? "选择强调色和圆角，在浅色与深色预览中试用控件。编辑器会根据纸面和石墨底色分别调整滑轨与焦点色。把生成的 CSS 放在全局样式导入之后。"
+                  : "Pick an accent and a corner radius. Try the controls in both previews. Slider fills and focus outlines adjust for contrast on vellum and graphite. Paste the CSS after your global imports."}
               </p>
               <Suspense fallback={<span role="status">{zh ? "载入中…" : "Loading…"}</span>}>
                 <ThemeEditor locale={locale} />
@@ -286,7 +287,7 @@ export default function Page() {
                   <div key={token} className="flex min-w-0 items-center gap-2">
                     <span
                       style={{ backgroundColor: `var(--ws-${token})` }}
-                      className="size-7 shrink-0 rounded-md border border-ws-ink/15"
+                      className="size-7 shrink-0 rounded-ws-sm border border-ws-ink/15"
                     />
                     <code className="min-w-0 wrap-anywhere font-ws-mono text-xs">--ws-{token}</code>
                   </div>

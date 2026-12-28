@@ -8,39 +8,60 @@
 
 .ws-dot-grid {
   background-color: var(--ws-bg);
-  background-image: radial-gradient(var(--ws-dot-grid) 0.8px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: var(--ws-ruler-size) var(--ws-ruler-size);
+  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.8px, transparent 1px);
+  background-size: var(--ws-grid-step) var(--ws-grid-step);
+  /* Align dot centers and ticks to the first physical pixel of each grid cell. */
+  background-position: calc(0.5px - var(--ws-grid-step) / 2) calc(0.5px - var(--ws-grid-step) / 2);
+}
+
+.ws-ruler-x,
+.ws-ruler-y {
+  --ws-major: calc(var(--ws-grid-step) * 4);
+  --ws-minor: calc(var(--ws-grid-step) / 4);
+  background-color: var(--ws-surface);
+  background-repeat: no-repeat;
+  background-position: left bottom;
 }
 
 .ws-ruler-x {
-  background-color: var(--ws-bg);
-  border-bottom: 1px solid var(--ws-rule);
+  border-bottom: 1px solid var(--ws-rule-tick);
   background-image:
-    repeating-linear-gradient(to right, var(--ws-rule-tick) 0 1px, transparent 1px 96px),
-    repeating-linear-gradient(to right, var(--ws-rule) 0 1px, transparent 1px 24px);
+    repeating-linear-gradient(
+      to right,
+      var(--ws-control-line) 0 1px,
+      transparent 1px var(--ws-major)
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--ws-rule-strong) 0 1px,
+      transparent 1px var(--ws-grid-step)
+    ),
+    repeating-linear-gradient(to right, var(--ws-rule-tick) 0 1px, transparent 1px var(--ws-minor));
   background-size:
-    100% 8px,
-    100% 4px;
-  background-position:
-    left bottom,
-    left bottom;
-  background-repeat: no-repeat;
+    100% 11px,
+    100% 7px,
+    100% 3px;
 }
 
 .ws-ruler-y {
-  background-color: var(--ws-bg);
-  border-right: 1px solid var(--ws-rule);
+  border-right: 1px solid var(--ws-rule-tick);
+  background-position: right top;
   background-image:
-    repeating-linear-gradient(to bottom, var(--ws-rule-tick) 0 1px, transparent 1px 96px),
-    repeating-linear-gradient(to bottom, var(--ws-rule) 0 1px, transparent 1px 24px);
+    repeating-linear-gradient(
+      to bottom,
+      var(--ws-control-line) 0 1px,
+      transparent 1px var(--ws-major)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--ws-rule-strong) 0 1px,
+      transparent 1px var(--ws-grid-step)
+    ),
+    repeating-linear-gradient(to bottom, var(--ws-rule-tick) 0 1px, transparent 1px var(--ws-minor));
   background-size:
-    8px 100%,
-    4px 100%;
-  background-position:
-    right top,
-    right top;
-  background-repeat: no-repeat;
+    11px 100%,
+    7px 100%,
+    3px 100%;
 }
 
 /* Base UI isolation root for portals */
@@ -56,11 +77,11 @@
   }
 
   .ws-control {
-    border: 1px solid var(--ws-rule-tick);
+    border: 1px solid var(--ws-control-line);
     border-radius: var(--ws-radius-sm);
     background-color: var(--ws-surface-raised);
     color: var(--ws-ink);
-    box-shadow: var(--ws-shadow-control);
+    caret-color: var(--ws-focus);
     transition:
       border-color 120ms ease,
       box-shadow 120ms ease;
@@ -68,15 +89,15 @@
 
   @media (hover: hover) {
     .ws-control:hover {
-      border-color: var(--ws-rule-strong);
+      border-color: var(--ws-ink);
     }
   }
 
   .ws-control:focus-within,
   .ws-control[data-popup-open] {
     outline: none;
-    border-color: var(--ws-focus);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-focus) 16%, transparent);
+    border-color: var(--ws-accent);
+    box-shadow: 0 0 0 1px var(--ws-accent);
   }
 
   .ws-control:is(:disabled, [data-disabled]) {
@@ -90,7 +111,15 @@
   }
 
   .ws-control:is([data-invalid], [aria-invalid="true"]):focus-within {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-danger) 16%, transparent);
+    box-shadow: 0 0 0 1px var(--ws-danger);
+  }
+
+  .ws-option[data-highlighted] {
+    box-shadow: inset 2px 0 var(--ws-indicator);
+  }
+
+  .ws-option[data-highlighted]:dir(rtl) {
+    box-shadow: inset -2px 0 var(--ws-indicator);
   }
 
   .ws-popup {
@@ -99,7 +128,7 @@
     overflow: auto;
     overscroll-behavior: contain;
     transform-origin: var(--transform-origin);
-    border: 1px solid var(--ws-rule);
+    border: 1px solid var(--ws-rule-strong);
     border-radius: var(--ws-radius-md);
     background: var(--ws-surface-raised);
     color: var(--ws-ink);
@@ -120,6 +149,7 @@
   }
 
   @media (forced-colors: active) {
+    .ws-option[data-highlighted],
     .ws-control:focus-within {
       outline: 2px solid Highlight;
     }

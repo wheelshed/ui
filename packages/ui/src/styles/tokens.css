@@ -1,27 +1,34 @@
 :root {
   color-scheme: light dark;
-  --ws-bg: light-dark(#fcfcfb, #151515);
-  --ws-surface: light-dark(#f3f3f1, #292928);
-  --ws-surface-raised: light-dark(#ffffff, #20201f);
-  --ws-ink: light-dark(#1b1b1a, #f2f2ef);
-  --ws-muted: light-dark(#61615d, #b3b3ae);
-  --ws-label: light-dark(#696965, #a6a6a1);
-  --ws-rule: light-dark(#e4e4e0, #373735);
-  --ws-rule-strong: light-dark(#c5c5c0, #50504d);
-  --ws-rule-tick: light-dark(#d6d6d1, #474743);
-  --ws-dot-grid: light-dark(#dcdcd6, #393937);
-  --ws-accent: light-dark(#f05414, #ff753e);
-  --ws-accent-subtle: light-dark(#fff0e7, #40281d);
-  --ws-focus: light-dark(#bb4008, #ff986d);
-  --ws-danger: light-dark(#b02429, #ff8986);
-  --ws-danger-subtle: light-dark(#fff0f0, #412223);
-  --ws-success: light-dark(#136944, #68d6a0);
-  --ws-warning: light-dark(#915109, #e7ad57);
-  --ws-backdrop: light-dark(rgb(20 20 20 / 32%), rgb(0 0 0 / 60%));
-  --ws-shadow-control: 0 1px 2px rgb(0 0 0 / 6%), inset 0 1px 0 rgb(255 255 255 / 5%);
-  --ws-shadow-popup: 0 2px 5px -2px rgb(0 0 0 / 9%), 0 10px 32px -8px rgb(0 0 0 / 16%);
-  --ws-radius-sm: 6px;
-  --ws-radius-md: 10px;
+  /* Vellum, graphite and the two working surfaces above each sheet. */
+  --ws-bg: light-dark(#f2f0e9, #141413);
+  --ws-surface: light-dark(#eae7de, #1b1b19);
+  --ws-surface-raised: light-dark(#f7f5ef, #232320);
+  --ws-ink: light-dark(#201f1d, #e7e5dd);
+  --ws-muted: light-dark(#605e57, #aaa79d);
+  --ws-label: light-dark(#66635b, #a39f95);
+  --ws-rule: light-dark(#d6d3ca, #383833);
+  --ws-rule-strong: light-dark(#aca99f, #5d5c55);
+  --ws-rule-tick: light-dark(#c2bfb5, #484841);
+  --ws-dot-grid: light-dark(#ccc9bf, #33332f);
+  --ws-control-line: light-dark(#827f75, #75746c);
+
+  /* Marks, measurable fills and small text have different contrast requirements. */
+  --ws-accent: light-dark(#ff4d00, #ff5f1a);
+  --ws-indicator: light-dark(#d64100, #ff5f1a);
+  --ws-accent-subtle: light-dark(#f8e1d2, #422b1f);
+  --ws-focus: light-dark(#b03500, #ff6a2a);
+  --ws-danger: light-dark(#ac2335, #ff8884);
+  --ws-danger-subtle: light-dark(#f5dfd9, #402421);
+  --ws-success: light-dark(#216345, #75d1a0);
+  --ws-warning: light-dark(#895008, #ecb95e);
+  --ws-backdrop: light-dark(rgb(32 31 29 / 32%), rgb(8 8 7 / 62%));
+  --ws-shadow-control: 0 1px 0 light-dark(rgb(32 31 29 / 9%), rgb(0 0 0 / 28%));
+  --ws-shadow-popup:
+    0 1px 0 rgb(32 31 29 / 12%), 0 5px 12px -5px light-dark(rgb(32 31 29 / 24%), rgb(0 0 0 / 55%));
+  --ws-radius-sm: 2px;
+  --ws-radius-md: 4px;
+  --ws-grid-step: 24px;
   --ws-ruler-size: 24px;
   --ws-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ws-font-sans:
@@ -49,7 +56,9 @@
   --color-ws-rule: var(--ws-rule);
   --color-ws-rule-strong: var(--ws-rule-strong);
   --color-ws-rule-tick: var(--ws-rule-tick);
+  --color-ws-control-line: var(--ws-control-line);
   --color-ws-accent: var(--ws-accent);
+  --color-ws-indicator: var(--ws-indicator);
   --color-ws-accent-subtle: var(--ws-accent-subtle);
   --color-ws-focus: var(--ws-focus);
   --color-ws-danger: var(--ws-danger);

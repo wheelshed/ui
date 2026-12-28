@@ -24,7 +24,7 @@ function palette(css: string, mode: "light" | "dark") {
 const surfaces = { light: palette(tokens, "light"), dark: palette(tokens, "dark") };
 
 const swatches = [
-  ["#f05414", "Orange", "橙色"],
+  [defaultTheme.accent, "Orange", "橙色"],
   ["#cd285a", "Rose", "玫红"],
   ["#8350d5", "Violet", "紫色"],
   ["#2760d8", "Blue", "蓝色"],
@@ -60,7 +60,7 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
   }
   return (
     <div data-theme-editor="" className="@container grid min-w-0 gap-4">
-      <div className="w-full overflow-hidden rounded-xl border border-ws-rule bg-ws-surface-raised">
+      <div className="w-full overflow-hidden rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised">
         <div className="grid items-start gap-x-7 gap-y-4 p-4 @xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] @xl:p-5">
           <div>
             <div className="mb-2 text-sm font-medium">{zh ? "强调色" : "Accent color"}</div>
@@ -77,7 +77,7 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
                     value={value}
                     aria-label={zh ? cn : en}
                     style={{ backgroundColor: value }}
-                    className="size-6 border-transparent shadow-none data-checked:border-transparent data-checked:ring-[1.5px] data-checked:ring-ws-ink data-checked:ring-offset-2 data-checked:ring-offset-ws-surface-raised"
+                    className="size-6 rounded-ws-sm border-ws-ink/15 shadow-none data-checked:border-ws-ink/15 data-checked:ring-1 data-checked:ring-ws-ink data-checked:ring-offset-2 data-checked:ring-offset-ws-surface-raised"
                   >
                     <span aria-hidden />
                   </Radio>
@@ -129,7 +129,7 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
             <SliderControl ticks={17} />
           </Slider>
         </div>
-        <div className="grid border-y border-ws-rule @md:grid-cols-2">
+        <div className="grid border-y border-ws-rule-tick @md:grid-cols-2">
           {(["light", "dark"] as const).map((mode) => {
             const day = mode === "light";
             const Icon = day ? Sun : Moon;
@@ -145,7 +145,7 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
                   ...palette(css, mode),
                   colorScheme: mode,
                 }}
-                className="grid min-w-0 gap-4 bg-ws-surface p-4 text-ws-ink @xl:p-5"
+                className="grid min-w-0 gap-4 bg-ws-bg p-4 text-ws-ink @xl:p-5"
               >
                 <div className="flex items-center justify-between text-sm font-medium">
                   <span className="inline-flex items-center gap-2">
@@ -169,7 +169,7 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
                     <SliderLabel>{zh ? "不透明度" : "Opacity"}</SliderLabel>
                     <SliderValue>{([value]) => `${value}%`}</SliderValue>
                   </div>
-                  <SliderControl />
+                  <SliderControl ticks={21} />
                 </Slider>
               </section>
             );

@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { absoluteHref } from "../apps/docs/src/docs/distribution";
 import { guideHref } from "../apps/docs/src/docs/registry";
 import { contrast, defaultTheme, makeTheme, parseTheme } from "../apps/docs/src/docs/theme";
@@ -26,28 +27,28 @@ test("a shared theme restores the preview, generated CSS and interactive control
   await corner.press("ArrowRight");
   const dark = editor.getByRole("region", { name: "Dark preview" });
   const light = editor.getByRole("region", { name: "Light preview" });
-  await expect(dark).toHaveCSS("background-color", "rgb(41, 41, 40)");
-  await expect(light).toHaveCSS("background-color", "rgb(243, 243, 241)");
+  await expect(dark).toHaveCSS("background-color", "rgb(20, 20, 19)");
+  await expect(light).toHaveCSS("background-color", "rgb(242, 240, 233)");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await expect(light.getByRole("textbox")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(dark.getByRole("textbox")).toHaveCSS("background-color", "rgb(32, 32, 31)");
-  await expect(dark.getByRole("textbox")).toHaveCSS("border-radius", "7px");
+  await expect(light.getByRole("textbox")).toHaveCSS("background-color", "rgb(247, 245, 239)");
+  await expect(dark.getByRole("textbox")).toHaveCSS("background-color", "rgb(35, 35, 32)");
+  await expect(dark.getByRole("textbox")).toHaveCSS("border-radius", "3px");
   await dark.getByRole("textbox").fill("Blueprint");
   await expect(light.getByRole("textbox")).toHaveValue("Blueprint");
   await light.getByRole("slider").press("ArrowRight");
   await expect(dark.getByRole("slider")).toHaveValue("65");
   await editor.getByRole("button", { name: "Copy code", exact: true }).click();
-  const css = makeTheme("#abcdef", 7).css;
+  const css = makeTheme("#abcdef", 3).css;
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(css);
   await editor.getByRole("button", { name: "Copy theme link" }).click();
-  const expected = `${absoluteHref(guideHref("styling"))}?section=override&accent=abcdef&radius=7`;
+  const expected = `${absoluteHref(guideHref("styling"))}?section=override&accent=abcdef&radius=3`;
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
-  await page.goto(`${guideHref("styling")}?section=override&accent=abcdef&radius=7`);
+  await page.goto(`${guideHref("styling")}?section=override&accent=abcdef&radius=3`);
   await expect(editor.locator("pre")).toHaveText(css);
-  await expect(corner).toHaveValue("7");
+  await expect(corner).toHaveValue("3");
   await editor.getByRole("button", { name: "Reset" }).click();
   await expect(hex).toHaveValue(defaultTheme.accent);
-  await expect(corner).toHaveValue("6");
+  await expect(corner).toHaveValue("2");
 });
 
 test("theme parameters reject invalid colors and cannot escape the allowed radius range", () => {
@@ -59,16 +60,30 @@ test("theme parameters reject invalid colors and cannot escape the allowed radiu
     "#ffffff",
     "#cccccc",
     "#333333",
+    defaultTheme.accent,
     "#f05414",
     "#75ff32",
     "#040080",
   ]) {
     const { light, dark, variables } = makeTheme(color, 0);
-    expect(contrast(light, "#e4e4e0")).toBeGreaterThanOrEqual(3);
-    expect(contrast(dark, "#373735")).toBeGreaterThanOrEqual(3);
+    expect(contrast(light, "#f7f5ef")).toBeGreaterThanOrEqual(3);
+    expect(contrast(dark, "#232320")).toBeGreaterThanOrEqual(3);
+    const fill = variables["--ws-indicator"].match(/#[\da-f]{6}/g)!;
+    expect(contrast(fill[0]!, "#d6d3ca")).toBeGreaterThanOrEqual(3);
+    expect(contrast(fill[1]!, "#383833")).toBeGreaterThanOrEqual(3);
     const focus = variables["--ws-focus"].match(/#[\da-f]{6}/g)!;
-    expect(contrast(focus[0]!, "#f3f3f1")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(focus[1]!, "#292928")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(focus[0]!, "#eae7de")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(focus[1]!, "#232320")).toBeGreaterThanOrEqual(4.5);
     expect(variables["--ws-radius-md"]).toBe("0px");
+  }
+});
+
+test("reset reproduces the shipped palette in the library and the source registry", async () => {
+  const pkg = await readFile("packages/ui/dist/styles/tokens.css", "utf8");
+  const registry = JSON.parse(await readFile("apps/docs/dist/r/tokens.json", "utf8"));
+  const { variables } = makeTheme(defaultTheme.accent, defaultTheme.radius);
+  for (const [name, value] of Object.entries(variables)) {
+    expect(pkg).toContain(`${name}: ${value};`);
+    expect(registry.css[":root"][name]).toBe(value);
   }
 });
