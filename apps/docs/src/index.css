@@ -3,6 +3,7 @@
 
 @import "./styles/ink.css";
 @import "./styles/instrument.css";
+@import "./styles/catalogue.css";
 
 @font-face {
   font-family: "Space Grotesk";
@@ -271,59 +272,9 @@
   line-height: 1.3;
   letter-spacing: -0.035em;
 }
-.component-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-.sample {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 1px solid var(--ws-rule-tick);
-  border-radius: var(--ws-radius-md);
-  background: var(--ws-surface-raised);
-  transition: border-color 150ms ease;
-}
-.sample:focus-within,
-.sample:has(h3 a:hover) {
-  border-color: var(--ws-control-line);
-}
-.sample-display {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  min-height: 13rem;
-  min-width: 0;
-  padding: 1.75rem clamp(1rem, 2vw, 2rem);
-  text-align: start;
-  background: var(--ws-surface);
-  border-radius: var(--ws-radius-sm) var(--ws-radius-sm) 0 0;
-  border-bottom: 1px solid var(--ws-rule-tick);
-}
-.sample :where(h3) a:where(:hover) {
-  color: var(--ws-focus);
-}
-@media (width < 1100px) {
-  .component-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (width < 900px) {
   :root {
     --header: 52px;
-  }
-}
-@media (width < 720px) {
-  .component-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .section-title {
-    font-size: 1.1875rem;
-  }
-  .sample-display {
-    min-height: 11rem;
   }
 }
 @media (width < 640px) {
@@ -665,12 +616,6 @@
 .pager a:hover {
   color: var(--ws-focus);
 }
-@media (width >= 1320px) {
-  .page-main .component-grid:has(> :nth-child(4):last-child),
-  .page-main .component-grid:has(> :nth-child(8):last-child) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
 @media (width < 1200px) {
   .docs-grid {
     grid-template-columns: 200px minmax(0, 1fr);
@@ -744,7 +689,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sample,
   .topic > :is(h2, h3) svg {
     transition: none;
   }

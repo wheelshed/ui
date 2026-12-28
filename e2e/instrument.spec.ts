@@ -91,7 +91,7 @@ test.describe("pocket workbench", () => {
     await expect(page.getByRole("img", { name: /1.94 in/ })).toBeInViewport();
     await page.getByRole("switch", { name: "Dimensions" }).tap();
     await expect(page.locator(".wheel text")).toHaveCount(0);
-    await page.getByRole("button", { name: "Reset", exact: true }).tap();
+    await page.getByRole("button", { name: "Reset geometry" }).tap();
     await expect(page.locator(".wheel text")).toHaveText("48 mm");
     await expect(page.getByRole("link", { name: "Open workbench" })).toHaveAttribute(
       "href",

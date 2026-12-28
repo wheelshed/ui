@@ -16,6 +16,7 @@ import { Switch } from "@wheelshed/ui/switch";
 import { ArrowLeftRight, ArrowUpRight, Download, RotateCcw } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { CATALOG, partNumber } from "../docs/catalog";
+import { collectionHref } from "../docs/collection";
 import { benchHref } from "../docs/distribution";
 import { defaults, drawingQuery, parseDrawing, type Unit, unitNames, units } from "../docs/drawing";
 import type { Locale } from "../docs/i18n";
@@ -41,7 +42,13 @@ function Parts({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
   return (
     <div className="parts-list">
-      <h2 className="bench-caption">{zh ? "使用的组件" : "Built with"}</h2>
+      <div className="parts-heading">
+        <h2 className="bench-caption">{zh ? "使用的组件" : "Built with"}</h2>
+        <a href={collectionHref({ install: true, selected: parts.map((part) => part.slug) })}>
+          {zh ? `安装这 ${parts.length} 个` : `Install all ${parts.length}`}{" "}
+          <ArrowUpRight className="size-3.5" />
+        </a>
+      </div>
       <ul>
         {parts.map((part) => (
           <li key={part.slug}>
@@ -178,7 +185,12 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
       <div className="bench-control">
         <div className="bench-heading">
           <h2 className="bench-caption">{zh ? "几何参数" : "Geometry"}</h2>
-          <Button size="sm" variant="ghost" onClick={reset}>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={reset}
+            aria-label={expanded ? undefined : zh ? "重置几何参数" : "Reset geometry"}
+          >
             <RotateCcw className="size-3.5" />
             {zh ? "重置" : "Reset"}
           </Button>

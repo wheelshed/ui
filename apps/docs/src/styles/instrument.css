@@ -49,7 +49,7 @@
 }
 .hero-links svg,
 .section-heading svg,
-.parts-list svg,
+.parts-list :where([data-part]) svg,
 .plate-caption svg {
   transition: transform 150ms var(--ws-ease-out);
 }
@@ -59,7 +59,7 @@
   }
   .section-heading a:where(:hover) svg,
   .plate-caption a:where(:hover) svg,
-  .parts-list a:where(:hover) svg {
+  .parts-list a:where([data-part]:hover) svg {
     transform: translate(2px, -2px);
   }
 }
@@ -243,13 +243,24 @@
   min-width: 0;
 }
 .bench-heading,
-.parts-list h2 {
+.parts-heading {
   display: flex;
   min-height: var(--caption);
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   border-bottom: 1px solid var(--ws-rule-strong);
+}
+.parts-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.parts-heading a:where(:hover) {
+  text-decoration: underline;
 }
 .bench-caption {
   font: 700 1.3125rem / 1.25 var(--display);
@@ -348,7 +359,7 @@
   gap: 1rem;
   padding: 0 var(--inset) var(--inset);
 }
-.parts-list a {
+.parts-list :where([data-part]) {
   min-height: clamp(2.25rem, 3vw, 2.875rem);
   display: flex;
   align-items: center;
@@ -358,7 +369,7 @@
   font-size: 0.9375rem;
   font-weight: 500;
 }
-.parts-list svg {
+.parts-list :where([data-part]) svg {
   margin-inline-start: auto;
   width: 0.9375rem;
   height: 0.9375rem;
@@ -367,7 +378,7 @@
   font: 0.75rem / 1.1 var(--ws-font-mono);
   color: var(--ws-label);
 }
-.parts-list a:hover {
+.parts-list [data-part]:hover {
   color: var(--ws-focus);
 }
 .bench-panel:has([data-slot="number-field"]:is(:hover, :focus-within)) [data-part="number-field"],
@@ -427,7 +438,7 @@
     column-gap: 2rem;
     padding: 0 var(--inset) 0.75rem;
   }
-  .parts-list h2 {
+  .parts-heading {
     min-height: 2.5rem;
     font-size: 1rem;
     border: 0;
@@ -437,7 +448,7 @@
     column-gap: 1.25rem;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .parts-list a {
+  .parts-list :where([data-part]) {
     font-size: 0.875rem;
     gap: 0.4rem;
   }
@@ -648,17 +659,17 @@
     padding-block-end: 1rem;
     border-color: var(--ws-rule-strong);
   }
-  .parts-list h2 {
+  .parts-heading {
     min-height: 2.25rem;
   }
   .parts-list ul {
     column-gap: 0.875rem;
   }
-  .parts-list a {
+  .parts-list :where([data-part]) {
     font-size: 0.8125rem;
     min-height: 2.5rem;
   }
-  .parts-list svg {
+  .parts-list :where([data-part]) svg {
     height: 0.8125rem;
     width: 0.8125rem;
   }

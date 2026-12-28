@@ -8,7 +8,7 @@ import type { Locale } from "../docs/i18n";
 import type { InstallOptions } from "../docs/install";
 import { CodeBlock } from "./code-block";
 import { CopyButton } from "./copy";
-import { LiveExample } from "./gallery";
+import { LiveExample } from "./live-example";
 import { Hint } from "./navigation";
 import { PreviewRuler, usePreviewWidth } from "./preview-ruler";
 

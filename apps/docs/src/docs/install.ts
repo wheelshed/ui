@@ -29,6 +29,10 @@ export function useInstall() {
 
 export type InstallOptions = ReturnType<typeof useInstall>;
 
+export function addComponents(run: string, slugs: string[]) {
+  return `${run} shadcn@latest add ${slugs.map((id) => `${SITE}r/${id}.json`).join(" ")}`;
+}
+
 export function commands(
   source: string,
   options: Pick<InstallOptions, "add" | "run">,
@@ -42,6 +46,6 @@ export function commands(
     deps,
     icons,
     package: `${options.add} ${PACKAGE_SPEC}${icons ? " lucide-react" : ""}`,
-    cli: `${addIcons ? `${options.add} lucide-react\n` : ""}${options.run} shadcn@latest add ${deps.map((id) => `${SITE}r/${id}.json`).join(" ")}`,
+    cli: `${addIcons ? `${options.add} lucide-react\n` : ""}${addComponents(options.run, deps)}`,
   };
 }

@@ -21,10 +21,13 @@ export function normalizeAddress() {
 
 export const currentAddress = () => location.pathname + location.search;
 
-export function navigate(href: string) {
+export function navigate(href: string, { replace = false } = {}) {
   const url = new URL(href, location.origin);
   if (url.origin !== location.origin || !pageIndex.has(url.pathname)) return;
-  if (location.href !== url.href) history.pushState(null, "", url);
+  if (location.href !== url.href) {
+    if (replace) history.replaceState(history.state, "", url);
+    else history.pushState(null, "", url);
+  }
   window.dispatchEvent(new Event(change));
 }
 

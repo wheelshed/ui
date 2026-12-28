@@ -4,11 +4,11 @@ import { CATALOG } from "../docs/catalog";
 import { catalogHref } from "../docs/distribution";
 import type { Locale } from "../docs/i18n";
 import { guideHref } from "../docs/registry";
-import { ComponentGrid } from "./gallery";
+import { ComponentGrid } from "./component-grid";
 import { Instrument } from "./instrument";
 import { Footer } from "./navigation";
 
-const featured = ["combobox", "tabs", "dialog", "checkbox-group", "table", "form"].map(
+const featured = ["button", "toolbar", "combobox", "dialog"].map(
   (slug) => CATALOG.find((item) => item.slug === slug)!,
 );
 
@@ -53,7 +53,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <Instrument locale={locale} />
         <section className="home-index">
           <div className="section-heading">
-            <h2 className="section-title">{zh ? "组件选集" : "Selected components"}</h2>
+            <h2 className="section-title">{zh ? "组件目录" : "Component index"}</h2>
             <a href={catalogHref}>
               {zh ? `全部 ${CATALOG.length} 个组件` : `View all ${CATALOG.length}`}
               <ArrowUpRight className="size-4" />
