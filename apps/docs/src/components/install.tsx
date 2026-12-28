@@ -111,6 +111,12 @@ export function Install({
           />
         </Suspense>
       </TabsPanel>
+      <a
+        className="text-link mt-3 self-start text-[13px]"
+        href={`${guideHref("styling")}?section=ink`}
+      >
+        {zh ? "使用文档站配色" : "Use the docs color palette"}
+      </a>
     </Tabs>
   );
 }

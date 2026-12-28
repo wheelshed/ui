@@ -26,6 +26,8 @@ export function checkExampleProject(
   assert.equal(manifest.private, true);
   assert.equal(deps["@wheelshed/ui"], local ? undefined : PACKAGE_SPEC);
   assert.equal(get("src/example.tsx"), expected);
+  assert.equal(get("src/ink.css"), fs.readFileSync(path.join(docs, "src/styles/ink.css"), "utf8"));
+  assert.match(get("src/main.tsx"), /import "\.\/index\.css";\s+import "\.\/ink\.css";/);
   assert.match(get("src/index.css"), local ? /--ws-ink:/ : /@import "@wheelshed\/ui\/styles.css"/);
   assert.ok(get("index.html").includes(locale === "zh" ? 'lang="zh-CN"' : 'lang="en"'));
   assert.ok(get("index.html").includes('href="/favicon.svg"'));

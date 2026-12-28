@@ -4,6 +4,7 @@ import { lazy, type ReactNode, Suspense } from "react";
 import { CodeBlock } from "../components/code-block";
 import { DemoFrame } from "../components/demo-frame";
 import { Install } from "../components/install";
+import ink from "../styles/ink.css?raw";
 import { CATALOG } from "./catalog";
 import { benchHref, catalogHref, projectPath } from "./distribution";
 import { exampleCode } from "./examples";
@@ -271,6 +272,29 @@ export default function Page() {
               <a className="text-link" href={`${REPO}/blob/main/packages/ui/src/styles/tokens.css`}>
                 {zh ? "查看全部变量" : "View all tokens"}
               </a>
+            </>,
+          ),
+          topic(
+            "ink",
+            zh ? "文档站配色" : "Blue ink palette",
+            <>
+              <p>
+                {zh
+                  ? "组件库默认使用米白和石墨色。想和本站示例保持一致，请在组件样式之后加载 ink.css。下载的示例项目已包含这份文件。"
+                  : "The library ships with vellum and graphite colors. Load ink.css after the component styles to match this site. Downloaded examples already include the file."}
+              </p>
+              <Button
+                render={
+                  <a
+                    download="ink.css"
+                    href={`data:text/css;charset=utf-8,${encodeURIComponent(ink)}`}
+                  />
+                }
+              >
+                <FolderDown />
+                {zh ? "下载 ink.css" : "Download ink.css"}
+              </Button>
+              {code(ink, "ink.css", "css")}
             </>,
           ),
           topic(

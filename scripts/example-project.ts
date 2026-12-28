@@ -16,6 +16,7 @@ const bootstrap = `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import Example from "./example";
 import "./index.css";
+import "./ink.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -75,7 +76,7 @@ const components = {
   },
 };
 
-// ZIP creation is confined to the Vite server and build. Resolve versions from the workspace lock.
+// Build the base archives on the server. Resolve versions from the workspace lock.
 export function createProjectBuilder(root: string) {
   const read = (file: string) => fs.readFileSync(path.join(root, file), "utf8");
   const resolveVersion = (name: string) => {
@@ -99,6 +100,7 @@ export function createProjectBuilder(root: string) {
   ]);
   const license = read("LICENSE");
   const favicon = read("apps/docs/public/favicon.svg");
+  const palette = read("apps/docs/src/styles/ink.css");
   return (id: string, source: string, locale: Locale, local: boolean) => {
     const zh = locale === "zh";
     const name = `wheelshed-${id}`;
@@ -110,6 +112,7 @@ export function createProjectBuilder(root: string) {
       "public/favicon.svg": favicon,
       "src/example.tsx": exampleCode(source, local),
       "src/main.tsx": bootstrap,
+      "src/ink.css": palette,
       "tsconfig.json": json(tsconfig),
       "vite.config.ts": viteConfig,
       "index.html": `<!doctype html>
@@ -177,6 +180,9 @@ export function createProjectBuilder(root: string) {
         : zh
           ? "示例使用 `@wheelshed/ui` 整包，在 `src/index.css` 中加载样式。"
           : "This project uses the `@wheelshed/ui` package and loads its styles in `src/index.css`.",
+      zh
+        ? "示例用的是文档站的蓝墨配色。删除 `src/main.tsx` 里对 `./ink.css` 的导入即可恢复组件库默认配色。"
+        : "This example uses the documentation site's blue ink palette. Remove the `./ink.css` import in `src/main.tsx` to restore the default colors.",
       "[Wheel Shed UI](https://wheelshed.github.io/ui/) · [MIT](LICENSE)\n",
     ].join("\n\n");
 
