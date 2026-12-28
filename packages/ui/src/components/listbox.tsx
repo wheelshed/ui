@@ -44,8 +44,8 @@ export function ListboxItem({ className, children, ...props }: ListboxPrimitive.
     <ListboxPrimitive.Item
       data-slot="listbox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}

@@ -35,7 +35,7 @@ export function AlertDialogPopup({
         <AlertDialogPrimitive.Popup
           data-slot="alert-dialog-popup"
           className={cn(
-            "relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain origin-center rounded-ws-md border border-ws-rule bg-ws-surface-raised p-5 sm:p-6 text-ws-ink shadow-ws-popup outline-none",
+            "relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain origin-center rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-5 sm:p-6 text-ws-ink shadow-ws-popup outline-none",
             "transition-[scale,translate,opacity] duration-180 ease-[var(--ws-ease-out)]",
             "data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0",
             "data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0",
@@ -80,7 +80,10 @@ export function AlertDialogFooter({ className, ...props }: React.ComponentPropsW
   return (
     <div
       data-slot="alert-dialog-footer"
-      className={cn("mt-6 flex flex-wrap items-center justify-end gap-2", className)}
+      className={cn(
+        "mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-ws-rule pt-4",
+        className,
+      )}
       {...props}
     />
   );

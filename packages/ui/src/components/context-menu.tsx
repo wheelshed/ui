@@ -56,8 +56,8 @@ export function ContextMenuItem({ className, ...props }: ContextMenuPrimitive.It
     <ContextMenuPrimitive.Item
       data-slot="context-menu-item"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
@@ -74,8 +74,8 @@ export function ContextMenuCheckboxItem({
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface",
         className,
       )}
       {...props}
@@ -97,8 +97,8 @@ export function ContextMenuRadioItem({
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface",
         className,
       )}
       {...props}
@@ -120,8 +120,8 @@ export function ContextMenuSubmenuTrigger({
     <ContextMenuPrimitive.SubmenuTrigger
       data-slot="context-menu-submenu-trigger"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface",
+        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface",
         className,
       )}
       {...props}

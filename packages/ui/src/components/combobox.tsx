@@ -56,7 +56,7 @@ export function ComboboxTrigger({
       aria-label="Toggle options"
       data-slot="combobox-trigger"
       className={cn(
-        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
+        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-ws-sm text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
         className,
       )}
       {...props}
@@ -72,7 +72,7 @@ export function ComboboxClear({ className, children, ...props }: ComboboxPrimiti
       aria-label="Clear"
       data-slot="combobox-clear"
       className={cn(
-        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
+        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-ws-sm text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
         className,
       )}
       {...props}
@@ -101,7 +101,7 @@ export function ComboboxChip({ className, children, removeLabel, ...props }: Com
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "ws-focus inline-flex max-w-full h-6 items-center gap-1 rounded-[4px] bg-ws-surface ps-2 pe-1 text-[13px] text-ws-ink",
+        "ws-focus inline-flex max-w-full h-6 items-center gap-1 rounded-ws-sm bg-ws-surface ps-2 pe-1 text-[13px] text-ws-ink",
         className,
       )}
       {...props}
@@ -171,8 +171,8 @@ export function ComboboxItem({ className, children, ...props }: ComboboxPrimitiv
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}

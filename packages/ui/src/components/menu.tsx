@@ -67,8 +67,8 @@ export function MenuItem({ className, ...props }: MenuPrimitive.Item.Props) {
     <MenuPrimitive.Item
       data-slot="menu-item"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
@@ -81,8 +81,8 @@ export function MenuLinkItem({ className, ...props }: MenuPrimitive.LinkItem.Pro
     <MenuPrimitive.LinkItem
       data-slot="menu-link-item"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink no-underline select-none outline-none",
-        "data-[highlighted]:bg-ws-surface",
+        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink no-underline select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface",
         className,
       )}
       {...props}
@@ -99,8 +99,8 @@ export function MenuCheckboxItem({
     <MenuPrimitive.CheckboxItem
       data-slot="menu-checkbox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
@@ -118,8 +118,8 @@ export function MenuRadioItem({ className, children, ...props }: MenuPrimitive.R
     <MenuPrimitive.RadioItem
       data-slot="menu-radio-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
@@ -141,8 +141,8 @@ export function MenuSubmenuTrigger({
     <MenuPrimitive.SubmenuTrigger
       data-slot="menu-submenu-trigger"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[popup-open]:bg-ws-surface",
+        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[popup-open]:bg-ws-surface",
         className,
       )}
       {...props}

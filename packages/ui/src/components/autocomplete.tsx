@@ -49,7 +49,7 @@ export function AutocompleteClear({
       aria-label="Clear"
       data-slot="autocomplete-clear"
       className={cn(
-        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
+        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-ws-sm text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
         className,
       )}
       {...props}
@@ -113,8 +113,8 @@ export function AutocompleteItem({ className, ...props }: AutocompletePrimitive.
     <AutocompletePrimitive.Item
       data-slot="autocomplete-item"
       className={cn(
-        "flex cursor-pointer items-center min-h-8 rounded-[5px] px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "flex cursor-pointer items-center min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
