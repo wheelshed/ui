@@ -42,7 +42,7 @@ export function MeterTrack({ className, notches = 4, children, ...props }: Meter
   return (
     <MeterPrimitive.Track
       data-slot="meter-track"
-      className={cn("relative h-2 w-full overflow-hidden rounded-xs bg-ws-rule", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-[1px] bg-ws-rule", className)}
       {...props}
     >
       {children ?? <MeterIndicator />}
@@ -65,7 +65,7 @@ export function MeterIndicator({ className, ...props }: MeterPrimitive.Indicator
     <MeterPrimitive.Indicator
       data-slot="meter-indicator"
       className={cn(
-        "h-full bg-ws-accent transition-[width] duration-150 ease-[var(--ws-ease-out)]",
+        "h-full bg-ws-indicator transition-[width] duration-150 ease-[var(--ws-ease-out)]",
         className,
       )}
       {...props}

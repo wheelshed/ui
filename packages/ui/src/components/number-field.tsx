@@ -30,8 +30,8 @@ export function NumberFieldScrubArea({
       {...props}
     >
       {children}
-      <NumberFieldPrimitive.ScrubAreaCursor className="drop-shadow-xs">
-        <span className="inline-block h-3 w-0.5 rounded-full bg-ws-accent" />
+      <NumberFieldPrimitive.ScrubAreaCursor>
+        <span className="inline-block h-3 w-0.5 bg-ws-accent" />
       </NumberFieldPrimitive.ScrubAreaCursor>
     </NumberFieldPrimitive.ScrubArea>
   );
@@ -79,7 +79,7 @@ export function NumberFieldInput({ className, ...props }: NumberFieldPrimitive.I
     <NumberFieldPrimitive.Input
       data-slot="number-field-input"
       className={cn(
-        "w-20 min-w-0 flex-1 bg-transparent px-1.5 text-center text-base text-ws-ink tabular-nums outline-none sm:text-sm",
+        "w-20 min-w-0 flex-1 bg-transparent px-1.5 text-center font-ws-mono text-base text-ws-ink tabular-nums outline-none sm:text-sm",
         className,
       )}
       {...props}
