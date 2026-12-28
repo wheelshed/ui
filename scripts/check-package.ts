@@ -5,6 +5,7 @@ import path from "node:path";
 import ts from "typescript";
 import { BLOCKS, blockId, blockUsage } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
+import { PACKAGE_SPEC, RELEASE, REPO } from "../apps/docs/src/docs/distribution";
 import { reference } from "../apps/docs/src/docs/reference";
 import { EXAMPLES } from "../apps/docs/src/docs/registry";
 import { checkExampleProject } from "./check-example-project.ts";
@@ -24,6 +25,15 @@ const [pack] = JSON.parse(
   }),
 );
 const shipped = new Set<string>(pack.files.map(({ path }: { path: string }) => path));
+const tag = `v${pkg.version}`;
+assert.equal(RELEASE, `${REPO}/releases/tag/${tag}`);
+assert.equal(PACKAGE_SPEC, `${REPO}/releases/download/${tag}/${pack.filename}`);
+for (const file of ["README.md", "README.zh-CN.md", "packages/ui/README.md"]) {
+  assert.ok(
+    read(path.join(root, file)).includes(`npm install ${PACKAGE_SPEC}`),
+    `Stale package install command in ${file}`,
+  );
+}
 const check = (file: string) =>
   assert.ok(shipped.has(file.replace(/^\.\//, "")), `Missing package file: ${file}`);
 for (const target of Object.values<string | Record<string, string>>(pkg.exports)) {
