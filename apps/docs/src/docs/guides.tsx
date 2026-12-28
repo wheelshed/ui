@@ -293,6 +293,11 @@ export default function Page() {
                   </div>
                 ))}
               </div>
+              <p>
+                {zh
+                  ? "输入框聚焦时，边框使用 --ws-accent。滑轨填充用 --ws-indicator，与空白轨道拉开对比。键盘焦点轮廓和小字使用对比度更高的 --ws-focus。"
+                  : "Focused inputs use --ws-accent for the border. Slider fills use --ws-indicator so they stand out against the track. Keyboard outlines and small text use --ws-focus for higher contrast."}
+              </p>
             </>,
           ),
           topic(

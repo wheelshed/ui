@@ -4,7 +4,7 @@ import { Radio } from "@wheelshed/ui/radio";
 import { RadioGroup } from "@wheelshed/ui/radio-group";
 import { Slider, SliderControl, SliderLabel, SliderValue } from "@wheelshed/ui/slider";
 import { Moon, Pipette, RotateCcw, Sun } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import tokens from "../../../../packages/ui/src/styles/tokens.css?raw";
 import { absoluteHref } from "../docs/distribution";
 import type { Locale } from "../docs/i18n";
@@ -34,6 +34,7 @@ const swatches = [
 
 export default function ThemeEditor({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
+  const hexErrorId = useId();
   const [initial] = useState(() => parseTheme(location.search));
   const [accent, setAccent] = useState(initial.accent);
   const [hex, setHex] = useState(initial.accent);
@@ -83,7 +84,10 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
                   </Radio>
                 ))}
               </RadioGroup>
-              <div className="ws-control relative flex h-8 items-center gap-1 ps-2 pe-1.5">
+              <div
+                className="ws-control relative flex h-8 items-center gap-1 ps-2 pe-1.5"
+                data-invalid={invalid ? "" : undefined}
+              >
                 <label className="ws-focus-within relative flex size-6 cursor-pointer items-center justify-center text-ws-muted">
                   <Pipette size={15} />
                   <input
@@ -97,11 +101,12 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
                 <input
                   aria-label={zh ? "十六进制颜色" : "Hex color"}
                   aria-invalid={invalid}
+                  aria-describedby={invalid ? hexErrorId : undefined}
                   maxLength={7}
                   value={hex}
                   spellCheck={false}
                   autoComplete="off"
-                  className="ws-focus h-6 w-[8ch] font-ws-mono text-[13px]"
+                  className="h-6 w-[8ch] font-ws-mono text-base outline-none sm:text-[13px]"
                   onChange={(event) => {
                     const value = event.target.value;
                     setHex(value);
@@ -116,7 +121,7 @@ export default function ThemeEditor({ locale }: { locale: Locale }) {
               </div>
             </div>
             {invalid && (
-              <p className="mt-2 text-xs text-ws-danger">
+              <p id={hexErrorId} className="mt-2 text-xs text-ws-danger">
                 {zh ? "请输入六位十六进制颜色值。" : "Enter six hex digits."}
               </p>
             )}
