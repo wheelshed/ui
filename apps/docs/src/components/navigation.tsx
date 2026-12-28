@@ -72,9 +72,7 @@ function Logo() {
         />
         <path d="M27 31h10v10H27z" fill="var(--ws-accent)" />
       </svg>
-      <span>
-        Wheel Shed <span className="text-ws-label">UI</span>
-      </span>
+      <span>Wheel Shed UI</span>
     </a>
   );
 }

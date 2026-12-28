@@ -89,4 +89,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local development, the registry gener
 
 Thanks to [Base UI](https://github.com/mui/base-ui) for the interaction primitives. We studied [coss ui](https://github.com/cosscom/ui), [9ui](https://github.com/borabaloglu/9ui), [shadcn/ui](https://github.com/shadcn-ui/ui) and [Appica UI](https://github.com/appica-dev/appica-ui) while designing the documentation and source distribution.
 
-[MIT](LICENSE) · The documentation uses [Figtree](apps/docs/public/fonts/OFL.txt) under the SIL Open Font License.
+[MIT](LICENSE) · The documentation uses [Space Grotesk](apps/docs/public/fonts/OFL-Space-Grotesk.txt) and [IBM Plex Sans and Mono](apps/docs/public/fonts/OFL-IBM-Plex.txt) under the SIL Open Font License.
