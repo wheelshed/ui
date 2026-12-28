@@ -2,63 +2,10 @@ import { Button } from "@wheelshed/ui/button";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import type { Locale } from "../docs/i18n";
+import { bore as cutout, outline, pose, side, vertices } from "../docs/reuleaux";
 import { Hint } from "./navigation";
 
-// Three circular arcs, each centered at the opposite vertex of an equilateral triangle.
-// Keep the four tangent lines at ±100 as the wheel turns.
-const side = 200;
-const radius = side / Math.sqrt(3);
-const angles = [-90, 30, 150];
-const vertices = angles.map((angle) => {
-  const rad = (angle * Math.PI) / 180;
-  return [Math.cos(rad) * radius, Math.sin(rad) * radius] as const;
-});
-const outline =
-  "M" +
-  vertices[0]!.join(" ") +
-  [...vertices.slice(1), vertices[0]!].map(([x, y]) => `A200 200 0 0 1 ${x} ${y}`).join("");
-const cutout = "M-30 -30H30V30H-30Z";
-
-function extent(angle: number) {
-  return Math.max(
-    ...angles.map((vertex) => {
-      const radians = ((angle + vertex) * Math.PI) / 180;
-      // An arc attains its extreme between the vertices when its normal lies within ±30°.
-      const x = radius * Math.cos(radians);
-      return Math.abs(Math.sin(radians)) <= 0.5 && x < 0 ? x + side : x;
-    }),
-  );
-}
-
-function transform(angle: number) {
-  return (
-    "translate(" +
-    (side / 2 - extent(angle)) +
-    " " +
-    (side / 2 - extent(angle - 90)) +
-    ") rotate(" +
-    angle +
-    ")"
-  );
-}
-
-export function wheelFile(angle: number, mm: number) {
-  const dimension = `${Number(mm.toFixed(5))}mm`;
-  return (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="' +
-    dimension +
-    '" height="' +
-    dimension +
-    '">\n  <title>Reuleaux triangle, ' +
-    dimension +
-    '</title>\n  <path fill="#1b1b1a" fill-rule="evenodd" transform="' +
-    transform(angle) +
-    '" d="' +
-    outline +
-    cutout +
-    '"/>\n</svg>\n'
-  );
-}
+export { wheelFile } from "../docs/reuleaux";
 
 export function useRotation(initial: number | (() => number) = 18) {
   const [angle, setAngle] = useState(initial);
@@ -231,7 +178,7 @@ export function Wheel({
           />
         </g>
       )}
-      <g transform={`scale(${scale}) ${transform(angle)}`}>
+      <g transform={`scale(${scale}) ${pose(angle).transform}`}>
         <path
           d={outline + cutout}
           fillRule="evenodd"
@@ -251,7 +198,7 @@ export function Wheel({
             />
             <circle r={77} stroke="var(--ws-rule-strong)" strokeDasharray="3 4" />
             <path stroke="var(--ws-rule-strong)" d="M0 -106V106M-95 -55 95 55M95 -55-95 55" />
-            {vertices.map(([x, y]) => (
+            {vertices.map(({ x, y }) => (
               <circle
                 key={x}
                 cx={x}
