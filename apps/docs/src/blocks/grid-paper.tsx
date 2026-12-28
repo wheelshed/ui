@@ -63,10 +63,13 @@ export default function GridPaper({ zh = false } = {}) {
   }
 
   return (
-    <div className="@container w-full overflow-hidden rounded-ws-md border border-ws-rule bg-ws-surface-raised text-ws-ink">
+    <div
+      data-slot="grid-paper"
+      className="@container w-full overflow-hidden rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised text-ws-ink"
+    >
       <div className="grid @2xl:grid-cols-[1fr_19rem]">
         <div className="relative flex min-w-0 flex-col items-center justify-center gap-4 border-b border-ws-rule bg-ws-surface p-5 @2xl:border-e @2xl:border-b-0 @2xl:p-7">
-          <div className="flex h-48 w-full items-center justify-center @sm:h-64 @2xl:h-80 [&>svg]:w-auto [&>svg]:h-auto [&>svg]:max-h-full [&>svg]:max-w-full [&>svg]:shadow-md [&>svg]:ring-1 [&>svg]:ring-black/10 [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-width:0.5px] [&_path[stroke-linecap=round]]:[stroke-width:1px]">
+          <div className="flex h-48 w-full items-center justify-center @sm:h-64 @2xl:h-80 [&>svg]:w-auto [&>svg]:h-auto [&>svg]:max-h-full [&>svg]:max-w-full [&>svg]:shadow-ws-popup [&>svg]:ring-1 [&>svg]:ring-ws-rule-strong [&_rect]:fill-[#f7f5ef] [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-width:0.5px] [&_path[stroke-linecap=round]]:[stroke-width:1px]">
             <svg
               ref={paper}
               width={`${width}mm`}
@@ -80,7 +83,7 @@ export default function GridPaper({ zh = false } = {}) {
               <path
                 d={path}
                 fill="none"
-                stroke={dots ? "#3671a3" : "#70a3cf"}
+                stroke={dots ? "#3e5157" : "#849293"}
                 strokeWidth={dots ? 0.7 : 0.23}
                 strokeLinecap={dots ? "round" : "butt"}
               />

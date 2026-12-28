@@ -108,7 +108,7 @@ export default function FileTable({
       >
         <button
           type="button"
-          className="ws-focus inline-flex h-8 cursor-pointer items-center gap-1 rounded-sm hover:text-ws-ink"
+          className="ws-focus inline-flex h-8 cursor-pointer items-center gap-1 rounded-ws-sm hover:text-ws-ink"
           onClick={() => setSort({ key, asc: active ? !sort.asc : key === "name" })}
         >
           {label} <Icon size={13} />
@@ -119,7 +119,10 @@ export default function FileTable({
 
   return (
     <div className="@container w-full text-ws-ink">
-      <div className="overflow-hidden rounded-ws-md border border-ws-rule bg-ws-surface-raised">
+      <div
+        data-slot="file-table"
+        className="overflow-hidden rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised"
+      >
         <div className="flex flex-wrap items-center gap-2 border-b border-ws-rule p-3 @md:p-4">
           <div className="relative min-w-28 flex-1 @md:max-w-72">
             <Search
@@ -228,7 +231,7 @@ export default function FileTable({
                   <TableCell className="hidden font-ws-mono text-[13px] text-ws-muted @sm:table-cell">
                     {revision}
                   </TableCell>
-                  <TableCell className="text-end text-[13px] whitespace-nowrap tabular-nums">
+                  <TableCell className="text-end font-ws-mono text-[13px] whitespace-nowrap tabular-nums">
                     {formatSize(bytes)}
                   </TableCell>
                 </TableRow>

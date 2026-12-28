@@ -23,7 +23,7 @@ export default function Blocks({ block, locale }: { block: Block; locale: Locale
       <main className="site-wrap page-main block-page" id="main" tabIndex={-1}>
         <div className="flex flex-wrap items-center justify-between gap-5">
           <h1 className="page-heading">{title[locale]}</h1>
-          <nav className="flex gap-1" aria-label={zh ? "组合示例" : "Blocks"}>
+          <nav className="block-nav" aria-label={zh ? "组合示例" : "Blocks"}>
             {BLOCKS.map((item) => {
               const Icon = item.slug === "file-table" ? Files : Grid2X2;
               return (
@@ -31,7 +31,7 @@ export default function Blocks({ block, locale }: { block: Block; locale: Locale
                   key={item.slug}
                   href={blockHref(item.slug)}
                   aria-current={slug === item.slug ? "page" : undefined}
-                  className="ws-focus flex h-8 items-center gap-2 rounded-ws-sm px-3 text-sm font-medium text-ws-muted hover:text-ws-ink aria-[current=page]:bg-ws-surface aria-[current=page]:text-ws-ink"
+                  className="ws-focus flex h-9 items-center gap-2 px-3 text-sm font-medium text-ws-muted hover:text-ws-ink aria-[current=page]:text-ws-ink"
                 >
                   <Icon size={15} />
                   {item.title[locale]}
