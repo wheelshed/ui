@@ -1,7 +1,7 @@
 import { Button } from "@wheelshed/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
-import { CodeXml, Eye, FolderDown, RotateCcw } from "lucide-react";
-import { useState } from "react";
+import { CodeXml, Eye, FolderDown, RotateCcw, Ruler } from "lucide-react";
+import { type CSSProperties, useState } from "react";
 import { projectPath } from "../docs/distribution";
 import { exampleCode } from "../docs/examples";
 import type { Locale } from "../docs/i18n";
@@ -10,6 +10,7 @@ import { CodeBlock } from "./code-block";
 import { CopyButton } from "./copy";
 import { LiveExample } from "./gallery";
 import { Hint } from "./navigation";
+import { PreviewRuler, usePreviewWidth } from "./preview-ruler";
 
 export function DemoFrame({
   id,
@@ -24,7 +25,9 @@ export function DemoFrame({
 }) {
   const [revision, setRevision] = useState(0);
   const [showCode, setShowCode] = useState(false);
+  const size = usePreviewWidth(id);
   const zh = locale === "zh";
+  const measure = zh ? "调整预览宽度" : "Resize preview";
   const code = exampleCode(source, options.local);
   const download = zh ? "下载示例项目 (.zip)" : "Download example project (.zip)";
   const url = import.meta.env.BASE_URL + projectPath(id, locale, options.local);
@@ -51,6 +54,24 @@ export function DemoFrame({
           </TabsTab>
         </TabsList>
         <div className="flex items-center gap-1 text-ws-muted">
+          {!showCode && size.available && (
+            <Hint label={measure}>
+              <Button
+                ref={size.trigger}
+                aria-label={measure}
+                aria-pressed={size.active}
+                size={size.active ? "sm" : "icon-sm"}
+                variant="ghost"
+                className="aria-pressed:bg-ws-surface"
+                onClick={size.toggle}
+              >
+                <Ruler className="size-3.5" />
+                {size.active && (
+                  <span className="font-ws-mono text-xs tabular-nums">{size.value} px</span>
+                )}
+              </Button>
+            </Hint>
+          )}
           {showCode ? (
             <select
               className="h-7 rounded px-1 text-xs font-medium hover:text-ws-ink"
@@ -67,7 +88,10 @@ export function DemoFrame({
                 aria-label={reset}
                 size="icon-sm"
                 variant="ghost"
-                onClick={() => setRevision((r) => r + 1)}
+                onClick={() => {
+                  setRevision((r) => r + 1);
+                  size.setWidth(null);
+                }}
               >
                 <RotateCcw className="size-3.5" />
               </Button>
@@ -91,8 +115,18 @@ export function DemoFrame({
         </div>
       </div>
       <TabsPanel value="preview" keepMounted className="border-t border-ws-rule pt-0">
-        <div className="demo-preview">
-          <LiveExample key={revision} id={id} locale={locale} />
+        <div
+          ref={size.ref}
+          className="preview-viewport"
+          data-measuring={size.active || undefined}
+          style={
+            size.active ? ({ "--preview-width": `${size.value}px` } as CSSProperties) : undefined
+          }
+        >
+          {size.active && <PreviewRuler locale={locale} size={size} />}
+          <div key="stage" className="demo-preview">
+            <LiveExample key={revision} id={id} locale={locale} />
+          </div>
         </div>
       </TabsPanel>
       <TabsPanel value="code" className="min-w-0 overflow-hidden border-t border-ws-rule pt-0">

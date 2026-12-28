@@ -20,7 +20,7 @@ test("sorting, filtering and mixed selection determine what the file table expor
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("File table");
   const all = page.getByRole("checkbox", { name: "Select all visible files" });
   const rows = page.locator("tbody tr");
-  await page.getByRole("button", { name: "Size" }).click();
+  await page.getByRole("button", { name: "Size", exact: true }).click();
   await expect(page.getByRole("columnheader", { name: "Size" })).toHaveAttribute(
     "aria-sort",
     "descending",

@@ -976,3 +976,82 @@
     border-radius: 0 0 var(--ws-radius-md) var(--ws-radius-md);
   }
 }
+
+.preview-viewport {
+  border-radius: inherit;
+}
+.preview-viewport[data-measuring] {
+  position: relative;
+  background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ws-rule) 60%, transparent) 0 1px,
+      transparent 1px 8px
+    )
+    var(--ws-bg);
+}
+.preview-viewport[data-measuring] .demo-preview {
+  width: var(--preview-width);
+  padding-inline: min(5%, 1.75rem);
+  border-radius: 0;
+}
+.block-page .preview-viewport[data-measuring] .demo-preview {
+  padding: 0;
+}
+.preview-viewport[data-measuring]::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: calc(var(--preview-width) - 1px);
+  width: 1px;
+  pointer-events: none;
+  background: var(--ws-indicator);
+}
+.preview-ruler {
+  height: 32px;
+  position: relative;
+  overflow: hidden;
+  color: var(--ws-muted);
+  font: 11px / 1 var(--ws-font-mono);
+  user-select: none;
+}
+.preview-ruler span {
+  position: absolute;
+  top: 5px;
+}
+.preview-ruler::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: calc(var(--preview-width) - 11px);
+  width: 11px;
+  height: 20px;
+  background: var(--ws-indicator);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 55%);
+  pointer-events: none;
+}
+.preview-ruler:has(:focus-visible) {
+  outline: 2px solid var(--ws-focus);
+  outline-offset: -2px;
+}
+.preview-ruler input {
+  position: absolute;
+  inset-block: 0;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  cursor: ew-resize;
+  appearance: none;
+  opacity: 0;
+}
+/* Sixteen pixels of thumb travel are accounted for in the range's inline bounds. */
+.preview-ruler input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 32px;
+}
+.preview-ruler input::-moz-range-thumb {
+  border: 0;
+  width: 16px;
+  height: 32px;
+}
