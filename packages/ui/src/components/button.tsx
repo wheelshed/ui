@@ -10,7 +10,7 @@ import { Spinner } from "./spinner";
 const buttonVariants = cva(
   [
     "ws-focus relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-ws-sm border font-ws-sans text-sm font-medium leading-none select-none",
-    "transition-[scale,background-color,color,border-color,box-shadow] duration-150 ease-[var(--ws-ease-out)] motion-safe:active:scale-[0.98]",
+    "transition-[translate,background-color,color,border-color,box-shadow] duration-120 ease-[var(--ws-ease-out)] motion-safe:active:translate-y-px active:shadow-none",
     "data-disabled:pointer-events-none data-disabled:opacity-50 data-loading:opacity-85",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ],
@@ -18,16 +18,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-ws-rule-tick bg-ws-surface-raised text-ws-ink shadow-ws-control hover:bg-ws-surface data-popup-open:bg-ws-surface",
+          "border-ws-control-line bg-ws-surface-raised text-ws-ink shadow-ws-control hover:border-ws-ink hover:bg-ws-surface data-popup-open:border-ws-ink data-popup-open:bg-ws-surface",
         solid:
           "border-transparent bg-ws-ink text-ws-bg shadow-ws-control hover:bg-ws-ink/90 active:bg-ws-ink/85",
         ghost: "border-transparent text-ws-ink hover:bg-ws-surface data-popup-open:bg-ws-surface",
         danger:
-          "border-ws-danger/30 bg-ws-surface-raised text-ws-danger shadow-ws-control hover:bg-ws-danger-subtle",
+          "border-ws-danger/55 bg-ws-surface-raised text-ws-danger shadow-ws-control hover:bg-ws-danger-subtle",
         destructive:
-          "border-transparent bg-[#b02429] text-white shadow-ws-control hover:bg-[#971e23]",
-        secondary: "border-transparent bg-ws-surface text-ws-ink hover:bg-ws-rule",
-        link: "border-transparent text-ws-ink underline-offset-4 hover:underline",
+          "border-transparent bg-[#ac2335] text-[#f7f5ef] shadow-ws-control hover:bg-[#911d2a]",
+        secondary:
+          "border-transparent bg-ws-rule text-ws-ink hover:bg-ws-rule-tick data-popup-open:bg-ws-rule-tick",
+        link: "border-transparent text-ws-ink underline decoration-ws-control-line underline-offset-4 hover:decoration-current",
       },
       size: {
         sm: "h-7 gap-1.5 px-2.5 text-[13px]",

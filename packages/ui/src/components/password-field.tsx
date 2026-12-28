@@ -39,7 +39,7 @@ export function PasswordFieldToggle({
       aria-label="Show password"
       data-slot="password-field-toggle"
       className={cn(
-        "ws-focus inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[4px] text-ws-muted transition-colors hover:text-ws-ink focus-visible:-outline-offset-2 me-0.5",
+        "ws-focus inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-ws-sm text-ws-muted transition-colors hover:text-ws-ink focus-visible:-outline-offset-2 me-0.5",
         className,
       )}
       {...props}
