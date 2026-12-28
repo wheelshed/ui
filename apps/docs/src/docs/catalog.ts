@@ -407,3 +407,7 @@ export const CATALOG = [
     null,
   ),
 ];
+
+export function partNumber(slug: string) {
+  return String(CATALOG.findIndex((entry) => entry.slug === slug) + 1).padStart(2, "0");
+}

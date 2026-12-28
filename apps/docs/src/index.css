@@ -2,6 +2,7 @@
 @import "@wheelshed/ui/styles.css";
 
 @import "./styles/ink.css";
+@import "./styles/instrument.css";
 
 @font-face {
   font-family: "Space Grotesk";
@@ -259,94 +260,8 @@
 .text-link:hover {
   text-decoration-color: currentColor;
 }
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4.5rem);
-  padding-block: clamp(2.5rem, 3.8vw, 4rem);
-}
-.hero h1 {
-  font-weight: 695;
-  font-size: clamp(2.75rem, 4.7vw, 4.35rem);
-  letter-spacing: -0.052em;
-  line-height: 1.025;
-}
-:lang(zh) .hero h1 {
-  font-size: clamp(2.375rem, 4vw, 3.75rem);
-  line-height: 1.18;
-  letter-spacing: -0.037em;
-}
-.hero p {
-  font-size: clamp(1.0625rem, 1.36vw, 1.25rem);
-  line-height: 1.5;
-  max-width: 34rem;
-  letter-spacing: -0.012em;
-  color: var(--ws-muted);
-  margin-top: 1.35rem;
-  text-wrap: pretty;
-}
-:where(:lang(zh)) .hero p {
-  line-height: 1.75;
-  max-width: 32rem;
-}
 :lang(zh):is(.page-description, .block-page > p) {
   text-wrap: balance;
-}
-.specimen {
-  display: grid;
-  min-width: 0;
-}
-.drawing-field {
-  display: grid;
-  place-items: center;
-  position: relative;
-  border: 1px solid var(--ws-rule);
-  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.8px, transparent 1px);
-  background-size: var(--ws-grid-step) var(--ws-grid-step);
-  background-position: center;
-}
-.wheel {
-  width: 100%;
-  max-height: 580px;
-}
-.specimen .wheel {
-  max-width: 472px;
-}
-.drawing-tools {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 0.625rem;
-}
-.rotation-scale {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 4ch;
-  align-items: center;
-  gap: 0.75rem;
-  text-align: end;
-  font: 13px var(--ws-font-mono);
-}
-.angle-track {
-  height: 12px;
-  border-radius: 0;
-  background-color: transparent;
-  background-image:
-    repeating-linear-gradient(to right, var(--ws-control-line) 0 1px, transparent 1px 25%),
-    repeating-linear-gradient(
-      to right,
-      var(--ws-rule-strong) 0 1px,
-      transparent 1px calc(100% / 24)
-    ),
-    repeating-linear-gradient(to right, var(--ws-rule-tick) 0 1px, transparent 1px calc(100% / 72));
-  background-size:
-    100% 12px,
-    100% 8px,
-    100% 4px;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: 1px 0 var(--ws-control-line);
 }
 .section-title {
   font-size: 1.375rem;
@@ -397,24 +312,6 @@
   :root {
     --header: 52px;
   }
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding-block: 2.5rem 1.5rem;
-  }
-  .hero h1 {
-    font-size: clamp(2.625rem, 8vw, 4rem);
-  }
-  :lang(zh) .hero h1 {
-    font-size: clamp(1.875rem, 8vw, 3.25rem);
-  }
-  .specimen {
-    width: min(100%, 36rem);
-    margin-inline: auto;
-  }
-  .specimen .wheel {
-    max-width: 314px;
-  }
 }
 @media (width < 720px) {
   .component-grid {
@@ -445,44 +342,6 @@
     justify-content: center;
     background: transparent;
     color: var(--ws-ink);
-  }
-  .hero {
-    gap: 1.75rem;
-    padding-block: 2.25rem 1.25rem;
-  }
-  .drawing-tools {
-    gap: 0.75rem;
-    padding-top: 0.5rem;
-  }
-  .drawing-tools a {
-    padding-inline-start: 0.75rem;
-    font-size: 0.8125rem;
-  }
-  .rotation-scale {
-    gap: 0.5rem;
-  }
-  .angle-track {
-    background-size:
-      100% 12px,
-      100% 6px,
-      0 0;
-  }
-  .hero h1 {
-    font-size: clamp(1.875rem, 9.8vw, 3.125rem);
-  }
-  .hero p {
-    margin-top: 1rem;
-    font-size: 1rem;
-    line-height: 1.55;
-  }
-  .hero [data-slot="button"][role="link"] {
-    padding-inline: 0.75rem;
-    font-size: 0.875rem;
-  }
-}
-@media (width < 370px) {
-  .hero [data-slot="button"][role="link"] {
-    padding-inline: 0.5rem;
   }
 }
 
@@ -900,10 +759,6 @@
   .site-header .site-wrap {
     gap: 0.25rem;
   }
-  .hero h1,
-  :lang(zh) .hero h1 {
-    text-wrap: balance;
-  }
 }
 
 /* Let browser font preferences increase text without widening the page. */
@@ -1003,18 +858,11 @@
   background-color: var(--ws-surface-raised);
   box-shadow: inset 0 -2px var(--ws-accent);
 }
-.bench-panel {
-  border-radius: 0 var(--ws-radius-md) var(--ws-radius-md) 0;
-}
 @media (width < 640px) {
   .site-header [data-slot="button"],
-  .drawing-tools > [data-slot="button"],
   .example > div:first-child [data-slot="button"] {
     min-height: 36px;
     min-width: 36px;
-  }
-  .bench-panel {
-    border-radius: 0 0 var(--ws-radius-md) var(--ws-radius-md);
   }
 }
 
