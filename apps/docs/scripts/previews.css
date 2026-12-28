@@ -34,6 +34,7 @@ body {
   height: 42px;
 }
 #share .label > h1 {
+  font-family: var(--display);
   font-size: 76px;
   font-weight: 680;
   letter-spacing: -0.055em;
@@ -41,8 +42,8 @@ body {
   text-wrap: balance;
 }
 #share .label > .home-title {
-  font-size: 58px;
-  line-height: 1.04;
+  font-size: 78px;
+  line-height: 0.98;
 }
 #share .label > p {
   margin-top: 24px;
@@ -78,10 +79,20 @@ body {
   display: grid;
   place-items: center;
   margin: 38px;
-  background-image: radial-gradient(var(--ws-dot-grid) 1.25px, transparent 1.4px);
+  --mesh: color-mix(in srgb, var(--ws-control-line) 14%, transparent);
+  background-color: var(--blueprint);
+  background-image:
+    linear-gradient(to right, var(--mesh) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mesh) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: center;
-  border: 1px solid var(--ws-rule);
+  border: 1px solid var(--ws-rule-strong);
+  overflow: clip;
+}
+#share .sample-root > .wheel {
+  position: static;
+  height: auto;
+  aspect-ratio: 1;
 }
 #share .mark {
   position: absolute;

@@ -129,9 +129,11 @@ async function capture(page: Page, base: string, info: PageInfo) {
     {
       sample,
       home: info.href === homeHref,
-      title: info.href === homeHref ? "React components for building tools." : info.title.en,
+      title: info.href === homeHref ? "Tools for making tools." : info.title.en,
       description:
-        info.href === homeHref ? "Built with Base UI and Tailwind CSS." : info.description.en,
+        info.href === homeHref
+          ? "Open-source React components built with Base UI and Tailwind CSS."
+          : info.description.en,
       address: component
         ? `@wheelshed/ui/${slug}`
         : info.href === homeHref
