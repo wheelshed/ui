@@ -19,8 +19,12 @@ test("the ruler measures the live container and keeps the example state", async 
   await page.mouse.click(ruler.x + 385, ruler.y + 18);
   await expect(grip).toHaveValue("385");
   await expect(stage).toHaveCSS("width", "385px");
+  await page.mouse.down();
+  await page.mouse.move(ruler.x + 480, ruler.y + 18, { steps: 4 });
+  await page.mouse.up();
+  await expect(stage).toHaveCSS("width", "480px");
   await grip.press("ArrowLeft");
-  await expect(toggle).toContainText("384 px");
+  await expect(toggle).toContainText("479 px");
   await grip.press("Home");
   await expect(stage).toHaveCSS("width", "320px");
   await expect(revision).toBeHidden();
@@ -37,6 +41,24 @@ test("the ruler measures the live container and keeps the example state", async 
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await expect(grip).toHaveCount(0);
   await expect(search).toHaveValue("pdf");
+});
+
+test("the preview cursor and boundary stay visible in forced colors", async ({ page }) => {
+  await page.goto(blockHref("file-table"));
+  await page.getByRole("button", { name: "Resize preview" }).click();
+  const ruler = page.locator(".preview-ruler");
+  await ruler.getByRole("slider").press("Home");
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ forcedColors: "active", colorScheme });
+    await expect(ruler).toHaveCSS("outline-style", "solid");
+    const colors = await ruler.evaluate((node) => ({
+      face: getComputedStyle(node).backgroundColor,
+      cursor: getComputedStyle(node, "::after").backgroundColor,
+      boundary: getComputedStyle(node.parentElement!, "::after").backgroundColor,
+    }));
+    expect(colors.cursor).not.toBe(colors.face);
+    expect(colors.boundary).toBe(colors.cursor);
+  }
 });
 
 test("the ruler is optional on layouts and leaves small screens and single controls alone", async ({

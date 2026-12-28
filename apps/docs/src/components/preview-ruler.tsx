@@ -53,8 +53,10 @@ export function PreviewRuler({
   size: ReturnType<typeof usePreviewWidth>;
 }) {
   const { max, value } = size;
+  // Firefox keeps pointer focus on a range when the user switches to arrow keys.
+  const [keyboard, setKeyboard] = useState(false);
   return (
-    <div className="preview-ruler ws-ruler-x">
+    <div className="preview-ruler ws-ruler-x" data-keyboard={keyboard || undefined}>
       {Array.from({ length: Math.ceil((max - 30) / interval) }, (_, i) => (
         <span
           key={i}
@@ -75,8 +77,11 @@ export function PreviewRuler({
         value={value}
         style={{ left: minimum - 8, width: max - minimum + 16 }}
         onChange={(event) => size.setWidth(event.currentTarget.valueAsNumber)}
+        onPointerDown={() => setKeyboard(false)}
+        onBlur={() => setKeyboard(false)}
         onKeyDown={(event) => {
           if (event.key === "Escape") size.close();
+          else setKeyboard(true);
         }}
       />
     </div>

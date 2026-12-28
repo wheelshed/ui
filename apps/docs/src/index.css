@@ -1033,9 +1033,25 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 55%);
   pointer-events: none;
 }
-.preview-ruler:has(:focus-visible) {
+.preview-ruler:is([data-keyboard], :has(:focus-visible)) {
   outline: 2px solid var(--ws-focus);
-  outline-offset: -2px;
+  outline-offset: -3px;
+}
+@media (forced-colors: active) {
+  /* Background gradients are suppressed. Keep the cursor and a tick at each label. */
+  .preview-ruler::after,
+  .preview-viewport[data-measuring]::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .preview-ruler span::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: 15px;
+    height: 9px;
+    border-left: 1px solid CanvasText;
+  }
 }
 .preview-ruler input {
   position: absolute;
