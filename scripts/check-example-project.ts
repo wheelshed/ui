@@ -28,6 +28,8 @@ export function checkExampleProject(
   assert.equal(get("src/example.tsx"), expected);
   assert.match(get("src/index.css"), local ? /--ws-ink:/ : /@import "@wheelshed\/ui\/styles.css"/);
   assert.ok(get("index.html").includes(locale === "zh" ? 'lang="zh-CN"' : 'lang="en"'));
+  assert.ok(get("index.html").includes('href="/favicon.svg"'));
+  assert.match(get("public/favicon.svg"), /^<svg /);
   for (const file of ["LICENSE", "tsconfig.json", "src/main.tsx", "vite.config.ts", "README.md"])
     get(file);
   if (local) get("components.json");

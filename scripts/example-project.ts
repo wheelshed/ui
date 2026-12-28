@@ -98,6 +98,7 @@ export function createProjectBuilder(root: string) {
     "vite",
   ]);
   const license = read("LICENSE");
+  const favicon = read("apps/docs/public/favicon.svg");
   return (id: string, source: string, locale: Locale, local: boolean) => {
     const zh = locale === "zh";
     const name = `wheelshed-${id}`;
@@ -106,6 +107,7 @@ export function createProjectBuilder(root: string) {
     const files: Record<string, string> = {
       LICENSE: license,
       ".gitignore": "node_modules/\ndist/\n*.local\n",
+      "public/favicon.svg": favicon,
       "src/example.tsx": exampleCode(source, local),
       "src/main.tsx": bootstrap,
       "tsconfig.json": json(tsconfig),
@@ -115,6 +117,7 @@ export function createProjectBuilder(root: string) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>${id} · Wheel Shed UI</title>
   </head>
   <body class="ws-root">
