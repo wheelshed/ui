@@ -3,7 +3,7 @@
   "name": "grid-paper-zh",
   "type": "registry:block",
   "title": "制图纸",
-  "description": "设置方格、点阵或横线，下载可打印的 SVG。打印时将缩放比例设为 100%，保留实际的毫米间距。",
+  "description": "选择方格、点阵或横线，下载 SVG。按 100% 比例打印可保留实际的毫米间距。",
   "dependencies": [
     "lucide-react"
   ],

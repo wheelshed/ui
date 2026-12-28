@@ -6,7 +6,7 @@ export const BLOCKS = [
     title: { en: "File table", zh: "文件表格" },
     description: {
       en: "Filter project files and sort by name or size. Export selected rows to CSV, or leave them unchecked to export all visible files.",
-      zh: "按名称搜索、按格式筛选或按大小排序。勾选文件后导出选中的行，未勾选时导出所有可见文件。",
+      zh: "搜索、筛选文件，按大小排序。导出 CSV 时只含所选行，未勾选则导出全部可见行。",
     },
   },
   {
@@ -14,7 +14,7 @@ export const BLOCKS = [
     title: { en: "Grid paper", zh: "制图纸" },
     description: {
       en: "Create a printable sheet with a grid, dots or ruled lines. Print the SVG at 100% to preserve the spacing in millimeters.",
-      zh: "设置方格、点阵或横线，下载可打印的 SVG。打印时将缩放比例设为 100%，保留实际的毫米间距。",
+      zh: "选择方格、点阵或横线，下载 SVG。按 100% 比例打印可保留实际的毫米间距。",
     },
   },
 ] as const;

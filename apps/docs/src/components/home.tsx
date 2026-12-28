@@ -76,8 +76,8 @@ export default function Home({ locale }: { locale: Locale }) {
             <p>
               {zh ? (
                 <>
-                  {CATALOG.length} 个开源组件，基于 Base UI 和 Tailwind CSS
-                  构建。可以安装整包，也可以按需复制源码，直接在项目里改。
+                  {CATALOG.length} 个开源组件，基于 Base UI 和 Tailwind CSS。
+                  <span className="inline-block">可安装整包，或按需复制源码到项目中。</span>
                 </>
               ) : (
                 <>

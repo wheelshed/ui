@@ -3,7 +3,7 @@
   "name": "file-table-zh",
   "type": "registry:block",
   "title": "文件表格",
-  "description": "按名称搜索、按格式筛选或按大小排序。勾选文件后导出选中的行，未勾选时导出所有可见文件。",
+  "description": "搜索、筛选文件，按大小排序。导出 CSV 时只含所选行，未勾选则导出全部可见行。",
   "dependencies": [
     "lucide-react"
   ],

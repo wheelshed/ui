@@ -252,6 +252,9 @@
   line-height: 1.75;
   max-width: 32rem;
 }
+:lang(zh):is(.page-description, .block-page > p) {
+  text-wrap: balance;
+}
 .specimen {
   display: grid;
   min-width: 0;
