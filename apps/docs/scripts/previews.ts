@@ -179,6 +179,7 @@ try {
   const base = server.resolvedUrls?.local[0];
   if (!base) throw new Error("Could not start the preview server");
   const browser = await chromium.launch({
+    args: ["--mute-audio"],
     channel: existsSync("/Applications/Google Chrome.app") ? "chrome" : undefined,
   });
   try {
@@ -192,6 +193,9 @@ try {
         reducedMotion: "reduce",
       });
       page.setDefaultTimeout(8500);
+      await page.addInitScript(() => {
+        if ("speechSynthesis" in window) speechSynthesis.speak = () => {};
+      });
       for (let info = pending.shift(); info; info = pending.shift()) {
         try {
           await capture(page, base, info);

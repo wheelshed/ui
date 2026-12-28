@@ -13,6 +13,7 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL,
+    launchOptions: { args: ["--mute-audio"] },
     channel: localChrome ? "chrome" : undefined,
     locale: "en",
     colorScheme: "light",
