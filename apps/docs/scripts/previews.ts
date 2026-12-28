@@ -71,7 +71,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({ content: styles });
   await page.evaluate(
-    ({ sample, title, description, address, width, scale, overlay, trigger }) => {
+    ({ sample, title, description, address, width, scale, overlay, trigger, home }) => {
       const source = document.querySelector(sample)!;
       const art = document.createElement("div");
       art.id = "share";
@@ -87,10 +87,14 @@ async function capture(page: Page, base: string, info: PageInfo) {
       const left = make(art, "div", "label");
       left.append(document.querySelector(".site-header .brand")!.cloneNode(true));
       const heading = make(left, "h1", "", title);
+      if (home) heading.className = "home-title";
       const caption = make(left, "p", "", description);
       make(left, "div", "address", address);
       const board = make(art, "div", "board");
-      for (let i = 0; i < 4; i++) make(board, "i", "mark");
+      // The wheel already has registration marks inside the drawing.
+      if (!(source instanceof SVGElement)) {
+        for (let i = 0; i < 4; i++) make(board, "i", "mark");
+      }
       const center = make(board, "div", "sample-root");
       center.style.width = `${width}px`;
       if (overlay || source instanceof SVGElement) center.append(source.cloneNode(true));
@@ -101,7 +105,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
       }
       document.body.append(art);
       for (
-        let size = 75;
+        let size = Number.parseFloat(getComputedStyle(heading).fontSize) - 1;
         size >= 44 &&
         (heading.scrollWidth > heading.clientWidth ||
           heading.offsetHeight + caption.offsetHeight > 318);
@@ -124,6 +128,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
     },
     {
       sample,
+      home: info.href === homeHref,
       title: info.href === homeHref ? "React components for building tools." : info.title.en,
       description:
         info.href === homeHref ? "Built with Base UI and Tailwind CSS." : info.description.en,

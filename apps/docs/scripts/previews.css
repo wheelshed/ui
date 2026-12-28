@@ -40,6 +40,10 @@ body {
   line-height: 1.01;
   text-wrap: balance;
 }
+#share .label > .home-title {
+  font-size: 58px;
+  line-height: 1.04;
+}
 #share .label > p {
   margin-top: 24px;
   max-width: 470px;
