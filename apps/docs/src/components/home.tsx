@@ -21,9 +21,9 @@ export default function Home({ locale }: { locale: Locale }) {
           <h1>
             {zh ? (
               <>
-                造工具的
+                为工具而造的
                 <br />
-                工具箱。
+                React 组件。
               </>
             ) : (
               <>
@@ -36,8 +36,8 @@ export default function Home({ locale }: { locale: Locale }) {
           <div className="hero-intro">
             <p>
               {zh
-                ? `${CATALOG.length} 个开源 React 组件，基于 Base UI 和 Tailwind CSS。试用后，可按需复制源码或安装整包。`
-                : `${CATALOG.length} open-source React components built on Base UI and Tailwind CSS. Try them here, then copy the source or install the package.`}
+                ? `${CATALOG.length} 个开源组件，基于 Base UI 和 Tailwind CSS。按需复制源码，或安装整包。`
+                : `${CATALOG.length} open-source React components built with Base UI and Tailwind CSS. Copy the source or install the package.`}
             </p>
             <div className="hero-links">
               <Button size="lg" variant="solid" render={<a href={catalogHref} />}>

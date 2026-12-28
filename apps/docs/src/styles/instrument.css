@@ -1,12 +1,12 @@
 .hero,
 .sheet-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(21rem, 34%);
+  grid-template-columns: minmax(0, 1fr) minmax(21rem, 39%);
   gap: 2rem;
   align-items: end;
 }
 .hero {
-  padding: clamp(1.65rem, 2.5vw, 2.65rem) 0 clamp(1.8rem, 2.75vw, 3rem);
+  padding: clamp(1.5rem, 2.2vw, 2.25rem) 0 clamp(1.75rem, 2.5vw, 2.65rem);
 }
 .hero h1 {
   margin-inline-start: -0.055em;
@@ -23,7 +23,7 @@
   line-height: 1.48;
   letter-spacing: -0.012em;
   text-wrap: pretty;
-  max-width: 26em;
+  max-width: 24em;
 }
 .hero-intro:where(:lang(zh)) p {
   line-height: 1.65;
@@ -103,11 +103,11 @@
 .bench-panel {
   --inset: clamp(1rem, 1.55vw, 1.5rem);
   --caption: 3.3rem;
-  --board: clamp(25rem, 30vw, 29rem);
+  --board: clamp(24rem, 28vw, 27rem);
   min-width: 0;
   display: grid;
   grid-template-areas: "controls drawing output";
-  grid-template-columns: minmax(17.5rem, 23%) minmax(0, 1fr) minmax(14rem, 20%);
+  grid-template-columns: minmax(17.5rem, 23%) minmax(0, 1fr) minmax(16rem, 21%);
   border-block: 2px solid var(--keyline);
   border-inline: 1px solid var(--keyline);
 }
@@ -119,18 +119,46 @@
   grid-area: drawing;
   min-width: 0;
   background: var(--blueprint);
-  color: #f5f9ff;
+  border-inline: 1px solid var(--keyline);
 }
 .plate-ruler {
-  --ws-ruler-size: 16px;
-  --ws-grid-step: 24px;
-  --ws-control-line: #8eafde;
-  --ws-rule-strong: #6c94cf;
-  --ws-rule-tick: #4977bb;
+  --ws-ruler-size: 1.5rem;
+  --ws-control-line: light-dark(#446aa7, #819fc8);
+  --ws-rule-strong: light-dark(#7593bc, #5c80a8);
+  --ws-rule-tick: light-dark(#9fb4d2, #48678d);
   --ws-surface: var(--blueprint);
+  --minor: light-dark(#2866b617, #6aa1ee1c);
+  --major: light-dark(#2866b611, #6aa1ee12);
   display: grid;
   background: var(--blueprint);
   border: none;
+}
+.plate-numbers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  font: 0.625rem / 1 var(--ws-font-mono);
+  color: var(--ws-muted);
+}
+.plate-numbers span {
+  position: absolute;
+}
+.plate-numbers > span {
+  top: calc(-1 * var(--ws-ruler-size));
+  left: calc(-1 * var(--ws-ruler-size));
+  width: var(--ws-ruler-size);
+  text-align: center;
+  line-height: var(--ws-ruler-size);
+}
+.along-x span {
+  left: calc(var(--pos) + 3px);
+  top: calc(3px - var(--ws-ruler-size));
+}
+.along-y span {
+  top: calc(var(--pos) + 3px);
+  left: calc(3px - var(--ws-ruler-size));
+  writing-mode: vertical-lr;
 }
 .plate-ruler > div:last-child {
   display: grid;
@@ -140,12 +168,12 @@
   display: grid;
   min-height: calc(var(--board) - var(--ws-ruler-size));
   background-color: var(--blueprint);
-  color: #f4f9ff;
+  color: var(--ws-ink);
   background-image:
-    linear-gradient(to right, #94c1ff1a 1px, transparent 1px),
-    linear-gradient(to bottom, #94c1ff1a 1px, transparent 1px),
-    linear-gradient(to right, #94c1ff12 1px, transparent 1px),
-    linear-gradient(to bottom, #94c1ff12 1px, transparent 1px);
+    linear-gradient(to right, var(--minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--major) 1px, transparent 1px);
   background-size:
     var(--ws-grid-step) var(--ws-grid-step),
     var(--ws-grid-step) var(--ws-grid-step),
@@ -160,6 +188,11 @@
   height: 100%;
   overflow: visible;
   color: inherit;
+}
+.plate-caption > *,
+.turn-hint {
+  background: var(--blueprint);
+  box-shadow: 0 0 0 3px var(--blueprint);
 }
 .wheel-handle {
   touch-action: none;
@@ -190,14 +223,15 @@
   min-height: 2.125rem;
   gap: 0.375rem;
   pointer-events: auto;
-  outline-color: white;
+  outline-color: var(--ws-focus);
 }
 .plate-caption a:where(:hover) {
   text-decoration: underline;
 }
 .turn-hint {
   bottom: 1.125rem;
-  color: #c6dcff;
+  color: var(--ws-muted);
+  width: fit-content;
 }
 .bench-control {
   grid-area: controls;
@@ -364,12 +398,9 @@
   box-shadow: none;
 }
 .drawing-export button:first-of-type {
-  flex-grow: 8;
+  flex-grow: 2;
+  padding-inline: 0.625rem;
   font-weight: 600;
-}
-.drawing-export .copy-drawing {
-  min-width: 2.5rem;
-  border-color: var(--ws-rule-strong);
 }
 .bench-panel[data-expanded] .drawing-export button:first-of-type {
   width: 100%;
@@ -470,17 +501,17 @@
 @media (width < 48rem) {
   .hero,
   .sheet-heading {
-    gap: 1rem;
+    gap: 0.75rem;
     grid-template-columns: minmax(0, 1fr);
     justify-content: start;
-    padding-block: 1.375rem;
+    padding-block: 1.125rem;
   }
   .hero h1 {
     font-size: clamp(2.75rem, 13vw, 4.25rem);
     line-height: 0.98;
   }
   .hero:lang(zh) h1 {
-    font-size: clamp(2.25rem, 10.75vw, 3.75rem);
+    font-size: clamp(2.125rem, 10.3vw, 3.5rem);
     line-height: 1.075;
   }
   .hero-intro p {
@@ -512,9 +543,12 @@
   .bench-panel[data-expanded] {
     --board: clamp(18rem, 85vw, 26rem);
   }
+  .paper {
+    border-inline: 0;
+    border-block-end: 1px solid var(--keyline);
+  }
   .plate-ruler {
-    --ws-ruler-size: 12px;
-    --ws-grid-step: 18px;
+    --ws-ruler-size: 1.375rem;
   }
   .turn-hint {
     bottom: 0.5rem;
@@ -685,6 +719,21 @@
   }
   .bench-width [data-slot="select-trigger"] {
     padding-inline: 0.375rem;
+  }
+  .bench-heading {
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+  .bench-heading button {
+    margin: 0;
+    padding-inline: 0.2rem;
+  }
+  .bench-width {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) 4.625rem;
+  }
+  .bench-panel .rotation-scale {
+    grid-column: 1;
   }
   .parts-list .part-number {
     display: none;

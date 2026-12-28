@@ -1,6 +1,16 @@
 import { Button } from "@wheelshed/ui/button";
-import { Pause, Play } from "lucide-react";
-import { type PointerEvent, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { DraftingCanvas } from "@wheelshed/ui/drafting-canvas";
+import { RulerFrame } from "@wheelshed/ui/ruler-frame";
+import { ArrowUpRight, Pause, Play, RotateCw } from "lucide-react";
+import {
+  type CSSProperties,
+  type PointerEvent,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { defaults, type Unit, units } from "../docs/drawing";
 import type { Locale } from "../docs/i18n";
 import { bore, outline, polygon, pose, side, vertices } from "../docs/reuleaux";
 import { Hint } from "./navigation";
@@ -160,6 +170,37 @@ function Dimensions({ half, dimension, font }: { half: number; dimension: string
   );
 }
 
+function Graduations({
+  step,
+  unit,
+  width,
+  height,
+}: {
+  step: number;
+  unit: Unit;
+  width: number;
+  height: number;
+}) {
+  const interval = step * 4;
+  const labels = (length: number) =>
+    Array.from({ length: Math.max(0, Math.floor((length - 20) / interval)) }, (_, n) => {
+      const position = (n + 1) * interval;
+      const reading = unit === "in" ? n + 1 : Number((((n + 1) * 16) / units[unit]).toFixed(1));
+      return (
+        <span key={reading} style={{ "--pos": `${position}px` } as CSSProperties}>
+          {reading}
+        </span>
+      );
+    });
+  return (
+    <div className="plate-numbers" aria-hidden="true">
+      <span>{unit}</span>
+      <div className="along-x">{labels(width)}</div>
+      <div className="along-y">{labels(height)}</div>
+    </div>
+  );
+}
+
 export function Wheel({
   angle,
   dimension,
@@ -169,6 +210,8 @@ export function Wheel({
   locale,
   rotate,
   id,
+  href,
+  unit,
 }: {
   id: string;
   angle: number;
@@ -178,17 +221,24 @@ export function Wheel({
   scale: number;
   locale: Locale;
   rotate: (n: number) => void;
+  href?: string;
+  unit: Unit;
 }) {
-  const hatch = useId();
+  const zh = locale === "zh";
   const svg = useRef<SVGSVGElement>(null);
-  const [pixels, setPixels] = useState(320);
+  const [size, setSize] = useState({ width: 320, height: 320, span: 320 });
   useLayoutEffect(() => {
     const target = svg.current;
     if (!target) return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      const { width, height } = entry.contentRect;
-      if (width && height) setPixels(Math.min(width, height));
+    const observer = new ResizeObserver(() => {
+      const rect = target.getBoundingClientRect();
+      const paper = target.parentElement;
+      if (!paper || !rect.width || !rect.height) return;
+      setSize({
+        width: paper.clientWidth,
+        height: paper.clientHeight,
+        span: Math.min(rect.width, rect.height),
+      });
     });
     observer.observe(target);
     return () => observer.disconnect();
@@ -198,92 +248,118 @@ export function Wheel({
   const half = (side / 2) * scale;
   // Keep the same scale while editing, zooming out only at the upper limit.
   const extent = Math.max(151, half + 43);
-  const pxPerUnit = pixels / (extent * 2);
+  const pxPerUnit = size.span / (extent * 2);
   const font = Math.min(15, Math.max(12, 12 * pxPerUnit)) / pxPerUnit;
-  useLayoutEffect(() => {
-    // Four minor ruler ticks per square. Each minor tick spans one exported millimetre.
-    const frame = svg.current?.closest<HTMLElement>('[data-slot="ruler-frame"]');
-    frame?.style.setProperty("--ws-grid-step", `${(pxPerUnit * side) / 12}px`);
-  }, [pxPerUnit]);
-
+  // Four minor ruler ticks per square. A tick is a millimetre or 1/16 of an inch.
+  const mmPerMark = unit === "in" ? units.in / 16 : 1;
+  const step = ((pxPerUnit * side) / defaults.mm) * mmPerMark * 4;
   return (
-    <svg
-      id={id}
-      ref={svg}
-      className="wheel"
-      viewBox={`${-extent} ${-extent} ${extent * 2} ${extent * 2}`}
-      fill="none"
-      aria-label={
-        locale === "zh"
-          ? `等宽 ${dimension} 的勒洛三角形，旋转 ${Math.round(angle)}°`
-          : `Reuleaux triangle with a constant width of ${dimension}, rotated ${Math.round(angle)}°`
-      }
-      role="img"
-    >
-      <defs>
-        <pattern
-          id={hatch}
-          width="4.5"
-          height="4.5"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(38)"
-        >
-          <path d="M0 0v5" stroke="#124488" strokeWidth="1.1" />
-        </pattern>
-      </defs>
-      {construction && (
-        <g stroke="currentColor" strokeWidth=".7" strokeOpacity=".52">
-          <path d="M-750 0H750M0 -250V250" strokeDasharray="12 4 1.5 4" />
-          <circle r={half} strokeDasharray="3 3" />
-        </g>
-      )}
-      {bounds && <Dimensions half={half} dimension={dimension} font={font} />}
-      <g transform={`scale(${scale}) ${transform}`}>
-        <path
-          d={outline + bore}
-          fillRule="evenodd"
-          fill="#eff7ff"
-          stroke="#fff"
-          strokeWidth="1.75"
-        />
-        {construction && (
-          <g stroke="#103e83" strokeWidth="1">
-            <path d={outline} fill={`url(#${hatch})`} stroke="none" />
-            <polygon points={polygon} fill="#d9e9fc" strokeDasharray="4 3" />
-            <circle r={side / (2 * Math.sqrt(3))} strokeOpacity=".55" strokeDasharray="2 2" />
-            {[0, 120, 240].map((a) => (
-              <path
-                key={a}
-                transform={`rotate(${a})`}
-                d="M0 -113V81"
-                strokeWidth=".65"
-                strokeOpacity=".78"
-              />
-            ))}
-            {vertices.map(({ x, y }) => (
-              <circle key={x} cx={x} cy={y} r="3.65" fill="#fff" strokeWidth="1.65" />
-            ))}
-            <path d={bore} fill="var(--blueprint)" stroke="#fff" strokeWidth="1.6" />
-            <rect x="-23" y="-23" width="46" height="46" fill="var(--trace)" stroke="none" />
-            <path d="M-10 0H10M0 -10V10" stroke="#fff" strokeWidth="1.45" />
-          </g>
-        )}
-      </g>
-      {bounds &&
-        contacts.map(({ x, y }, i) => (
-          <g
-            key={["top", "right", "bottom", "left"][i]}
-            transform={`translate(${x * scale} ${y * scale}) rotate(${90 * i})`}
+    <div className="paper">
+      <RulerFrame
+        originPip={false}
+        className="plate-ruler"
+        style={{ "--ws-grid-step": `${step}px` } as CSSProperties}
+      >
+        <DraftingCanvas dots={false} className="drawing-field">
+          <Graduations width={size.width} height={size.height} step={step} unit={unit} />
+          <div className="plate-caption">
+            <span>{zh ? "勒洛三角形" : "Reuleaux triangle"}</span>
+            {href && (
+              <a href={href}>
+                {zh ? "打开工作台" : "Open workbench"} <ArrowUpRight className="size-4" />
+              </a>
+            )}
+          </div>
+          <svg
+            id={id}
+            ref={svg}
+            className="wheel"
+            viewBox={`${-extent} ${-extent} ${extent * 2} ${extent * 2}`}
+            fill="none"
+            aria-label={
+              locale === "zh"
+                ? `等宽 ${dimension} 的勒洛三角形，旋转 ${Math.round(angle)}°`
+                : `Reuleaux triangle with a constant width of ${dimension}, rotated ${Math.round(angle)}°`
+            }
+            role="img"
           >
-            <path
-              d="M0 -2 L-4.5 -10 H4.5 Z"
-              fill="var(--trace)"
-              stroke="var(--blueprint)"
-              strokeWidth=".65"
+            {construction && (
+              <g stroke="currentColor" strokeWidth=".6" strokeOpacity=".45">
+                <path d="M-750 0H750M0 -250V250" strokeDasharray="12 4 1.5 4" />
+                <circle r={half} strokeDasharray="3 3" />
+              </g>
+            )}
+            {bounds && <Dimensions half={half} dimension={dimension} font={font} />}
+            <g transform={`scale(${scale}) ${transform}`}>
+              <path
+                d={outline + bore}
+                fillRule="evenodd"
+                fill={construction ? "var(--metal)" : "var(--arc)"}
+                fillOpacity={construction ? ".48" : "1"}
+                stroke="var(--arc)"
+                strokeWidth="2.2"
+              />
+              {construction && (
+                <g stroke="var(--arc)" strokeWidth="1">
+                  <polygon
+                    points={polygon}
+                    fill="var(--metal)"
+                    fillOpacity=".36"
+                    strokeDasharray="4 3"
+                  />
+                  <circle r={side / (2 * Math.sqrt(3))} strokeOpacity=".55" strokeDasharray="2 2" />
+                  {[0, 120, 240].map((a) => (
+                    <path
+                      key={a}
+                      transform={`rotate(${a})`}
+                      d="M0 -113V81"
+                      strokeWidth=".65"
+                      strokeOpacity=".78"
+                    />
+                  ))}
+                  {vertices.map(({ x, y }) => (
+                    <circle
+                      key={x}
+                      cx={x}
+                      cy={y}
+                      r="3.65"
+                      fill="var(--blueprint)"
+                      strokeWidth="1.65"
+                    />
+                  ))}
+                  <path d={bore} fill="var(--blueprint)" stroke="var(--arc)" strokeWidth="1.8" />
+                  <rect x="-13" y="-13" width="26" height="26" fill="var(--trace)" stroke="none" />
+                  <path d="M-6 0H6M0 -6V6" stroke="#fff" strokeWidth="1.45" />
+                </g>
+              )}
+            </g>
+            {bounds &&
+              contacts.map(({ x, y }, i) => (
+                <g
+                  key={["top", "right", "bottom", "left"][i]}
+                  transform={`translate(${x * scale} ${y * scale}) rotate(${90 * i})`}
+                >
+                  <path
+                    d="M0 -2 L-4.5 -10 H4.5 Z"
+                    fill="var(--trace)"
+                    stroke="var(--blueprint)"
+                    strokeWidth=".65"
+                  />
+                </g>
+              ))}
+            <circle
+              className="wheel-handle"
+              r={Math.max(half * 1.1, 46)}
+              fill="transparent"
+              {...turn}
             />
-          </g>
-        ))}
-      <circle className="wheel-handle" r={Math.max(half * 1.1, 46)} fill="transparent" {...turn} />
-    </svg>
+          </svg>
+          <div className="turn-hint">
+            <RotateCw aria-hidden="true" className="size-4" />
+            {zh ? "拖动图形旋转" : "Drag to rotate"}
+          </div>
+        </DraftingCanvas>
+      </RulerFrame>
+    </div>
   );
 }

@@ -1,8 +1,8 @@
 import { Button } from "@wheelshed/ui/button";
-import { DraftingCanvas } from "@wheelshed/ui/drafting-canvas";
+
 import { Field, FieldLabel } from "@wheelshed/ui/field";
 import { NumberField, NumberFieldGroup, NumberFieldScrubArea } from "@wheelshed/ui/number-field";
-import { RulerFrame } from "@wheelshed/ui/ruler-frame";
+
 import {
   Select,
   SelectItem,
@@ -13,7 +13,7 @@ import {
 } from "@wheelshed/ui/select";
 import { Slider, SliderControl, SliderLabel, SliderValue } from "@wheelshed/ui/slider";
 import { Switch } from "@wheelshed/ui/switch";
-import { ArrowLeftRight, ArrowUpRight, Download, RotateCcw, RotateCw } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, Download, RotateCcw } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { CATALOG, partNumber } from "../docs/catalog";
 import { benchHref } from "../docs/distribution";
@@ -163,34 +163,18 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
       data-expanded={expanded || undefined}
       aria-label={zh ? "等宽曲线工作台" : "Constant-width workbench"}
     >
-      <div className="paper">
-        <RulerFrame originPip={false} className="plate-ruler">
-          <DraftingCanvas dots={false} className="drawing-field">
-            <div className="plate-caption">
-              <span>{zh ? "勒洛三角形" : "Reuleaux triangle"}</span>
-              {!expanded && (
-                <a href={href}>
-                  {zh ? "打开工作台" : "Open workbench"} <ArrowUpRight className="size-4" />
-                </a>
-              )}
-            </div>
-            <Wheel
-              id={id}
-              angle={wheel.angle}
-              scale={mm / 48}
-              construction={construction}
-              bounds={bounds}
-              dimension={dimension}
-              locale={locale}
-              rotate={wheel.rotate}
-            />
-            <div className="turn-hint">
-              <RotateCw aria-hidden="true" className="size-4" />
-              {zh ? "拖动图形旋转" : "Drag to rotate"}
-            </div>
-          </DraftingCanvas>
-        </RulerFrame>
-      </div>
+      <Wheel
+        id={id}
+        angle={wheel.angle}
+        scale={mm / defaults.mm}
+        construction={construction}
+        bounds={bounds}
+        dimension={dimension}
+        locale={locale}
+        rotate={wheel.rotate}
+        href={expanded ? undefined : href}
+        unit={unit}
+      />
       <div className="bench-control">
         <div className="bench-heading">
           <h2 className="bench-caption">{zh ? "几何参数" : "Geometry"}</h2>
@@ -247,8 +231,7 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
           <CopyButton
             locale={locale}
             label={zh ? "复制 JSON" : "Copy JSON"}
-            className={expanded ? undefined : "copy-drawing"}
-            showLabel={expanded}
+            showLabel
             text={data}
           />
           {expanded && (
