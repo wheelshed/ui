@@ -1,8 +1,17 @@
 import { Suspense } from "react";
+import type { Settings } from "../docs/controls";
 import { getDemo } from "../docs/examples";
 import type { Locale } from "../docs/i18n";
 
-export function LiveExample({ id, locale }: { id: string; locale: Locale }) {
+export function LiveExample({
+  id,
+  locale,
+  settings,
+}: {
+  id: string;
+  locale: Locale;
+  settings?: Settings;
+}) {
   const Demo = getDemo(id);
   return (
     <Suspense
@@ -12,7 +21,7 @@ export function LiveExample({ id, locale }: { id: string; locale: Locale }) {
         </span>
       }
     >
-      <Demo zh={locale === "zh"} />
+      <Demo {...settings} zh={locale === "zh"} />
     </Suspense>
   );
 }

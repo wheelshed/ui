@@ -4,6 +4,7 @@ import { Kbd } from "@wheelshed/ui/kbd";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@wheelshed/ui/tooltip";
 import { ArrowUpRight, Menu, Moon, Search, Sun } from "lucide-react";
 import { type ReactElement, useEffect, useRef, useState } from "react";
+import { partNumber } from "../docs/catalog";
 import { homeHref, RELEASE } from "../docs/distribution";
 import type { Locale } from "../docs/i18n";
 import { componentHref, GUIDES, guideHref, NAV, REPO, SECTIONS } from "../docs/registry";
@@ -52,8 +53,13 @@ export function Sidebar({ href, locale, onNavigate }: NavProps & { onNavigate?: 
               onClick={onNavigate}
               aria-current={href === componentHref(entry.slug) ? "page" : undefined}
             >
+              <span
+                aria-hidden="true"
+                className="sidebar-no"
+                data-number={partNumber(entry.slug)}
+              />
               <span>{entry.title}</span>
-              {zh && <span className="ms-1 text-xs text-ws-label">{entry.titleZh}</span>}
+              {zh && <span className="ms-1 text-xs text-current opacity-85">{entry.titleZh}</span>}
             </a>
           ))}
         </div>

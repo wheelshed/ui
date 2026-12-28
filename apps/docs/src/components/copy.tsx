@@ -9,12 +9,14 @@ export function CopyButton({
   locale,
   label,
   showLabel = false,
+  compactLabel,
   className,
 }: {
   text: string;
   locale: Locale;
   label?: string;
   showLabel?: boolean;
+  compactLabel?: string;
   className?: string;
 }) {
   const zh = locale === "zh";
@@ -66,7 +68,14 @@ export function CopyButton({
                 : "size-3.5"
           }
         />
-        {showLabel && <span>{state === "copied" ? message : name}</span>}
+        {showLabel && (
+          <span className={compactLabel ? "action-label" : undefined}>
+            {state === "copied" ? message : name}
+          </span>
+        )}
+        {compactLabel && (
+          <span className="action-compact">{state === "copied" ? message : compactLabel}</span>
+        )}
         <span className="sr-only" role="status">
           {state !== "idle" && message}
         </span>

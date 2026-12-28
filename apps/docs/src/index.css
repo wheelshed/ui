@@ -4,6 +4,7 @@
 @import "./styles/ink.css";
 @import "./styles/instrument.css";
 @import "./styles/catalogue.css";
+@import "./styles/examples.css";
 
 @font-face {
   font-family: "Space Grotesk";
@@ -301,8 +302,8 @@
 /* Documentation */
 .docs-grid {
   display: grid;
-  grid-template-columns: 214px minmax(0, 1fr) 188px;
-  gap: clamp(2rem, 4.5vw, 4.5rem);
+  grid-template-columns: 222px minmax(0, 1fr) 183px;
+  gap: clamp(1.75rem, 3.25vw, 3.5rem);
   align-items: start;
 }
 .sidebar-wrap,
@@ -310,7 +311,7 @@
   position: sticky;
   top: var(--header);
   max-height: calc(100dvh - var(--header));
-  padding: 2.25rem 0 3rem;
+  padding: 1.75rem 0 3rem;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   overflow: auto;
@@ -319,25 +320,30 @@
 .sidebar-wrap {
   padding-inline-end: 1.25rem;
   margin-inline-start: -0.625rem;
-  border-inline-end: 1px solid var(--ws-rule);
+  border-inline-end: 1px solid var(--ws-rule-strong);
 }
 :is(.sidebar-wrap, .doc-aside):hover {
   scrollbar-color: var(--ws-rule) transparent;
 }
 .sidebar {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   padding-bottom: 2rem;
 }
 .sidebar h2,
 .toc h2 {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  font-weight: 625;
-  margin-bottom: 0.5rem;
+  font: 600 1rem / 1.5 var(--display);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.375rem;
 }
 .sidebar h2 {
   padding-inline: 0.625rem;
+}
+.sidebar-no::before {
+  content: attr(data-number);
+  display: inline-block;
+  min-width: 1.75rem;
+  font: 0.6875rem / 1 var(--ws-font-mono);
 }
 .sidebar a {
   display: flex;
@@ -356,11 +362,11 @@
 .sidebar a:where([aria-current]) {
   color: var(--ws-ink);
   background-color: var(--ws-surface);
+  box-shadow: inset 2px 0 0 var(--ws-indicator);
   font-weight: 600;
-  box-shadow: inset 2px 0 var(--ws-accent);
 }
 .doc-aside {
-  padding-top: 2.625rem;
+  padding-top: 2rem;
 }
 .toc {
   border-bottom: 1px solid var(--ws-rule);
@@ -393,19 +399,22 @@
   font-weight: 550;
 }
 .article-wrap {
-  padding-block: 2.625rem 5rem;
+  padding-block: 1.875rem 5rem;
   min-width: 0;
   width: 100%;
-  max-width: 50rem;
+  max-width: 54rem;
   margin-inline: auto;
 }
 .article-wrap .page-heading {
-  font-size: clamp(2rem, 3vw, 2.625rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(2.375rem, 4.5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
 }
 .article-wrap .page-description {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
+  margin-top: 0.5rem;
 }
 .mobile-toc {
   min-height: 2rem;
@@ -439,7 +448,7 @@
   color: var(--ws-ink);
 }
 .topic {
-  margin-top: 3rem;
+  margin-top: 2.25rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
@@ -451,9 +460,10 @@
 .topic > h2,
 .topic > h3 {
   line-height: 1.28;
-  font-weight: 625;
-  letter-spacing: -0.035em;
-  font-size: 1.625rem;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 1.75rem;
 }
 .topic > h3 {
   font-size: 1.1875rem;
@@ -484,29 +494,6 @@
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--ws-muted);
-}
-.example {
-  border: 1px solid var(--ws-rule-tick);
-  border-radius: var(--ws-radius-md);
-  background: var(--ws-surface-raised);
-}
-.example > [data-slot="tabs-panel"] {
-  border-radius: 0 0 var(--ws-radius-sm) var(--ws-radius-sm);
-}
-.demo-preview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1rem, 3.6vw, 2.5rem);
-  min-height: 15rem;
-  background-color: color-mix(in srgb, var(--ws-surface) 56%, var(--ws-bg));
-  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.75px, transparent 1px);
-  background-size: var(--ws-grid-step) var(--ws-grid-step);
-  background-position: center;
-  border-radius: inherit;
-}
-.subtopic .demo-preview {
-  min-height: 12rem;
 }
 .code-block {
   min-width: 0;
@@ -640,7 +627,7 @@
     align-items: center;
   }
   .article-wrap {
-    padding-top: 2rem;
+    padding-top: 1rem;
   }
 }
 @media (width < 640px) {
@@ -648,16 +635,13 @@
     font-size: 1rem;
   }
   .topic {
-    margin-top: 2.375rem;
+    margin-top: 1.875rem;
   }
   .topic > h2 {
     font-size: 1.4rem;
   }
   .topic > p {
     font-size: 0.96rem;
-  }
-  .demo-preview {
-    min-height: 12rem;
   }
   .article-wrap .note {
     font-size: 0.9rem;
@@ -805,8 +789,7 @@
   box-shadow: inset 0 -2px var(--ws-accent);
 }
 @media (width < 640px) {
-  .site-header [data-slot="button"],
-  .example > div:first-child [data-slot="button"] {
+  .site-header [data-slot="button"] {
     min-height: 36px;
     min-width: 36px;
   }

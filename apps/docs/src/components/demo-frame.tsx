@@ -1,35 +1,43 @@
 import { Button } from "@wheelshed/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
-import { CodeXml, Eye, FolderDown, RotateCcw, Ruler } from "lucide-react";
+import { CodeXml, Eye, RotateCcw, Ruler } from "lucide-react";
 import { type CSSProperties, useState } from "react";
+import { configure, controls, type Settings } from "../docs/controls";
 import { projectPath } from "../docs/distribution";
 import { exampleCode } from "../docs/examples";
 import type { Locale } from "../docs/i18n";
 import type { InstallOptions } from "../docs/install";
 import { CodeBlock } from "./code-block";
 import { CopyButton } from "./copy";
+import { ExampleControls, ExampleUsage } from "./example-controls";
 import { LiveExample } from "./live-example";
 import { Hint } from "./navigation";
 import { PreviewRuler, usePreviewWidth } from "./preview-ruler";
+import { ProjectDownload } from "./project-download";
 
 export function DemoFrame({
   id,
   source,
   locale,
   options,
+  controlState,
 }: {
   id: string;
   source: string;
   locale: Locale;
   options: InstallOptions;
+  controlState?: [Settings, (next: Settings) => void];
 }) {
   const [revision, setRevision] = useState(0);
   const [showCode, setShowCode] = useState(false);
   const size = usePreviewWidth(id);
   const zh = locale === "zh";
   const measure = zh ? "调整预览宽度" : "Resize preview";
-  const code = exampleCode(source, options.local);
-  const download = zh ? "下载示例项目 (.zip)" : "Download example project (.zip)";
+  const fields = controls[id] ?? [];
+  const localState = useState<Settings>({});
+  const [settings, setSettings] = controlState ?? localState;
+  const original = exampleCode(source, options.local);
+  const code = configure(original, fields, settings);
   const url = import.meta.env.BASE_URL + projectPath(id, locale, options.local);
   const reset = zh ? "重置示例" : "Reset example";
   return (
@@ -39,7 +47,7 @@ export function DemoFrame({
       data-example={id}
       onValueChange={(v) => setShowCode(v === "code")}
     >
-      <div className="flex flex-wrap items-center justify-between gap-1 px-2">
+      <div className="example-toolbar">
         <TabsList
           aria-label={zh ? "示例视图" : "Example view"}
           className="data-[orientation=horizontal]:border-b-0"
@@ -53,7 +61,7 @@ export function DemoFrame({
             {zh ? "代码" : "Code"}
           </TabsTab>
         </TabsList>
-        <div className="flex items-center gap-1 text-ws-muted">
+        <div className="example-actions">
           {!showCode && size.available && (
             <Hint label={measure}>
               <Button
@@ -91,30 +99,30 @@ export function DemoFrame({
                 onClick={() => {
                   setRevision((r) => r + 1);
                   size.setWidth(null);
+                  setSettings({});
                 }}
               >
                 <RotateCcw className="size-3.5" />
               </Button>
             </Hint>
           )}
-          <Hint label={download}>
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              aria-label={download}
-              render={<a download href={url} />}
-            >
-              <FolderDown className="size-3.5" />
-            </Button>
-          </Hint>
+          <ProjectDownload
+            url={url}
+            id={id}
+            locale={locale}
+            edited={original === code ? undefined : code}
+          />
           <CopyButton
+            key={code}
             locale={locale}
             text={code}
+            showLabel
+            compactLabel={zh ? "复制" : "Copy"}
             label={zh ? "复制示例代码" : "Copy example code"}
           />
         </div>
       </div>
-      <TabsPanel value="preview" keepMounted className="border-t border-ws-rule pt-0">
+      <TabsPanel value="preview" keepMounted className="example-stage border-t border-ws-rule pt-0">
         <div
           ref={size.ref}
           className="preview-viewport"
@@ -125,9 +133,25 @@ export function DemoFrame({
         >
           {size.active && <PreviewRuler locale={locale} size={size} />}
           <div key="stage" className="demo-preview">
-            <LiveExample key={revision} id={id} locale={locale} />
+            <LiveExample
+              key={`${revision}:${settings.defaultChecked}`}
+              id={id}
+              locale={locale}
+              settings={settings}
+            />
           </div>
         </div>
+        {fields.length > 0 && (
+          <ExampleControls
+            fields={fields}
+            values={settings}
+            onChange={setSettings}
+            locale={locale}
+          />
+        )}
+        {fields.length > 0 && !showCode && (
+          <ExampleUsage fields={fields} values={settings} source={source} />
+        )}
       </TabsPanel>
       <TabsPanel value="code" className="min-w-0 overflow-hidden border-t border-ws-rule pt-0">
         <CodeBlock code={code} bare locale={locale} />

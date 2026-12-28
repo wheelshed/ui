@@ -8,7 +8,9 @@ import {
   Link2,
 } from "lucide-react";
 import { type ReactNode, Suspense, use, useEffect, useLayoutEffect, useState } from "react";
-import { type Entry, GROUPS } from "../docs/catalog";
+import { type Entry, GROUPS, partNumber } from "../docs/catalog";
+import { collectionHref } from "../docs/collection";
+import { configure, controls, type Settings } from "../docs/controls";
 import { catalogHref } from "../docs/distribution";
 import { getSource } from "../docs/examples";
 import { guideContent } from "../docs/guides";
@@ -160,35 +162,44 @@ function Layout({
   return (
     <>
       <main id="main" tabIndex={-1} className="article-wrap">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-ws-muted">
-          <div className="flex items-center gap-1.5">
-            <a
-              href={component ? catalogHref : guideHref("introduction")}
-              className="hover:text-ws-ink"
-            >
-              {component ? (zh ? "组件" : "Components") : zh ? "文档" : "Docs"}
-            </a>
-            <ChevronRight className="size-3.5 text-ws-label" />
-            <span>
-              {component ? GROUPS[component.group][locale] : zh ? "快速上手" : "Getting started"}
-            </span>
+        <header className="doc-heading">
+          <div className="doc-location">
+            <div className="flex items-center gap-1.5">
+              <a
+                href={component ? catalogHref : guideHref("introduction")}
+                className="hover:text-ws-ink"
+              >
+                {component ? (zh ? "组件" : "Components") : zh ? "文档" : "Docs"}
+              </a>
+              <ChevronRight className="size-3.5 text-ws-label" />
+              {component ? (
+                <>
+                  <a href={collectionHref({ group: component.group })}>
+                    {GROUPS[component.group][locale]}
+                  </a>
+                  <span className="doc-number">{partNumber(component.slug)}</span>
+                </>
+              ) : (
+                <span>{zh ? "快速上手" : "Getting started"}</span>
+              )}
+            </div>
+            <label className="mobile-toc">
+              {onPage}
+              <ChevronDown className="size-3.5" />
+              <select value={active} aria-label={onPage} onChange={(e) => goTo(e.target.value)}>
+                <option value="">{onPage}</option>
+                {sections.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.title}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
-          <label className="mobile-toc">
-            {onPage}
-            <ChevronDown className="size-3.5" />
-            <select value={active} aria-label={onPage} onChange={(e) => goTo(e.target.value)}>
-              <option value="">{onPage}</option>
-              {sections.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.title}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <h1 className="page-heading">{title}</h1>
-        <p className="page-description">{summary}</p>
-        {actions}
+          <h1 className="page-heading">{title}</h1>
+          <p className="page-description">{summary}</p>
+          {actions}
+        </header>
         {preview && (
           <section id="preview">
             <h2 className="sr-only">{previewTitle}</h2>
@@ -235,25 +246,17 @@ function Layout({
           <h2>{onPage}</h2>
           {sections.map(links)}
         </nav>
-        <a
-          href={
-            REPO +
-            "/edit/main/apps/docs/src/" +
-            (component ? `examples/${component.slug}.tsx` : "docs/guides.tsx")
-          }
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-[13px] text-ws-muted hover:text-ws-ink"
-        >
-          {zh
-            ? component
-              ? "编辑示例"
-              : "编辑本页"
-            : component
-              ? "Edit example"
-              : "Edit this page"}
-          <ArrowUpRight className="size-3.5" />
-        </a>
+        {!component && (
+          <a
+            href={`${REPO}/edit/main/apps/docs/src/docs/guides.tsx`}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-[13px] text-ws-muted hover:text-ws-ink"
+          >
+            {zh ? "编辑本页" : "Edit this page"}
+            <ArrowUpRight className="size-3.5" />
+          </a>
+        )}
       </aside>
     </>
   );
@@ -263,6 +266,8 @@ function ComponentPage({ route, locale, entry }: PageProps & { entry: Entry }) {
   const zh = locale === "zh";
   const options = useInstall();
   const sources = use(loadExamples(entry.slug)).map((source) => source[locale]);
+  const controlState = useState<Settings>({});
+  const current = configure(sources[0]!, controls[entry.slug] ?? [], controlState[0]);
   const props = reference[entry.slug]!;
   const base = baseHref(entry);
   const variants = EXAMPLES[entry.slug] ?? [];
@@ -302,11 +307,12 @@ function ComponentPage({ route, locale, entry }: PageProps & { entry: Entry }) {
     },
   ];
   const actions = (
-    <div className="mt-4 mb-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-[13px]">
+    <div className="doc-actions">
       <CopyButton
         showLabel
         label={zh ? "复制 Markdown" : "Copy Markdown"}
-        text={markdown(entry, locale, sources, options, props)}
+        key={current}
+        text={markdown(entry, locale, [current, ...sources.slice(1)], options, props)}
         locale={locale}
       />
       <a href={sourceHref(entry)} target="_blank" rel="noreferrer" className="doc-link">
@@ -338,7 +344,15 @@ function ComponentPage({ route, locale, entry }: PageProps & { entry: Entry }) {
       }
       summary={entry.description[locale]}
       actions={actions}
-      preview={<DemoFrame id={entry.slug} source={sources[0]!} locale={locale} options={options} />}
+      preview={
+        <DemoFrame
+          id={entry.slug}
+          source={sources[0]!}
+          locale={locale}
+          options={options}
+          controlState={controlState}
+        />
+      }
     />
   );
 }
