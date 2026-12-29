@@ -39,6 +39,8 @@ test("compare two sets of props, share, reload, and install the pair", async ({ 
   await expect(page.locator("body")).toHaveAttribute("data-link", page.url());
   const url = page.url();
   await page.goto(benchHref);
+  await expect(first).toHaveValue("select");
+  await expect(second).toHaveValue("combobox");
   await page.goto(url);
   await expect(left.getByRole("button", { name: "Add to project" })).toBeEnabled();
   await expect(left.getByRole("button", { name: "Add to project" })).toHaveCSS("height", "40px");
