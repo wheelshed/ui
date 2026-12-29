@@ -63,7 +63,13 @@ export function Install({
         </select>
       </div>
       <TabsPanel value="cli">
-        <p className="note mb-4">
+        <CodeBlock
+          lang="bash"
+          locale={locale}
+          code={info.cli}
+          filename={zh ? "添加到项目" : "Add to project"}
+        />
+        <p className="note mt-3">
           {block
             ? zh
               ? "通过 shadcn 一次添加示例、依赖组件和样式。"
@@ -77,12 +83,6 @@ export function Install({
             </a>
           )}
         </p>
-        <CodeBlock
-          lang="bash"
-          locale={locale}
-          code={info.cli}
-          filename={zh ? "添加到项目" : "Add to project"}
-        />
       </TabsPanel>
       <TabsPanel value="package">
         <div className="grid min-w-0 gap-4">

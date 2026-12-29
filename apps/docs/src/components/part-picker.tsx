@@ -155,15 +155,6 @@ export function PartPicker({
               <Button
                 variant="ghost"
                 size="sm"
-                className="review-parts"
-                aria-expanded={review}
-                onClick={() => setReview(!review)}
-              >
-                {zh ? "查看详情" : "Details"} <ChevronDown className="size-3.5" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
                 onClick={() => {
                   setPinned(new Set());
                   setReview(false);
@@ -212,6 +203,16 @@ export function PartPicker({
                   locale={locale}
                 />
               </div>
+              <button
+                type="button"
+                className="review-parts ws-focus"
+                onClick={() => setReview(!review)}
+                aria-expanded={review}
+              >
+                <code>{command.split(" https://")[0]}</code>
+                <span>{zh ? "详情" : "Details"}</span>
+                <ChevronDown size={14} aria-hidden="true" />
+              </button>
               <CommandText command={command} locale={locale} />
             </div>
           </>

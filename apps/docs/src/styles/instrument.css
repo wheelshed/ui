@@ -605,7 +605,7 @@
     margin: 0;
     color: var(--ws-ink);
   }
-  .bench-heading button svg {
+  .bench-heading :where(button) svg {
     width: 1.125rem;
     height: 1.125rem;
   }
@@ -630,7 +630,7 @@
     min-width: 3.5rem;
   }
   .bench-width .ws-control {
-    height: 2.75rem;
+    height: 2.875rem;
   }
   .bench-width :where([data-slot="number-field-group"]) button {
     width: 2.75rem;
@@ -824,5 +824,35 @@
   }
   .parts-list .part-number {
     display: none;
+  }
+}
+
+@media (width < 48rem), (pointer: coarse) {
+  [data-slot="file-table"] :is(.ws-control, button, [data-slot="button"]) {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  [data-slot="file-table"] [data-slot="checkbox"]::after {
+    inset: -15px;
+  }
+  [data-slot="file-table"] input {
+    font-size: 1rem;
+  }
+  .bench-heading button,
+  .drawing-export button,
+  .parts-list a,
+  .plate-caption a,
+  .bench-toggles label,
+  .file-intro > a,
+  .rotation-scale [data-slot="slider-control"] {
+    min-height: 2.75rem;
+  }
+  .bench-width .ws-control {
+    min-height: 2.875rem;
+  }
+  .bench-width :where([data-slot="number-field-group"]) button,
+  .rotation-title button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
 }

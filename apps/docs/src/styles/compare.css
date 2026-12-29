@@ -141,6 +141,12 @@
     background: var(--ws-surface);
   }
 }
+@media (width < 50rem), (pointer: coarse) {
+  .compare-tools [data-slot="button"] {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
 @media (width < 50rem) {
   .compare-stages {
     grid-template-columns: minmax(0, 1fr);
@@ -165,9 +171,6 @@
   }
   .compare-tools {
     gap: 0.5rem;
-  }
-  .compare-tools [data-slot="button"] {
-    min-height: 2.75rem;
   }
   .compare-pairs [data-slot="button"] {
     padding-inline: 0.375rem;

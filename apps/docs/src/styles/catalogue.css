@@ -488,9 +488,9 @@
     z-index: 3;
     background: var(--ws-bg);
     gap: 0.5rem;
-    padding: 0.75rem 0;
+    padding: 0.25rem 0 0.75rem;
     border-left: 0;
-    max-height: min(45svh, 18rem);
+    max-height: min(50svh, 16rem);
   }
   .picker-summary .picker-code {
     max-height: 7.75rem;
@@ -502,7 +502,31 @@
     font-size: 1.125rem;
   }
   .review-parts {
-    display: inline-flex;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    outline-offset: -3px;
+  }
+  .review-parts code {
+    font: 0.75rem / 1.4 var(--ws-font-mono);
+    margin-inline-end: auto;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .picker-summary:where([data-review]) .review-parts {
+    border-bottom: 1px solid var(--ws-rule);
+  }
+  .picker-summary:where([data-review]) .picked-parts {
+    order: 1;
+  }
+  .picker-summary:where([data-review]) > :where(a) {
+    order: 2;
   }
   .review-parts[aria-expanded="true"] svg {
     transform: rotate(180deg);
@@ -511,19 +535,19 @@
     display: none;
   }
   .picker-summary .picked-parts {
-    max-height: 6.2rem;
+    max-height: 6.25rem;
     min-height: 2rem;
   }
   .picker-list label,
   .picker-list a,
   .picker-all {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: 11.5rem;
   }
   .picker-summary[data-review] {
-    max-height: min(58svh, 23rem);
+    max-height: min(60svh, 30rem);
   }
   .picker-summary[data-review] .picker-code {
-    min-height: 5rem;
+    max-height: min(11rem, 25svh);
   }
   .picker-heading button {
     min-height: 2rem;
@@ -572,5 +596,49 @@
   }
   .catalogue-heading :where(h1) span {
     display: none;
+  }
+}
+
+@media (width < 64rem), (pointer: coarse) {
+  .catalogue-filter,
+  .compact-filter {
+    min-height: 2.875rem;
+  }
+  .catalogue-filter input,
+  .compact-filter select,
+  .catalogue-tabs [data-slot="tabs-tab"],
+  .catalogue-groups button,
+  .picker-heading button,
+  .picker-list a,
+  .picked-parts button,
+  .picker-command select,
+  .picker-command button,
+  .command-lines button,
+  .picker-summary > a {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  .picker-command {
+    padding-block: 0.25rem;
+  }
+  .picker-summary > a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .sample h3 {
+    padding-block-start: 0.375rem;
+  }
+  .sample :where(h3) a {
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .sample > p {
+    margin-block-start: 0;
+  }
+}
+@media (height < 26rem) and (width < 43rem) {
+  .picker-summary {
+    position: static;
+    max-height: none;
   }
 }
