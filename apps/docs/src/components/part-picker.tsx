@@ -202,7 +202,13 @@ export function PartPicker({
                 onClick={() => setReview(!review)}
                 aria-expanded={review}
               >
-                <code>{command.split(" https://")[0]}</code>
+                {review ? (
+                  <span className="me-auto text-ws-muted">
+                    {zh ? "复制时包含完整地址" : "Copy includes full URLs"}
+                  </span>
+                ) : (
+                  <code>{command.split(" https://")[0]}</code>
+                )}
                 <span>{zh ? "详情" : "Details"}</span>
                 <ChevronDown size={14} aria-hidden="true" />
               </button>

@@ -80,6 +80,10 @@
   grid-row: span 2;
   row-gap: 0;
 }
+/* Share header baselines, but never stretch a preview to match its neighbor's code. */
+.compare-stages .example {
+  align-self: start;
+}
 .compare-stages header {
   padding-block: 1.25rem 1rem;
 }

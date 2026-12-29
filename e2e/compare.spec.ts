@@ -104,8 +104,11 @@ test("the default pair shows real controls, full JSX and keyboard filtering", as
   await right.getByRole("switch", { name: "Highlight first match" }).click();
   await expect(snippet).toContainText("<Combobox autoHighlight");
   await right.getByRole("button", { name: "Copy JSX snippet" }).click();
+  const priority = left.getByRole("combobox", { name: /Priority/ });
+  const before = await priority.boundingBox();
   await right.getByRole("button", { name: "Expand JSX" }).click();
   await expect(snippet).toContainText("<ComboboxItem");
+  expect((await priority.boundingBox())?.y).toEqual(before?.y);
   expect(await page.locator("body").getAttribute("data-snippet")).toEqual(
     await snippet.textContent(),
   );
