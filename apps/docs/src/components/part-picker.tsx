@@ -1,12 +1,61 @@
 import { Button } from "@wheelshed/ui/button";
 import { Checkbox } from "@wheelshed/ui/checkbox";
-import { ArrowUpRight, ChevronDown, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, ChevronDown, Terminal, X } from "lucide-react";
+import { Fragment, useState } from "react";
 import { CATALOG, type Entry, partNumber } from "../docs/catalog";
 import type { Locale } from "../docs/i18n";
 import { addComponents, managers, useInstall } from "../docs/install";
 import { componentHref, guideHref } from "../docs/registry";
 import { CopyButton } from "./copy";
+
+// CSS wraps the arguments visually. Selecting the text must give the same
+// single shell command as the copy button, without prompts or line breaks.
+function CommandText({ command, locale }: { command: string; locale: Locale }) {
+  const [expanded, setExpanded] = useState(false);
+  const zh = locale === "zh";
+  const [prefix, ...urls] = command.split(/ (?=https:\/\/)/);
+  return (
+    <div className="command-lines" data-full={expanded || undefined}>
+      <section
+        className="picker-code"
+        aria-label={locale === "zh" ? "shadcn 命令" : "shadcn command"}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: Focus lets keyboard users scroll or select the entire command.
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "a") {
+            event.preventDefault();
+            getSelection()?.selectAllChildren(event.currentTarget);
+          }
+        }}
+      >
+        <code>
+          <strong>{prefix}</strong>
+          {urls.map((url) => {
+            const cut = url.lastIndexOf("/") + 1;
+            return (
+              <Fragment key={url}>
+                {" "}
+                <span>
+                  <i>{url.slice(0, cut)}</i>
+                  <b>{url.slice(cut)}</b>
+                </span>
+              </Fragment>
+            );
+          })}
+        </code>
+      </section>
+      <Button
+        size="sm"
+        variant="ghost"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
+        {expanded ? (zh ? "缩短地址" : "Shorten URLs") : zh ? "显示完整地址" : "Show full URLs"}
+        <ChevronDown className="size-3.5" />
+      </Button>
+    </div>
+  );
+}
 
 export function PartPicker({
   locale,
@@ -24,6 +73,15 @@ export function PartPicker({
   const zh = locale === "zh";
   const { run, manager, setManager } = useInstall();
   const [review, setReview] = useState(false);
+  // A shared kit opens with its parts in view. Never move a row under the
+  // user's finger (or keyboard focus) while they are working down the list.
+  const [pinned, setPinned] = useState(() => new Set(selected));
+  const ordered = pinned.size
+    ? [
+        ...entries.filter((part) => pinned.has(part.slug)),
+        ...entries.filter((part) => !pinned.has(part.slug)),
+      ]
+    : entries;
   const items = CATALOG.filter((entry) => selected.includes(entry.slug));
   const command = addComponents(run, selected);
   const remove = (slug: string) => onChange(selected.filter((id) => id !== slug));
@@ -50,7 +108,7 @@ export function PartPicker({
               {zh ? `选择全部 ${entries.length} 项` : `Select all ${entries.length}`}
             </label>
             <ul className="picker-list">
-              {entries.map((entry) => (
+              {ordered.map((entry) => (
                 <li key={entry.slug}>
                   <label>
                     <Checkbox
@@ -101,7 +159,15 @@ export function PartPicker({
               >
                 {zh ? "查看详情" : "Details"} <ChevronDown className="size-3.5" />
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => onChange([])}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setPinned(new Set());
+                  setReview(false);
+                  onChange([]);
+                }}
+              >
                 {zh ? "清空" : "Clear"}
               </Button>
             </div>
@@ -122,30 +188,30 @@ export function PartPicker({
                 </button>
               ))}
             </div>
-            <div className="picker-command">
-              <select
-                aria-label={zh ? "包管理器" : "Package manager"}
-                value={manager}
-                onChange={(e) => setManager(e.target.value as typeof manager)}
-              >
-                {managers.map((m) => (
-                  <option key={m}>{m}</option>
-                ))}
-              </select>
-              <CopyButton
-                key={command}
-                text={command}
-                label={zh ? "复制命令" : "Copy command"}
-                showLabel
-                locale={locale}
-              />
+            <div className="picker-terminal">
+              <div className="picker-command">
+                <div className="flex items-center gap-1.5">
+                  <Terminal aria-hidden="true" className="size-4" />
+                  <select
+                    aria-label={zh ? "包管理器" : "Package manager"}
+                    value={manager}
+                    onChange={(e) => setManager(e.target.value as typeof manager)}
+                  >
+                    {managers.map((m) => (
+                      <option key={m}>{m}</option>
+                    ))}
+                  </select>
+                </div>
+                <CopyButton
+                  key={command}
+                  text={command}
+                  label={zh ? "复制命令" : "Copy command"}
+                  showLabel
+                  locale={locale}
+                />
+              </div>
+              <CommandText command={command} locale={locale} />
             </div>
-            <textarea
-              readOnly
-              rows={Math.min(9, items.length * 2 + 1)}
-              aria-label={zh ? "shadcn 命令" : "shadcn command"}
-              value={command}
-            />
           </>
         ) : (
           <p>

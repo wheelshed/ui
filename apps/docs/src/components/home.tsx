@@ -59,7 +59,7 @@ export default function Home({ locale }: { locale: Locale }) {
               <ArrowUpRight className="size-4" />
             </a>
           </div>
-          <ComponentGrid entries={featured} locale={locale} />
+          <ComponentGrid entries={featured} locale={locale} compact />
         </section>
       </main>
       <Footer locale={locale} />

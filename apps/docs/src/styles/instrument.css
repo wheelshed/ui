@@ -64,7 +64,7 @@
   }
 }
 .home-index {
-  margin: clamp(2rem, 3.5vw, 3.625rem) auto 5rem;
+  margin: 2rem auto clamp(2.5rem, 4vw, 4rem);
 }
 .section-heading {
   display: flex;
