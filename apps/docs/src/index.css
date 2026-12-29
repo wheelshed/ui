@@ -807,6 +807,11 @@
     min-width: 2.75rem;
     min-height: 2.75rem;
   }
+  .install select,
+  .picker-command select,
+  .example-actions select {
+    height: 2.75rem;
+  }
   .site-header .site-wrap {
     gap: clamp(0.25rem, 1.5vw, 1rem);
   }

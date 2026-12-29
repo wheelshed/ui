@@ -1,9 +1,10 @@
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
 import { lazy, Suspense } from "react";
 import type { Locale } from "../docs/i18n";
-import { commands, cssImports, type InstallOptions, managers, methods } from "../docs/install";
+import { commands, cssImports, type InstallOptions, methods } from "../docs/install";
 import { guideHref } from "../docs/registry";
 import { CodeBlock } from "./code-block";
+import { ManagerSelect } from "./manager-select";
 
 const Manual = lazy(() => import("./manual"));
 
@@ -49,18 +50,7 @@ export function Install({
             </TabsTab>
           ))}
         </TabsList>
-        <select
-          className="h-8 rounded px-1 text-sm font-medium text-ws-muted hover:text-ws-ink"
-          aria-label={zh ? "包管理器" : "Package manager"}
-          value={manager}
-          onChange={(e) => setManager(e.target.value as typeof manager)}
-        >
-          {managers.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
+        <ManagerSelect locale={locale} manager={manager} setManager={setManager} />
       </div>
       <TabsPanel value="cli">
         <CodeBlock

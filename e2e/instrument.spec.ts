@@ -30,9 +30,13 @@ test("turn the drawing, undo a drag and export the same measured profile", async
   const rect = (await handle.boundingBox())!;
   const x = rect.x + rect.width / 2;
   const y = rect.y + rect.height / 2;
-  await page.mouse.move(x + rect.width / 3, y);
+  // Mouse coordinates are whole CSS pixels in Firefox and WebKit. Rotate
+  // that actual starting point by a quarter turn about the fractional hub.
+  const startX = Math.round(x + rect.width / 3);
+  const startY = Math.round(y);
+  await page.mouse.move(startX, startY);
   await page.mouse.down();
-  await page.mouse.move(x, y + rect.height / 3, { steps: 5 });
+  await page.mouse.move(Math.round(x - (startY - y)), Math.round(y + (startX - x)), { steps: 5 });
   await page.mouse.up();
   await expect(slider).toHaveValue("108");
   await page.mouse.move(x, y);

@@ -4,9 +4,10 @@ import { ArrowUpRight, ChevronDown, Terminal, X } from "lucide-react";
 import { Fragment, useState } from "react";
 import { CATALOG, type Entry, partNumber } from "../docs/catalog";
 import type { Locale } from "../docs/i18n";
-import { addComponents, managers, useInstall } from "../docs/install";
+import { addComponents, useInstall } from "../docs/install";
 import { componentHref, guideHref } from "../docs/registry";
 import { CopyButton } from "./copy";
+import { ManagerSelect } from "./manager-select";
 
 // CSS wraps the arguments visually. Selecting the text must give the same
 // single shell command as the copy button, without prompts or line breaks.
@@ -185,15 +186,7 @@ export function PartPicker({
               <div className="picker-command">
                 <div className="flex items-center gap-1.5">
                   <Terminal aria-hidden="true" className="size-4" />
-                  <select
-                    aria-label={zh ? "包管理器" : "Package manager"}
-                    value={manager}
-                    onChange={(e) => setManager(e.target.value as typeof manager)}
-                  >
-                    {managers.map((m) => (
-                      <option key={m}>{m}</option>
-                    ))}
-                  </select>
+                  <ManagerSelect locale={locale} manager={manager} setManager={setManager} />
                 </div>
                 <CopyButton
                   key={command}
