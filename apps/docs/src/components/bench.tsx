@@ -31,7 +31,8 @@ export default function Bench({ locale }: { locale: Locale }) {
             <a
               className="ws-focus"
               aria-current={drawing ? "page" : undefined}
-              href={drawing ? location.search : drawingHref}
+              // An empty link follows the current URL, including settled drawing edits.
+              href={drawing ? "" : drawingHref}
             >
               <DraftingCompass />
               {zh ? "制图" : "Drawing"}

@@ -57,7 +57,15 @@ test("compare two sets of props, share, reload, and install the pair", async ({ 
   await page.goBack();
   await page.getByRole("link", { name: "Drawing", exact: true }).click();
   await expect(page).toHaveURL(drawingHref);
-  await expect(page.getByRole("slider", { name: "Rotation" })).toHaveValue("18");
+  const rotation = page.getByRole("slider", { name: "Rotation" });
+  await expect(rotation).toHaveValue("18");
+  await rotation.press("ArrowRight");
+  await expect(page).toHaveURL(/\?angle=19$/);
+  const current = page.getByRole("link", { name: "Drawing", exact: true });
+  expect(await current.evaluate((link) => (link as HTMLAnchorElement).href)).toBe(page.url());
+  await current.click();
+  await expect(rotation).toHaveValue("19");
+  await expect(page).toHaveURL(/\?angle=19$/);
 });
 
 test("a compact comparison can change numeric controls and follow each docs link", async ({
