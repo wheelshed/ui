@@ -2,7 +2,7 @@
 
 面向工具类应用的 React 组件库，基于 [Base UI](https://base-ui.com/react) 和 [Tailwind CSS v4](https://tailwindcss.com/) 构建。
 
-[文档](https://wheelshed.github.io/ui/docs/introduction/) · [51 个组件](https://wheelshed.github.io/ui/components/) · [组合示例](https://wheelshed.github.io/ui/blocks/file-table/) · [等宽曲线工作台](https://wheelshed.github.io/ui/bench/) · [English](README.md)
+[文档](https://wheelshed.github.io/ui/docs/introduction/) · [51 个组件](https://wheelshed.github.io/ui/components/) · [组合示例](https://wheelshed.github.io/ui/blocks/file-table/) · [工作台](https://wheelshed.github.io/ui/bench/) · [English](README.md)
 
 [![Wheel Shed UI 首页与交互示例](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
 
@@ -15,7 +15,8 @@
 - [选择价格区间](https://wheelshed.github.io/ui/docs/components/slider/?section=ex-range)，试试用键盘分别调节两个滑块。
 - [编辑主题](https://wheelshed.github.io/ui/docs/styling/)，同时预览明暗效果，复制 CSS 或分享主题链接。
 - [调整文件表格宽度](https://wheelshed.github.io/ui/blocks/file-table/)。在桌面预览工具栏点开量尺，按 Home 键查看 320 px 下的布局，筛选条件会保留。
-- [旋转勒洛三角形](https://wheelshed.github.io/ui/bench/)，切换单位并导出保留实际尺寸的 SVG。
+- [并排试用两个组件](https://wheelshed.github.io/ui/bench/?compare=slider%2Cnumber-field)，调整参数、分享配置、一起安装。
+- [旋转勒洛三角形](https://wheelshed.github.io/ui/bench/?tool=drawing)，切换单位并导出保留实际尺寸的 SVG。
 
 通过页头的语言按钮切换中英文。每个示例的代码都来自页面里的实际演示，导入路径会跟着安装方式变化。
 

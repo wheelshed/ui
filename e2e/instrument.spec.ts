@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { benchHref, homeHref } from "../apps/docs/src/docs/distribution";
+import { drawingHref, homeHref } from "../apps/docs/src/docs/distribution";
 import { defaults, drawingQuery, parseDrawing } from "../apps/docs/src/docs/drawing";
 import { expect, test } from "./fixture";
 
@@ -62,11 +62,11 @@ test("turn the drawing, undo a drag and export the same measured profile", async
   expect(svg).toContain('width="63mm" height="63mm"');
   expect(svg).toContain("rotate(108)");
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await expect(page).toHaveURL(benchHref);
+  await expect(page).toHaveURL(drawingHref);
 });
 
 test("play is opt-in, and manual adjustments stop the turn", async ({ page }) => {
-  await page.goto(benchHref);
+  await page.goto(drawingHref);
   const slider = page.getByRole("slider", { name: "Rotation" });
   await expect(slider).toHaveValue("18");
   await page.getByRole("button", { name: "Play rotation" }).click();
@@ -95,7 +95,7 @@ test.describe("pocket workbench", () => {
     await expect(page.locator(".wheel text")).toHaveText("48 mm");
     await expect(page.getByRole("link", { name: "Open workbench" })).toHaveAttribute(
       "href",
-      benchHref,
+      drawingHref,
     );
   });
 });

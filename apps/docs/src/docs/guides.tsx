@@ -6,7 +6,7 @@ import { DemoFrame } from "../components/demo-frame";
 import { Install } from "../components/install";
 import ink from "../styles/ink.css?raw";
 import { CATALOG } from "./catalog";
-import { benchHref, catalogHref, projectPath } from "./distribution";
+import { benchHref, catalogHref, drawingHref, projectPath } from "./distribution";
 import { exampleCode } from "./examples";
 import type { Locale } from "./i18n";
 import type { InstallOptions } from "./install";
@@ -105,8 +105,11 @@ export function guideContent(
                   ? "工作台用数字输入框、滑块和开关控制一张图纸。你可以测试单位换算、试着用键盘旋转图形，再导出等比例的 SVG。"
                   : "The workbench connects a number field, slider and switches to a live drawing. Change units, rotate with the keyboard or export an SVG at physical size."}
               </p>
-              <a href={benchHref} className="text-link">
+              <a href={drawingHref} className="text-link">
                 {zh ? "打开等宽曲线工作台" : "Open the constant-width workbench"}
+              </a>
+              <a href={benchHref} className="text-link">
+                {zh ? "并排对比组件" : "Compare two components"}
               </a>
             </>,
           ),

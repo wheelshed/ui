@@ -34,8 +34,8 @@ export const pages: PageInfo[] = [
     href: benchHref,
     title: { en: "Workbench", zh: "工作台" },
     description: {
-      en: "Rotate a Reuleaux triangle, change units and download the drawing as a physical-size SVG.",
-      zh: "旋转勒洛三角形，切换单位，下载带有实际尺寸的 SVG 图纸。",
+      en: "Compare two React components or two sets of props, share a setup, or export a constant-width drawing as SVG.",
+      zh: "对比两个 React 组件或两组参数，分享配置，或导出实际尺寸的等宽曲线图纸。",
     },
   },
   ...BLOCKS.map(({ slug, title, description }) => ({ href: blockHref(slug), title, description })),

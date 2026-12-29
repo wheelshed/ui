@@ -17,7 +17,7 @@ import { ArrowLeftRight, ArrowUpRight, Download, RotateCcw } from "lucide-react"
 import { useEffect, useId, useState } from "react";
 import { CATALOG, partNumber } from "../docs/catalog";
 import { collectionHref } from "../docs/collection";
-import { benchHref } from "../docs/distribution";
+import { benchHref, drawingHref } from "../docs/distribution";
 import { defaults, drawingQuery, parseDrawing, type Unit, unitNames, units } from "../docs/drawing";
 import type { Locale } from "../docs/i18n";
 import { componentHref } from "../docs/registry";
@@ -147,7 +147,8 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
     null,
     2,
   );
-  const href = benchHref + drawingQuery({ mm, unit, angle, construction, bounds });
+  const query = drawingQuery({ mm, unit, angle, construction, bounds });
+  const href = query ? benchHref + query : drawingHref;
 
   useEffect(() => {
     if (!expanded || wheel.playing || location.pathname !== benchHref) return;

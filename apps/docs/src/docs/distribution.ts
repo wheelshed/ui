@@ -10,4 +10,5 @@ export const projectPath = (id: string, locale: "en" | "zh", local: boolean) =>
 export const homeHref = new URL(SITE).pathname;
 export const catalogHref = `${homeHref}components/`;
 export const benchHref = `${homeHref}bench/`;
+export const drawingHref = `${benchHref}?tool=drawing`;
 export const absoluteHref = (href: string) => new URL(href, SITE).href;

@@ -1,4 +1,4 @@
-import { absoluteHref, homeHref } from "./distribution";
+import { absoluteHref, benchHref, drawingHref, homeHref } from "./distribution";
 import type { Locale } from "./i18n";
 import { pageIndex, pageTitle } from "./pages";
 import { aliases, resolveRoute } from "./registry";
@@ -14,6 +14,8 @@ export function normalizeAddress() {
   if (!url.pathname.startsWith(homeHref)) return;
   const path = url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
   const href = aliases.get(path) ?? path;
+  // The original hash route opened the drawing, before the comparison tool existed.
+  if (legacy && href === benchHref && !url.search) url.search = new URL(drawingHref, url).search;
   if (!legacy && !pageIndex.has(href)) return;
   url.pathname = href;
   if (url.href !== location.href) history.replaceState(history.state, "", url);

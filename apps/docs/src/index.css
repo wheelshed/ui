@@ -5,6 +5,7 @@
 @import "./styles/instrument.css";
 @import "./styles/catalogue.css";
 @import "./styles/examples.css";
+@import "./styles/compare.css";
 
 @font-face {
   font-family: "Space Grotesk";

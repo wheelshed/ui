@@ -15,7 +15,8 @@ React components for building tools. Built with [Base UI](https://base-ui.com/re
 - [Set a price range](https://wheelshed.github.io/ui/docs/components/slider/?section=ex-range) with two individually named thumbs.
 - [Build a theme](https://wheelshed.github.io/ui/docs/styling/) and share a link to both color schemes or copy the CSS.
 - [Resize the file table](https://wheelshed.github.io/ui/blocks/file-table/) on desktop. Select the ruler in the preview toolbar and press Home to try the 320 px layout without losing your filters.
-- [Rotate a Reuleaux triangle](https://wheelshed.github.io/ui/bench/), change units and export the drawing as a physical-size SVG.
+- [Compare components](https://wheelshed.github.io/ui/bench/?compare=slider%2Cnumber-field) side by side. Change props, share the comparison, or install both together.
+- [Rotate a Reuleaux triangle](https://wheelshed.github.io/ui/bench/?tool=drawing), change units and export the drawing as a physical-size SVG.
 
 The docs run the examples you copy. Pick an installation method and the code samples use the corresponding imports. Choose English or 简体中文 in the header.
 
