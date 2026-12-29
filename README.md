@@ -4,7 +4,7 @@ React components for building tools. Built with [Base UI](https://base-ui.com/re
 
 [Documentation](https://wheelshed.github.io/ui/docs/introduction/) · [51 components](https://wheelshed.github.io/ui/components/) · [Blocks](https://wheelshed.github.io/ui/blocks/file-table/) · [Workbench](https://wheelshed.github.io/ui/bench/) · [简体中文](README.zh-CN.md)
 
-[![Wheel Shed UI showing the constant-width drawing and live component examples](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
+[![Wheel Shed UI with a working constant-width drawing and a sortable file table](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
 
 ## Try it
 

@@ -4,7 +4,7 @@
 
 [文档](https://wheelshed.github.io/ui/docs/introduction/) · [51 个组件](https://wheelshed.github.io/ui/components/) · [组合示例](https://wheelshed.github.io/ui/blocks/file-table/) · [工作台](https://wheelshed.github.io/ui/bench/) · [English](README.md)
 
-[![Wheel Shed UI 首页与交互示例](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
+[![Wheel Shed UI 首页的等宽曲线制图工具和可排序文件表格](apps/docs/public/preview.png)](https://wheelshed.github.io/ui/)
 
 ## 试用
 
