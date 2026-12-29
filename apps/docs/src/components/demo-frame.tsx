@@ -7,9 +7,10 @@ import { projectPath } from "../docs/distribution";
 import { exampleCode } from "../docs/examples";
 import type { Locale } from "../docs/i18n";
 import type { InstallOptions } from "../docs/install";
+import { usage } from "../docs/usage";
 import { CodeBlock } from "./code-block";
 import { CopyButton } from "./copy";
-import { ExampleControls, ExampleUsage } from "./example-controls";
+import { ExampleControls } from "./example-controls";
 import { LiveExample } from "./live-example";
 import { Hint } from "./navigation";
 import { PreviewRuler, usePreviewWidth } from "./preview-ruler";
@@ -38,6 +39,7 @@ export function DemoFrame({
   const [settings, setSettings] = controlState ?? localState;
   const original = exampleCode(source, options.local);
   const code = configure(original, fields, settings);
+  const jsx = usage(id, settings, locale);
   const url = import.meta.env.BASE_URL + projectPath(id, locale, options.local);
   const reset = zh ? "重置示例" : "Reset example";
   return (
@@ -149,8 +151,22 @@ export function DemoFrame({
             locale={locale}
           />
         )}
-        {fields.length > 0 && !showCode && (
-          <ExampleUsage fields={fields} values={settings} source={source} />
+        {jsx && !showCode && (
+          <div className="example-usage">
+            <code>
+              {jsx.split(/("[^"]*"|[{]\w+[}]|<\/?\w+)/g).map((part, index) => {
+                if (part.startsWith("<")) return <strong key={index}>{part}</strong>;
+                if (part.startsWith('"') || part.startsWith("{")) return <b key={index}>{part}</b>;
+                return part;
+              })}
+            </code>
+            <CopyButton
+              key={jsx}
+              locale={locale}
+              text={jsx}
+              label={zh ? "复制 JSX 片段" : "Copy JSX snippet"}
+            />
+          </div>
         )}
       </TabsPanel>
       <TabsPanel value="code" className="min-w-0 overflow-hidden border-t border-ws-rule pt-0">

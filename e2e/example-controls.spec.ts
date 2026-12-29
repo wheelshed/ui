@@ -48,8 +48,13 @@ test("preview, clipboard and Vite download agree after editing and switching imp
   await loading.press("Space");
   await frame.getByRole("switch", { name: "Disabled" }).click();
   await expect(demo).toBeDisabled();
-  await expect(frame.locator(".example-usage")).toHaveText(
-    '<ButtonDemo variant="destructive" size="lg" disabled />',
+  await expect(frame.locator(".example-usage code")).toHaveText(
+    '<Button variant="destructive" size="lg" disabled>Add to project</Button>',
+  );
+  await frame.getByRole("button", { name: "Copy JSX snippet" }).click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-copy",
+    '<Button variant="destructive" size="lg" disabled>Add to project</Button>',
   );
   await page.getByRole("button", { name: "Copy Markdown" }).click();
   await expect(page.locator("body")).toHaveAttribute("data-copy", /variant = "destructive"/);

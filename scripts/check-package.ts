@@ -5,9 +5,11 @@ import path from "node:path";
 import ts from "typescript";
 import { BLOCKS, blockId, blockUsage } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
+import { controls } from "../apps/docs/src/docs/controls";
 import { PACKAGE_SPEC, RELEASE, REPO } from "../apps/docs/src/docs/distribution";
 import { reference } from "../apps/docs/src/docs/reference";
 import { EXAMPLES } from "../apps/docs/src/docs/registry";
+import { usage } from "../apps/docs/src/docs/usage";
 import { checkExampleProject } from "./check-example-project.ts";
 import { localizeExample } from "./localize-example.ts";
 
@@ -114,7 +116,19 @@ try {
     const source = read(path.join(docs, "src", isBlock ? "blocks" : "examples", `${id}.tsx`));
     for (const locale of ["en", "zh"] as const) {
       const localized = await localizeExample(source, locale);
-      write(`package/${locale}/${id}.tsx`, localized);
+      // Check every interactive prop choice in the same import scope as its example.
+      const variants =
+        controls[id]?.flatMap(({ prop, values }) =>
+          (values ?? [true, false]).map((value) => usage(id, { [prop]: value }, locale)),
+        ) ?? [];
+      const checked = [
+        localized,
+        ...variants.map((jsx) => {
+          assert.ok(jsx.startsWith("<"), `Missing public JSX for ${id}`);
+          return `void (${jsx});`;
+        }),
+      ].join("\n");
+      write(`package/${locale}/${id}.tsx`, checked);
       const local = localized.replaceAll("@wheelshed/ui/", "@/components/ui/");
       checkExampleProject(docs, id, locale, true, local);
       checkExampleProject(docs, id, locale, false, localized);
@@ -122,7 +136,10 @@ try {
         const name = blockId(id, locale);
         assert.equal(read(path.join(dir, "components", `${name}.tsx`)), local);
       } else {
-        write(`registry/${locale}/${id}.tsx`, local);
+        write(
+          `registry/${locale}/${id}.tsx`,
+          checked.replaceAll("@wheelshed/ui/", "@/components/ui/"),
+        );
       }
     }
   }

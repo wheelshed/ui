@@ -71,30 +71,3 @@ export function ExampleControls({ fields, values, onChange, locale }: Props) {
     </fieldset>
   );
 }
-
-export function ExampleUsage({
-  fields,
-  values,
-  source,
-}: Pick<Props, "fields" | "values"> & { source: string }) {
-  const name = source.match(/export default function (\w+)\(/)?.[1];
-  if (!name) return null;
-  return (
-    <code className="example-usage">
-      &lt;<strong>{name}</strong>
-      {fields.map(({ prop, initial }) => {
-        const value = values[prop] ?? initial;
-        if (value === false && initial === false) return null;
-        const literal = typeof value === "string" ? JSON.stringify(value) : `{${value}}`;
-        return (
-          <span key={prop}>
-            {" "}
-            {prop}
-            {value !== true && <>={<b>{literal}</b>}</>}
-          </span>
-        );
-      })}
-      {" />"}
-    </code>
-  );
-}
