@@ -154,6 +154,14 @@ body {
   flex-direction: column;
   gap: 10px;
 }
+#share .sample-root.comparison {
+  flex-direction: column;
+  gap: 26px;
+}
+#share .sample-root.comparison > * {
+  max-width: 240px;
+  width: 100%;
+}
 #share .sample-root > [data-slot="autocomplete-popup"] {
   order: 1;
   width: 288px;

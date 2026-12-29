@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "@playwright/test";
 import { preview } from "vite";
-import { absoluteHref, homeHref } from "../src/docs/distribution";
+import { absoluteHref, benchHref, homeHref } from "../src/docs/distribution";
 import { type PageInfo, pages } from "../src/docs/pages";
 import { resolveRoute } from "../src/docs/registry";
 
@@ -33,18 +33,25 @@ const demos: Record<string, string> = {
 async function capture(page: Page, base: string, info: PageInfo) {
   const { component, block, guide } = resolveRoute(info.href);
   const theme = guide?.slug === "styling";
+  const comparison = info.href === benchHref;
   const entry = component ?? block;
   const slug = entry?.slug ?? "";
-  const selector = theme
-    ? "[data-theme-editor] > div:first-child"
-    : entry
-      ? `[data-example="${demos[slug] ?? slug}"] .demo-preview`
-      : ".specimen .wheel";
-  await page.goto(new URL(entry || theme ? info.href : homeHref, base).href, {
+  const selector = comparison
+    ? ".compare-stages .demo-preview"
+    : theme
+      ? "[data-theme-editor] > div:first-child"
+      : entry
+        ? `[data-example="${demos[slug] ?? slug}"] .demo-preview`
+        : ".specimen .wheel";
+  await page.goto(new URL(entry || theme || comparison ? info.href : homeHref, base).href, {
     waitUntil: "domcontentloaded",
   });
   const example = page.locator(selector).first();
   await example.waitFor({ state: "visible" });
+  if (comparison) {
+    await page.locator(`${selector} [data-slot="select-trigger"]`).waitFor();
+    await page.locator(`${selector} [data-slot="combobox-input"]`).waitFor();
+  }
   await page.waitForFunction((selector) => {
     const target = document.querySelector(selector);
     return (
@@ -71,7 +78,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({ content: styles });
   await page.evaluate(
-    ({ sample, title, description, address, width, scale, overlay, trigger, home }) => {
+    ({ sample, title, description, address, width, scale, overlay, trigger, home, comparison }) => {
       const source = document.querySelector(sample)!;
       const art = document.createElement("div");
       art.id = "share";
@@ -97,7 +104,12 @@ async function capture(page: Page, base: string, info: PageInfo) {
       }
       const center = make(board, "div", "sample-root");
       center.style.width = `${width}px`;
-      if (overlay || source instanceof SVGElement) center.append(source.cloneNode(true));
+      if (comparison) {
+        center.classList.add("comparison");
+        for (const preview of document.querySelectorAll(sample)) {
+          for (const child of preview.children) center.append(child.cloneNode(true));
+        }
+      } else if (overlay || source instanceof SVGElement) center.append(source.cloneNode(true));
       else for (const child of source.children) center.append(child.cloneNode(true));
       if (trigger) {
         center.classList.add("floating");
@@ -128,6 +140,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
     },
     {
       sample,
+      comparison,
       home: info.href === homeHref,
       title: info.href === homeHref ? "Tools for making tools." : info.title.en,
       description:
@@ -139,8 +152,8 @@ async function capture(page: Page, base: string, info: PageInfo) {
         : info.href === homeHref
           ? "wheelshed.github.io/ui"
           : `wheelshed.github.io${info.href.slice(0, -1)}`,
-      width: theme ? 640 : block ? 760 : entry ? 368 : 486,
-      scale: block ? 0.665 : entry ? 2.15 : 1.03,
+      width: theme ? 640 : block ? 760 : entry || comparison ? 368 : 486,
+      scale: block ? 0.665 : entry || comparison ? 2.15 : 1.03,
       overlay: !!theme || overlays.has(slug),
       trigger:
         slug === "tooltip"
