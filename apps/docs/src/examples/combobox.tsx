@@ -13,10 +13,14 @@ import { Field, FieldLabel } from "@wheelshed/ui/field";
 
 const frameworks = ["Astro", "Next.js", "React Router", "TanStack Start", "Vite"];
 
-export default function FrameworkPicker({ zh = false } = {}) {
+export default function FrameworkPicker({
+  autoHighlight = false,
+  disabled = false,
+  zh = false,
+} = {}) {
   return (
     <Field className="w-full max-w-64">
-      <Combobox items={frameworks}>
+      <Combobox items={frameworks} autoHighlight={autoHighlight} disabled={disabled}>
         <FieldLabel>{zh ? "框架" : "Framework"}</FieldLabel>
         <ComboboxInputGroup>
           <ComboboxInput placeholder={zh ? "搜索框架…" : "Search frameworks…"} />

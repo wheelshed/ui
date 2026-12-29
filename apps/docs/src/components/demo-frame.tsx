@@ -1,7 +1,7 @@
 import { Button } from "@wheelshed/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
-import { CodeXml, Eye, RotateCcw, Ruler } from "lucide-react";
-import { type CSSProperties, useState } from "react";
+import { ChevronDown, CodeXml, Eye, RotateCcw, Ruler } from "lucide-react";
+import { type CSSProperties, useId, useState } from "react";
 import { configure, controls, type Settings } from "../docs/controls";
 import { projectPath } from "../docs/distribution";
 import { exampleCode } from "../docs/examples";
@@ -15,6 +15,48 @@ import { LiveExample } from "./live-example";
 import { Hint } from "./navigation";
 import { PreviewRuler, usePreviewWidth } from "./preview-ruler";
 import { ProjectDownload } from "./project-download";
+
+function UsageSnippet({ jsx, locale }: { jsx: string; locale: Locale }) {
+  const zh = locale === "zh";
+  const id = useId();
+  const [expanded, setExpanded] = useState(false);
+  const lines = jsx.split("\n");
+  const folded = lines.length > 3 && !expanded;
+  const visible = folded ? lines.slice(0, 2).join("\n") : jsx;
+  return (
+    <div className="example-usage">
+      <code id={id} data-folded={folded || undefined}>
+        {visible.split(/("[^"]*"|[{]\w+[}]|<\/?\w+)/g).map((part, index) => {
+          if (part.startsWith("<")) return <strong key={index}>{part}</strong>;
+          if (part.startsWith('"') || part.startsWith("{")) return <b key={index}>{part}</b>;
+          return part;
+        })}
+      </code>
+      <div className="snippet-actions">
+        {lines.length > 3 && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={
+              expanded ? (zh ? "收起 JSX" : "Collapse JSX") : zh ? "展开 JSX" : "Expand JSX"
+            }
+            aria-expanded={expanded}
+            aria-controls={id}
+            onClick={() => setExpanded(!expanded)}
+          >
+            <ChevronDown />
+          </Button>
+        )}
+        <CopyButton
+          key={jsx}
+          locale={locale}
+          text={jsx}
+          label={zh ? "复制 JSX 片段" : "Copy JSX snippet"}
+        />
+      </div>
+    </div>
+  );
+}
 
 export function DemoFrame({
   id,
@@ -151,23 +193,7 @@ export function DemoFrame({
             locale={locale}
           />
         )}
-        {jsx && !showCode && (
-          <div className="example-usage">
-            <code>
-              {jsx.split(/("[^"]*"|[{]\w+[}]|<\/?\w+)/g).map((part, index) => {
-                if (part.startsWith("<")) return <strong key={index}>{part}</strong>;
-                if (part.startsWith('"') || part.startsWith("{")) return <b key={index}>{part}</b>;
-                return part;
-              })}
-            </code>
-            <CopyButton
-              key={jsx}
-              locale={locale}
-              text={jsx}
-              label={zh ? "复制 JSX 片段" : "Copy JSX snippet"}
-            />
-          </div>
-        )}
+        {jsx && !showCode && <UsageSnippet jsx={jsx} locale={locale} />}
       </TabsPanel>
       <TabsPanel value="code" className="min-w-0 overflow-hidden border-t border-ws-rule pt-0">
         <CodeBlock code={code} bare locale={locale} />

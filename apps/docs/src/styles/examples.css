@@ -228,6 +228,20 @@
   color: var(--ws-muted);
   overflow-wrap: anywhere;
 }
+.example-usage code {
+  white-space: pre-wrap;
+}
+.example-usage [data-folded]::after {
+  content: " …";
+}
+.snippet-actions {
+  flex: none;
+  align-self: start;
+  display: flex;
+}
+.snippet-actions [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
 .example-usage strong {
   color: var(--ws-ink);
 }

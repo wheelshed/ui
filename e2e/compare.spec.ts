@@ -87,3 +87,40 @@ test("a compact comparison can change numeric controls and follow each docs link
   await second.getByRole("link", { name: "Docs" }).click();
   await expect(page.locator("h1")).toHaveText("Number Field");
 });
+
+test("the default pair shows real controls, full JSX and keyboard filtering", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async (text: string) => (document.body.dataset.snippet = text) },
+    });
+  });
+  await page.goto(benchHref);
+  const left = page.getByRole("article", { name: "First component" });
+  const right = page.getByRole("article", { name: "Second component" });
+  await expect(left.locator(".example-usage code")).toContainText("<Select ");
+  const snippet = right.locator(".example-usage code");
+  await expect(snippet).toContainText("<Combobox");
+  await right.getByRole("switch", { name: "Highlight first match" }).click();
+  await expect(snippet).toContainText("<Combobox autoHighlight");
+  await right.getByRole("button", { name: "Copy JSX snippet" }).click();
+  await right.getByRole("button", { name: "Expand JSX" }).click();
+  await expect(snippet).toContainText("<ComboboxItem");
+  expect(await page.locator("body").getAttribute("data-snippet")).toEqual(
+    await snippet.textContent(),
+  );
+  await right.getByRole("button", { name: "Collapse JSX" }).click();
+  const input = right.getByRole("combobox", { name: "Framework" });
+  await input.fill("vi");
+  await expect(page.getByRole("option", { name: "Vite" })).toHaveAttribute("data-highlighted", "");
+  await input.press("Enter");
+  await expect(input).toHaveValue("Vite");
+  await right.getByRole("switch", { name: "Disabled" }).click();
+  await expect(input).toBeDisabled();
+  await expect(page).toHaveURL(/1.autoHighlight=true&1.disabled=true/);
+  await page.reload();
+  await expect(input).toBeDisabled();
+  await right.getByRole("tab", { name: "Code" }).click();
+  await expect(right.locator("pre")).toContainText("autoHighlight = true");
+  await expect(right.locator("pre")).toContainText("disabled = true");
+});

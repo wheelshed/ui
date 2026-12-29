@@ -67,6 +67,14 @@ export const controls: Record<string, Control[]> = {
     disabled,
   ],
   "number-field": [{ prop: "step", label: step, initial: 2, values: [1, 2, 5, 10] }, disabled],
+  combobox: [
+    {
+      prop: "autoHighlight",
+      label: { en: "Highlight first match", zh: "高亮首个匹配项" },
+      initial: false,
+    },
+    disabled,
+  ],
   select: [
     {
       prop: "alignItemWithTrigger",

@@ -41,11 +41,64 @@ export function usage(id: string, values: Settings, locale: Locale) {
     case "textarea":
       return `<Textarea${props("rows", "disabled")} maxLength={240} aria-label="${zh ? "评论" : "Comment"}" />`;
     case "slider":
-      return `<Slider defaultValue={64}${props("step", "disabled")}><SliderLabel>${zh ? "不透明度" : "Opacity"}</SliderLabel><SliderControl${props("ticks")} /></Slider>`;
+      return `<Slider defaultValue={64}${props("step", "disabled")}>
+  <SliderLabel>${zh ? "不透明度" : "Opacity"}</SliderLabel>
+  <SliderControl${props("ticks")} />
+</Slider>`;
     case "number-field":
-      return `<NumberField defaultValue={48}${props("step", "disabled")}><NumberFieldGroup unit="mm" /></NumberField>`;
+      return `<Field name="width">
+  <NumberField min={10} max={100} defaultValue={48}${props("step", "disabled")}>
+    <FieldLabel>${zh ? "画板宽度" : "Canvas width"}</FieldLabel>
+    <NumberFieldGroup unit="mm" />
+  </NumberField>
+</Field>`;
     case "select":
-      return `<Select defaultValue="medium"${disabled}><SelectTrigger><SelectValue /></SelectTrigger><SelectPopup${props("alignItemWithTrigger")}><SelectItem value="medium">${zh ? "中" : "Medium"}</SelectItem></SelectPopup></Select>`;
+      return `<Select defaultValue="medium"${disabled}>
+  <SelectLabel>${zh ? "优先级" : "Priority"}</SelectLabel>
+  <SelectTrigger><SelectValue /></SelectTrigger>
+  <SelectPopup${props("alignItemWithTrigger")}>
+    <SelectItem value="low">${zh ? "低" : "Low"}</SelectItem>
+    <SelectItem value="medium">${zh ? "中" : "Medium"}</SelectItem>
+    <SelectItem value="high">${zh ? "高" : "High"}</SelectItem>
+    <SelectItem value="urgent">${zh ? "紧急" : "Urgent"}</SelectItem>
+  </SelectPopup>
+</Select>`;
+    case "combobox":
+      return `<Combobox${props("autoHighlight", "disabled")}
+  items={[
+    "Astro", "Next.js", "React Router", "TanStack Start", "Vite",
+  ]}
+>
+  <ComboboxInputGroup>
+    <ComboboxInput aria-label="${zh ? "框架" : "Framework"}" />
+    <ComboboxClear aria-label="${zh ? "清空" : "Clear"}" />
+    <ComboboxTrigger aria-label="${zh ? "显示选项" : "Toggle options"}" />
+  </ComboboxInputGroup>
+  <ComboboxPopup>
+    <ComboboxEmpty>${zh ? "没有匹配的框架" : "No frameworks found"}</ComboboxEmpty>
+    <ComboboxList>
+      {(item: string) => (
+        <ComboboxItem key={item} value={item}>{item}</ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxPopup>
+</Combobox>`;
+    case "dialog":
+      return `<Dialog>
+  <DialogTrigger render={<Button />}>${zh ? "重命名" : "Rename"}</DialogTrigger>
+  <DialogPopup closeLabel="${zh ? "关闭" : "Close"}">
+    <DialogTitle>${zh ? "重命名项目" : "Rename project"}</DialogTitle>
+    <Input aria-label="${zh ? "名称" : "Name"}" defaultValue="Atlas" />
+  </DialogPopup>
+</Dialog>`;
+    case "drawer":
+      return `<Drawer swipeDirection="right">
+  <DrawerTrigger render={<Button />}>${zh ? "偏好设置" : "Preferences"}</DrawerTrigger>
+  <DrawerPopup side="right" closeLabel="${zh ? "关闭" : "Close"}">
+    <DrawerTitle>${zh ? "偏好设置" : "Preferences"}</DrawerTitle>
+    <label><Switch defaultChecked /> ${zh ? "显示参考线" : "Show guides"}</label>
+  </DrawerPopup>
+</Drawer>`;
     default:
       return "";
   }

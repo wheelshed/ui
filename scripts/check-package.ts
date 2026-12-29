@@ -121,9 +121,11 @@ try {
         controls[id]?.flatMap(({ prop, values }) =>
           (values ?? [true, false]).map((value) => usage(id, { [prop]: value }, locale)),
         ) ?? [];
+      const baseUsage = usage(id, {}, locale);
+      if (baseUsage) variants.push(baseUsage);
       const checked = [
         localized,
-        ...variants.map((jsx) => {
+        ...Array.from(new Set(variants), (jsx) => {
           assert.ok(jsx.startsWith("<"), `Missing public JSX for ${id}`);
           return `void (${jsx});`;
         }),
