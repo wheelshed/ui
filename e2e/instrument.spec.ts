@@ -80,6 +80,23 @@ test("play is opt-in, and manual adjustments stop the turn", async ({ page }) =>
 
 test.describe("pocket workbench", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: "reduce" });
+  test("the parts and group install are a tap from the drawing", async ({ page }) => {
+    await page.goto(homeHref);
+    const parts = page.getByRole("button", { name: "Built with" });
+    const install = page.getByRole("link", { name: "Install all 6" });
+    await expect(install).toBeInViewport({ ratio: 1 });
+    await expect(parts).toHaveAttribute("aria-expanded", "false");
+    for (const target of [parts, install, page.getByRole("button", { name: "Reset geometry" })]) {
+      const box = (await target.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    }
+    await parts.tap();
+    await expect(parts).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".parts-list [data-part]:visible")).toHaveCount(6);
+    await install.tap();
+    await expect(page.getByRole("heading", { name: "6 selected" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Copy command" })).toBeInViewport();
+  });
   test("unit, dimensions and drawing stay usable on touch", async ({ page }) => {
     await page.goto(homeHref);
     const unit = page.getByRole("combobox", { name: /Unit/ });

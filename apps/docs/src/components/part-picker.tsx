@@ -32,11 +32,13 @@ function CommandText({ command, locale }: { command: string; locale: Locale }) {
           <strong>{prefix}</strong>
           {urls.map((url) => {
             const cut = url.lastIndexOf("/") + 1;
+            const folder = url.lastIndexOf("/", cut - 2);
             return (
               <Fragment key={url}>
                 {" "}
                 <span>
-                  <i>{url.slice(0, cut)}</i>
+                  <i>{url.slice(0, folder)}</i>
+                  {url.slice(folder, cut)}
                   <b>{url.slice(cut)}</b>
                 </span>
               </Fragment>

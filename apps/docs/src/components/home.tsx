@@ -1,15 +1,17 @@
 import { Button } from "@wheelshed/ui/button";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import FileTable from "../blocks/file-table";
+import { BLOCKS, blockHref } from "../docs/blocks";
 import { CATALOG } from "../docs/catalog";
 import { catalogHref } from "../docs/distribution";
 import type { Locale } from "../docs/i18n";
-import { guideHref } from "../docs/registry";
-import { ComponentGrid } from "./component-grid";
+import { componentHref, guideHref } from "../docs/registry";
 import { Instrument } from "./instrument";
 import { Footer } from "./navigation";
 
-const featured = ["button", "toolbar", "combobox", "dialog"].map(
-  (slug) => CATALOG.find((item) => item.slug === slug)!,
+const files = BLOCKS.find((block) => block.slug === "file-table")!;
+const tableParts = CATALOG.filter(({ slug }) =>
+  ["button", "checkbox", "input", "select", "table"].includes(slug),
 );
 
 export default function Home({ locale }: { locale: Locale }) {
@@ -51,15 +53,23 @@ export default function Home({ locale }: { locale: Locale }) {
           </div>
         </div>
         <Instrument locale={locale} />
-        <section className="home-index">
-          <div className="section-heading">
-            <h2 className="section-title">{zh ? "组件目录" : "Component index"}</h2>
-            <a href={catalogHref}>
-              {zh ? `全部 ${CATALOG.length} 个组件` : `View all ${CATALOG.length}`}
+        <section className="home-files" aria-labelledby="file-heading">
+          <div className="file-intro">
+            <h2 id="file-heading">{files.title[locale]}</h2>
+            <p>{files.description[locale]}</p>
+            <ul aria-label={zh ? "表格使用的组件" : "Table components"}>
+              {tableParts.map((item) => (
+                <li key={item.slug}>
+                  <a href={componentHref(item.slug)}>{zh ? item.titleZh : item.title}</a>
+                </li>
+              ))}
+            </ul>
+            <a href={blockHref(files.slug)}>
+              {zh ? "查看源码与安装" : "Source and install"}
               <ArrowUpRight className="size-4" />
             </a>
           </div>
-          <ComponentGrid entries={featured} locale={locale} compact />
+          <FileTable zh={zh} />
         </section>
       </main>
       <Footer locale={locale} />

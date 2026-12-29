@@ -31,6 +31,8 @@ test("open the instrument's parts, edit the selection, change manager and copy",
   expect(await command.textContent()).toEqual(first);
   const visible = command.locator("b");
   await expect(visible.first()).toHaveText("number-field.json");
+  await command.press("Control+a");
+  expect(await page.evaluate(() => getSelection()?.toString())).toBe(first);
   await page.getByRole("button", { name: "Show full URLs" }).click();
   await expect(page.getByRole("button", { name: "Shorten URLs" })).toHaveAttribute(
     "aria-expanded",

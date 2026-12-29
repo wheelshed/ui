@@ -1,5 +1,7 @@
 import { readFile } from "node:fs/promises";
 import type { Page } from "@playwright/test";
+import { blockHref } from "../apps/docs/src/docs/blocks";
+import { homeHref } from "../apps/docs/src/docs/distribution";
 import { expect, test } from "./fixture";
 
 async function download(page: Page, name: RegExp) {
@@ -12,6 +14,22 @@ async function download(page: Page, name: RegExp) {
     content: await readFile(await download.path(), "utf8"),
   };
 }
+
+test("the home file table exports the filtered selection and opens its working source", async ({
+  page,
+}) => {
+  await page.goto(homeHref);
+  await page.getByRole("searchbox", { name: "Search files" }).fill(".svg");
+  await expect(page.locator("tbody tr")).toHaveCount(2);
+  await page.getByRole("button", { name: "Size", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Select Cam profile.svg" }).check();
+  const csv = await download(page, /Export CSV/);
+  expect(csv.content.trim()).toBe('Name,Revision,Bytes\r\n"Cam profile.svg","B.02",18600');
+  await page.getByRole("link", { name: "Source and install" }).click();
+  await expect(page).toHaveURL(blockHref("file-table"));
+  await page.getByRole("tab", { name: "Code", exact: true }).click();
+  await expect(page.locator(".example pre")).toContainText("function FileTable");
+});
 
 test("sorting, filtering and mixed selection determine what the file table exports", async ({
   page,

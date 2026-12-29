@@ -24,15 +24,7 @@ function ButtonCounter({ locale }: { locale: Locale }) {
   );
 }
 
-export function ComponentGrid({
-  entries,
-  locale,
-  compact = false,
-}: {
-  entries: Entry[];
-  locale: Locale;
-  compact?: boolean;
-}) {
+export function ComponentGrid({ entries, locale }: { entries: Entry[]; locale: Locale }) {
   const zh = locale === "zh";
   return (
     <div className="component-grid">
@@ -50,7 +42,7 @@ export function ComponentGrid({
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </h3>
-          {!compact && <p>{item.description[locale]}</p>}
+          <p>{item.description[locale]}</p>
           <div className="sample-display">
             {item.slug === "button" ? (
               <ButtonCounter locale={locale} />

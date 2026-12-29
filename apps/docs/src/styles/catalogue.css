@@ -128,11 +128,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.home-index .component-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 2px solid var(--keyline);
-  border-left: 1px solid var(--keyline);
-}
 .sample {
   --pad: clamp(1rem, 1.4vw, 1.375rem);
   display: grid;
@@ -162,12 +157,6 @@
   flex: none;
   align-self: center;
 }
-.home-index .sample {
-  grid-row: span 2;
-}
-.home-index .sample h3 {
-  padding-bottom: 1rem;
-}
 .sample-name {
   font: 700 clamp(1.25rem, 1.55vw, 1.5rem) / 1.2 var(--display);
   letter-spacing: -0.04em;
@@ -196,9 +185,6 @@
   padding: 1rem var(--pad);
   background-color: var(--blueprint);
   border-top: 1px solid var(--ws-rule);
-}
-.home-index .sample-display {
-  min-height: 6.25rem;
 }
 .sample:focus-within {
   background: color-mix(in srgb, var(--ws-surface) 45%, var(--ws-bg));
@@ -381,13 +367,11 @@
   font-style: normal;
 }
 .command-lines:not([data-full]) i {
-  direction: rtl;
-  display: inline-block;
-  max-width: 5ch;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  vertical-align: bottom;
+  font-size: 0;
+}
+.command-lines:not([data-full]) i::before {
+  content: "…";
+  font-size: 0.75rem;
 }
 .command-lines button {
   border-top: 1px solid var(--ws-rule);
@@ -404,9 +388,6 @@
 }
 @media (width < 76rem) {
   .component-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .home-index .component-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .catalogue-heading {
@@ -477,8 +458,7 @@
   .catalogue-body {
     border-inline: 0;
   }
-  .catalogue-page .component-grid,
-  .home-index .component-grid {
+  .catalogue-page .component-grid {
     grid-template-columns: minmax(0, 1fr);
     border-left: 0;
     margin: 0;
@@ -494,8 +474,7 @@
   .sample :where(h3) a {
     gap: 0.625rem;
   }
-  .sample-display,
-  .home-index .sample-display {
+  .sample-display {
     min-height: 5rem;
     padding-block: 1rem;
   }

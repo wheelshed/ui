@@ -13,7 +13,7 @@ import {
 } from "@wheelshed/ui/select";
 import { Slider, SliderControl, SliderLabel, SliderValue } from "@wheelshed/ui/slider";
 import { Switch } from "@wheelshed/ui/switch";
-import { ArrowLeftRight, ArrowUpRight, Download, RotateCcw } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, ChevronDown, Download, RotateCcw } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { CATALOG, partNumber } from "../docs/catalog";
 import { collectionHref } from "../docs/collection";
@@ -40,16 +40,30 @@ const parts = ["number-field", "select", "slider", "switch", "drafting-canvas", 
 
 function Parts({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  const title = zh ? "使用的组件" : "Built with";
   return (
-    <div className="parts-list">
+    <div className="parts-list" data-open={open || undefined}>
       <div className="parts-heading">
-        <h2 className="bench-caption">{zh ? "使用的组件" : "Built with"}</h2>
+        <h2 className="bench-caption">
+          <span>{title}</span>
+          <button
+            type="button"
+            className="ws-focus"
+            aria-controls={id}
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {title} <ChevronDown size={16} aria-hidden="true" />
+          </button>
+        </h2>
         <a href={collectionHref({ install: true, selected: parts.map((part) => part.slug) })}>
           {zh ? `安装这 ${parts.length} 个` : `Install all ${parts.length}`}{" "}
           <ArrowUpRight className="size-3.5" />
         </a>
       </div>
-      <ul>
+      <ul id={id}>
         {parts.map((part) => (
           <li key={part.slug}>
             <a data-part={part.slug} href={componentHref(part.slug)}>
@@ -193,7 +207,7 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
             aria-label={expanded ? undefined : zh ? "重置几何参数" : "Reset geometry"}
           >
             <RotateCcw className="size-3.5" />
-            {zh ? "重置" : "Reset"}
+            <span>{zh ? "重置" : "Reset"}</span>
           </Button>
         </div>
         <Width locale={locale} unit={unit} mm={mm} setMm={setMm} setUnit={setUnit} />
