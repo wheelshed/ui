@@ -1,6 +1,6 @@
 import { Button } from "@wheelshed/ui/button";
 import { ArrowRight, ArrowUpRight, FolderDown } from "lucide-react";
-import { lazy, type ReactNode, Suspense } from "react";
+import { lazy, type ReactNode } from "react";
 import { CodeBlock } from "../components/code-block";
 import { DemoFrame } from "../components/demo-frame";
 import { Install } from "../components/install";
@@ -269,9 +269,8 @@ export default function Page() {
                   ? "选择强调色和圆角，在浅色与深色预览中试用控件。编辑器会根据纸面和石墨底色分别调整滑轨与焦点色。把生成的 CSS 放在全局样式导入之后。"
                   : "Pick an accent and a corner radius. Try the controls in both previews. Slider fills and focus outlines adjust for contrast on vellum and graphite. Paste the CSS after your global imports."}
               </p>
-              <Suspense fallback={<span role="status">{zh ? "载入中…" : "Loading…"}</span>}>
-                <ThemeEditor locale={locale} />
-              </Suspense>
+              {/* Use the guide's Suspense boundary so following anchors have their final offsets. */}
+              <ThemeEditor locale={locale} />
               <a className="text-link" href={`${REPO}/blob/main/packages/ui/src/styles/tokens.css`}>
                 {zh ? "查看全部变量" : "View all tokens"}
               </a>

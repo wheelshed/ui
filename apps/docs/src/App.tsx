@@ -28,6 +28,7 @@ export function App() {
   const [searching, setSearching] = useState(false);
   const route = resolveRoute(address);
   const { href } = route;
+  const anchored = !!(route.section && (route.component || route.guide));
   const zh = locale === "zh";
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -63,8 +64,10 @@ export function App() {
     };
   }, []);
   useLayoutEffect(() => {
-    if (href) window.scrollTo({ top: 0, behavior: "instant" });
-  }, [href]);
+    // The document owns its anchor, even when the target was already cached
+    // and the child's layout effect ran before this one.
+    if (href && !anchored) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [href, anchored]);
   return (
     <TooltipProvider delay={400}>
       <button

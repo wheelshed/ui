@@ -97,7 +97,13 @@ test("a project can opt into the same ink palette as a live example", async ({ p
   await page.goto(guideHref("installation"));
   await page.getByRole("link", { name: "Use the docs color palette" }).first().click();
   await expect(page).toHaveURL(/docs\/styling\/\?section=ink$/);
-  await expect(page.getByRole("heading", { name: "Blue ink palette" })).toBeInViewport();
+  const palette = page.getByRole("heading", { name: "Blue ink palette" });
+  await expect(page.locator("[data-theme-editor]")).toBeAttached();
+  await expect(palette).toBeInViewport();
+  // The same jump must land correctly with both guides already in memory.
+  await page.goBack();
+  await page.getByRole("link", { name: "Use the docs color palette" }).first().click();
+  await expect(palette).toBeInViewport();
   const file = await readFile("apps/docs/src/styles/ink.css", "utf8");
   const link = page.getByRole("link", { name: "Download ink.css" });
   const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);

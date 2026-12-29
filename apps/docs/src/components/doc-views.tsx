@@ -115,7 +115,11 @@ function Layout({
   const ids = sections.map((t) => t.id).join(" ");
   const [active, setActive] = useState(section || sections[0]?.id);
   useLayoutEffect(() => {
-    if (!section || !ids.split(" ").includes(section)) return;
+    if (!section) return;
+    if (!ids.split(" ").includes(section)) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     document.getElementById(section)?.scrollIntoView({ block: "start", behavior: "instant" });
   }, [section, ids]);
   useEffect(() => {
