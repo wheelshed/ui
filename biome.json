@@ -6,6 +6,7 @@
       "apps/**",
       "scripts/**",
       "!**/.next",
+      "!**/.cloudflare",
       "!**/dist",
       "!**/out",
       "!**/.source",
