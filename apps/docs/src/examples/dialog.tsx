@@ -16,7 +16,7 @@ import { Input } from "@wheelshed/ui/input";
 import { Pencil } from "lucide-react";
 import { useState } from "react";
 
-export default function RenameProject({ zh = false } = {}) {
+export default function RenameProject() {
   const [name, setName] = useState("Atlas");
   const [draft, setDraft] = useState(name);
   const [open, setOpen] = useState(false);
@@ -30,16 +30,12 @@ export default function RenameProject({ zh = false } = {}) {
     >
       <DialogTrigger render={<Button className="max-w-full" />}>
         <Pencil />
-        <span className="truncate">
-          {zh ? "重命名" : "Rename"} {name}
-        </span>
+        <span className="truncate">重命名 {name}</span>
       </DialogTrigger>
-      <DialogPopup closeLabel={zh ? "关闭" : "Close"}>
+      <DialogPopup closeLabel="关闭">
         <DialogHeader>
-          <DialogTitle>{zh ? "重命名项目" : "Rename project"}</DialogTitle>
-          <DialogDescription>
-            {zh ? "新名称仅用于本次预览。" : "Changes apply to this preview only."}
-          </DialogDescription>
+          <DialogTitle>重命名项目</DialogTitle>
+          <DialogDescription>新名称仅用于本次预览。</DialogDescription>
         </DialogHeader>
         <form
           onSubmit={(event) => {
@@ -50,13 +46,13 @@ export default function RenameProject({ zh = false } = {}) {
           }}
         >
           <Field>
-            <FieldLabel>{zh ? "项目名称" : "Project name"}</FieldLabel>
+            <FieldLabel>项目名称</FieldLabel>
             <Input required maxLength={60} value={draft} onValueChange={setDraft} />
           </Field>
           <DialogFooter>
-            <DialogClose render={<Button />}>{zh ? "取消" : "Cancel"}</DialogClose>
+            <DialogClose render={<Button />}>取消</DialogClose>
             <Button type="submit" variant="solid" disabled={!draft.trim()}>
-              {zh ? "保存" : "Save"}
+              保存
             </Button>
           </DialogFooter>
         </form>

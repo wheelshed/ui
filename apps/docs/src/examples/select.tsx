@@ -7,21 +7,17 @@ import {
   SelectValue,
 } from "@wheelshed/ui/select";
 
-export default function Priority({
-  alignItemWithTrigger = false,
-  disabled = false,
-  zh = false,
-} = {}) {
+export default function Priority({ alignItemWithTrigger = false, disabled = false } = {}) {
   const priorities = [
-    { value: "low", label: zh ? "低" : "Low" },
-    { value: "medium", label: zh ? "中" : "Medium" },
-    { value: "high", label: zh ? "高" : "High" },
-    { value: "urgent", label: zh ? "紧急" : "Urgent" },
+    { value: "low", label: "低" },
+    { value: "medium", label: "中" },
+    { value: "high", label: "高" },
+    { value: "urgent", label: "紧急" },
   ];
   return (
     <div className="w-full max-w-56">
       <Select items={priorities} disabled={disabled} defaultValue="medium">
-        <SelectLabel>{zh ? "优先级" : "Priority"}</SelectLabel>
+        <SelectLabel>优先级</SelectLabel>
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>

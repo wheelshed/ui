@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "badge",
   "type": "registry:ui",
-  "title": "Badge",
-  "description": "Label a status or category in a small amount of space.",
+  "title": "徽标 Badge",
+  "description": "用简短文字标注状态或分类。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "class-variance-authority"

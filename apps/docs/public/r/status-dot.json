@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "status-dot",
   "type": "registry:ui",
-  "title": "Status Dot",
-  "description": "Pair a colored indicator with a short status label.",
+  "title": "状态点 Status Dot",
+  "description": "在状态文字旁标出对应的颜色。",
   "dependencies": [
     "class-variance-authority"
   ],

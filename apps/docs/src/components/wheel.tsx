@@ -11,7 +11,6 @@ import {
   useState,
 } from "react";
 import { defaults, type Unit, units } from "../docs/drawing";
-import type { Locale } from "../docs/i18n";
 import { bore, outline, polygon, pose, side, vertices } from "../docs/reuleaux";
 import { Hint } from "./navigation";
 
@@ -42,23 +41,9 @@ export function useRotation(initial: number) {
   };
 }
 
-export function RotationButton({
-  playing,
-  onClick,
-  locale,
-}: {
-  playing: boolean;
-  onClick: () => void;
-  locale: Locale;
-}) {
+export function RotationButton({ playing, onClick }: { playing: boolean; onClick: () => void }) {
   const Icon = playing ? Pause : Play;
-  const label = playing
-    ? locale === "zh"
-      ? "暂停旋转"
-      : "Pause rotation"
-    : locale === "zh"
-      ? "开始旋转"
-      : "Play rotation";
+  const label = playing ? "暂停旋转" : "开始旋转";
   return (
     <Hint label={label}>
       <Button size="icon-sm" aria-label={label} onClick={onClick}>
@@ -81,8 +66,6 @@ function bearing(x: number, y: number) {
   return (Math.atan2(y, x) * 180) / Math.PI;
 }
 
-// The adjacent slider is the keyboard and single-click equivalent. Only the
-// drawing itself captures touch, so a swipe on the paper still scrolls.
 function useTurn(angle: number, rotate: (n: number) => void) {
   const drag = useRef<Drag | null>(null);
   const [turning, setTurning] = useState(false);
@@ -105,7 +88,6 @@ function useTurn(angle: number, rotate: (n: number) => void) {
     const rect = target.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    // A tiny motion at the centre would sweep a very large arc. Scrub there instead.
     const scrub = Math.hypot(e.clientX - x, e.clientY - y) < rect.width * 0.19;
     const offset = angle - (scrub ? e.clientX : bearing(e.clientX - x, e.clientY - y));
     drag.current = { pointer: e.pointerId, x, y, offset, scrub, initial: angle };
@@ -141,14 +123,14 @@ function Dimensions({ half, dimension, font }: { half: number; dimension: string
   const size = dimension.length * font * 0.31 + 6;
   const gap = size < half - 9 ? size : 0;
   return (
-    <g stroke="currentColor" strokeWidth=".85">
+    <g stroke="currentColor" strokeWidth=".85" strokeOpacity=".65">
       <rect
         x={-half}
         y={-half}
         width={half * 2}
         height={half * 2}
         strokeDasharray="5 3"
-        opacity=".74"
+        opacity=".7"
       />
       {[-1, 1].map((sign) => (
         <g key={sign} transform={`scale(${sign} 1)`}>
@@ -207,7 +189,6 @@ export function Wheel({
   construction,
   bounds,
   scale,
-  locale,
   rotate,
   id,
   href,
@@ -219,12 +200,10 @@ export function Wheel({
   construction: boolean;
   bounds: boolean;
   scale: number;
-  locale: Locale;
   rotate: (n: number) => void;
   href?: string;
   unit: Unit;
 }) {
-  const zh = locale === "zh";
   const svg = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState({ width: 320, height: 320, span: 320 });
   useLayoutEffect(() => {
@@ -246,29 +225,26 @@ export function Wheel({
   const turn = useTurn(angle, rotate);
   const { transform, contacts } = pose(angle);
   const half = (side / 2) * scale;
-  // Keep the same scale while editing, zooming out only at the upper limit.
   const extent = Math.max(137, half + 37);
-  const offset = 9; // Extra space above the profile for the dimension line.
+  const offset = 9;
   const pxPerUnit = size.span / (extent * 2);
   const font = Math.min(15, Math.max(12, 12 * pxPerUnit)) / pxPerUnit;
-  // Four minor ruler ticks per square. A tick is a millimetre or 1/16 of an inch.
   const mmPerMark = unit === "in" ? units.in / 16 : 1;
   const step = ((pxPerUnit * side) / defaults.mm) * mmPerMark * 4;
   const hatch = `${id}-hatch`;
   return (
     <div className="paper">
       <div className="plate-caption">
-        <span>{zh ? "勒洛三角形" : "Reuleaux triangle"}</span>
+        <span>勒洛三角形</span>
         <div className="turn-hint">
-          <RotateCw aria-hidden="true" className="size-4" />
+          <RotateCw aria-hidden="true" className="size-3.5" />
           <span>
-            {zh ? "拖动" : "Drag"}
-            <span>{zh ? "图形旋转" : " to rotate"}</span>
+            拖动<span>图形旋转</span>
           </span>
         </div>
         {href && (
           <a href={href}>
-            {zh ? "打开工作台" : "Open workbench"} <ArrowUpRight className="size-4" />
+            打开工作台 <ArrowUpRight className="size-3.5" />
           </a>
         )}
       </div>
@@ -285,15 +261,11 @@ export function Wheel({
             className="wheel"
             viewBox={`${-extent} ${-extent - offset} ${extent * 2} ${extent * 2}`}
             fill="none"
-            aria-label={
-              locale === "zh"
-                ? `等宽 ${dimension} 的勒洛三角形，旋转 ${Math.round(angle)}°`
-                : `Reuleaux triangle with a constant width of ${dimension}, rotated ${Math.round(angle)}°`
-            }
+            aria-label={`等宽 ${dimension} 的勒洛三角形，旋转 ${Math.round(angle)}°`}
             role="img"
           >
             {construction && (
-              <g stroke="currentColor" strokeWidth=".6" strokeOpacity=".53">
+              <g stroke="currentColor" strokeWidth=".6" strokeOpacity=".26">
                 <path d="M-750 0H750M0 -250V250" strokeDasharray="12 4 1.5 4" />
                 <circle r={half} strokeDasharray="3 3" />
               </g>
@@ -303,14 +275,14 @@ export function Wheel({
               <path
                 d={outline + bore}
                 fillRule="evenodd"
-                fill={construction ? "var(--metal)" : "var(--arc)"}
-                fillOpacity={construction ? ".68" : "1"}
-                stroke="var(--arc)"
-                strokeWidth="2.6"
+                fill={construction ? "var(--metal)" : "var(--ws-ink)"}
+                fillOpacity={construction ? ".82" : "1"}
+                stroke="var(--ws-ink)"
+                strokeWidth="2.2"
                 vectorEffect="non-scaling-stroke"
               />
               {construction && (
-                <g stroke="var(--arc)" strokeWidth="1">
+                <g stroke="var(--ws-ink)" strokeWidth="1">
                   <defs>
                     <pattern
                       id={hatch}
@@ -319,7 +291,12 @@ export function Wheel({
                       patternUnits="userSpaceOnUse"
                       patternTransform="rotate(45)"
                     >
-                      <path d="M0 0V6" strokeWidth="1.15" strokeOpacity=".68" />
+                      <path
+                        d="M0 0V6"
+                        stroke="var(--ws-ink)"
+                        strokeWidth=".9"
+                        strokeOpacity=".22"
+                      />
                     </pattern>
                   </defs>
                   <path
@@ -330,18 +307,19 @@ export function Wheel({
                   />
                   <polygon
                     points={polygon}
-                    fill="var(--blueprint)"
-                    fillOpacity=".26"
+                    fill="var(--ws-surface-raised)"
+                    fillOpacity=".42"
+                    strokeOpacity=".45"
                     strokeDasharray="4 3"
                   />
-                  <circle r={side / (2 * Math.sqrt(3))} strokeOpacity=".55" strokeDasharray="2 2" />
+                  <circle r={side / (2 * Math.sqrt(3))} strokeOpacity=".35" strokeDasharray="2 2" />
                   {[0, 120, 240].map((a) => (
                     <path
                       key={a}
                       transform={`rotate(${a})`}
                       d="M0 -113V81"
                       strokeWidth=".65"
-                      strokeOpacity=".78"
+                      strokeOpacity=".35"
                     />
                   ))}
                   {vertices.map(({ x, y }) => (
@@ -350,12 +328,12 @@ export function Wheel({
                       cx={x}
                       cy={y}
                       r="3.65"
-                      fill="var(--blueprint)"
-                      strokeWidth="1.65"
+                      fill="var(--ws-surface-raised)"
+                      strokeWidth="1.5"
                     />
                   ))}
-                  <path d={bore} fill="#102f66" stroke="var(--arc)" strokeWidth="1.65" />
-                  <path d="M-8 0H8M0 -8V8" stroke="#ff713b" strokeWidth="2.5" />
+                  <path d={bore} fill="var(--ws-ink)" stroke="var(--ws-ink)" strokeWidth="1.5" />
+                  <path d="M-7 0H7M0 -7V7" stroke="var(--ws-accent)" strokeWidth="2.4" />
                 </g>
               )}
             </g>
@@ -368,15 +346,13 @@ export function Wheel({
                   <path d="M-10 0H10 M0 -11V-18" stroke="var(--ws-indicator)" strokeWidth="1.25" />
                   <path
                     d="M0 -2 L-4.5 -10 H4.5 Z"
-                    fill="var(--trace)"
+                    fill="var(--ws-accent)"
                     stroke="var(--blueprint)"
                     strokeWidth=".65"
                   />
                 </g>
               ))}
           </svg>
-          {/* Chromium can cancel touch drags on an SVG child despite touch-action.
-              Keep a box over the rotating part and leave the rest of the paper scrollable. */}
           <div
             aria-hidden="true"
             className="wheel-handle"

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "utils",
   "type": "registry:lib",
-  "title": "Wheel Shed class names",
-  "description": "Merge utility classes and Base UI state callbacks.",
+  "title": "Wheel Shed 类名合并",
+  "description": "合并 Tailwind 工具类与 Base UI 状态回调。",
   "dependencies": [
     "clsx",
     "tailwind-merge"

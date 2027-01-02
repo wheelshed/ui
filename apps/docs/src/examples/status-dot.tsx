@@ -1,19 +1,19 @@
 import { StatusDot } from "@wheelshed/ui/status-dot";
 
-export default function StatusIndicators({ zh = false } = {}) {
+export default function StatusIndicators() {
   return (
     <div className="flex flex-wrap justify-center gap-5 text-sm">
       <span className="inline-flex items-center gap-2">
         <StatusDot status="active" />
-        {zh ? "运行中" : "Running"}
+        运行中
       </span>
       <span className="inline-flex items-center gap-2">
         <StatusDot status="success" />
-        {zh ? "已完成" : "Done"}
+        已完成
       </span>
       <span className="inline-flex items-center gap-2">
         <StatusDot status="danger" />
-        {zh ? "失败" : "Failed"}
+        失败
       </span>
     </div>
   );

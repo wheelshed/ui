@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "drafting-canvas",
   "type": "registry:ui",
-  "title": "Drafting Canvas",
-  "description": "Use a 24 px dot grid as a reference for a diagram or editor.",
+  "title": "点阵画布 Drafting Canvas",
+  "description": "为图形或编辑器提供间距为 24 像素的点阵参考。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "preview-card",
   "type": "registry:ui",
-  "title": "Preview Card",
-  "description": "Preview the destination of a link on hover or keyboard focus.",
+  "title": "预览卡片 Preview Card",
+  "description": "悬停或用键盘聚焦链接时，预览链接指向的内容。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

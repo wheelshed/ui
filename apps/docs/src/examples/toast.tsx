@@ -4,7 +4,7 @@ import { Button } from "@wheelshed/ui/button";
 import { ToastList, ToastProvider, ToastViewport, useToastManager } from "@wheelshed/ui/toast";
 import { useState } from "react";
 
-function ArchiveButton({ zh }: { zh: boolean }) {
+function ArchiveButton() {
   const [archived, setArchived] = useState(false);
   const toast = useToastManager();
   return (
@@ -13,16 +13,10 @@ function ArchiveButton({ zh }: { zh: boolean }) {
         toast.close();
         setArchived(!archived);
         const id = toast.add({
-          title: !archived
-            ? zh
-              ? "已归档项目"
-              : "Project archived"
-            : zh
-              ? "已恢复项目"
-              : "Project restored",
+          title: !archived ? "已归档项目" : "已恢复项目",
           type: "success",
           actionProps: {
-            children: zh ? "撤销" : "Undo",
+            children: "撤销",
             onClick: () => {
               setArchived(archived);
               toast.close(id);
@@ -31,17 +25,17 @@ function ArchiveButton({ zh }: { zh: boolean }) {
         });
       }}
     >
-      {archived ? (zh ? "恢复项目" : "Restore project") : zh ? "归档项目" : "Archive project"}
+      {archived ? "恢复项目" : "归档项目"}
     </Button>
   );
 }
 
-export default function ToastDemo({ zh = false } = {}) {
+export default function ToastDemo() {
   return (
     <ToastProvider>
-      <ArchiveButton zh={zh} />
+      <ArchiveButton />
       <ToastViewport>
-        <ToastList closeLabel={zh ? "关闭" : "Dismiss"} />
+        <ToastList closeLabel="关闭" />
       </ToastViewport>
     </ToastProvider>
   );

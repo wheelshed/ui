@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fieldset",
   "type": "registry:ui",
-  "title": "Fieldset",
-  "description": "Give related controls a shared, accessible name.",
+  "title": "字段组 Fieldset",
+  "description": "用图例为一组相关控件命名。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

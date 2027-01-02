@@ -1,11 +1,10 @@
 import { absoluteHref, benchHref, drawingHref, homeHref } from "./distribution";
-import type { Locale } from "./i18n";
 import { pageIndex, pageTitle } from "./pages";
 import { aliases, resolveRoute } from "./registry";
 
 const change = "wheelshed:navigate";
 
-/** Rewrite previously published hash URLs in place, preserving links to individual examples. */
+/** 原地重写早期发布的 hash URL，保留指向具体示例的查询参数。 */
 export function normalizeAddress() {
   const legacy = location.hash.startsWith("#/");
   const url = legacy
@@ -14,7 +13,6 @@ export function normalizeAddress() {
   if (!url.pathname.startsWith(homeHref)) return;
   const path = url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
   const href = aliases.get(path) ?? path;
-  // The original hash route opened the drawing, before the comparison tool existed.
   if (legacy && href === benchHref && !url.search) url.search = new URL(drawingHref, url).search;
   if (!legacy && !pageIndex.has(href)) return;
   url.pathname = href;
@@ -74,17 +72,16 @@ export function listenForRoutes(onRoute: () => void) {
   };
 }
 
-export function updateHead(href: string, locale: Locale) {
+export function updateHead(href: string) {
   const page = pageIndex.get(href);
   if (!page) {
-    document.title =
-      locale === "zh" ? "找不到该页面 – Wheel Shed UI" : "Page not found – Wheel Shed UI";
+    document.title = "找不到该页面 – Wheel Shed UI";
     return;
   }
   document.head.querySelector('meta[name="robots"][content="noindex"]')?.remove();
-  document.title = pageTitle(page, locale);
+  document.title = pageTitle(page);
   const url = absoluteHref(href);
-  const description = page.description[locale];
+  const description = page.description;
   document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
   document.querySelector('meta[name="description"]')?.setAttribute("content", description);
   document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
@@ -97,18 +94,16 @@ export function updateHead(href: string, locale: Locale) {
     image.content = `${url}share.png`;
     document
       .querySelector('meta[property="og:image:alt"]')
-      ?.setAttribute("content", pageTitle(page, "en"));
+      ?.setAttribute("content", pageTitle(page));
   }
   for (const link of document.head.querySelectorAll('link[rel="alternate"][type="text/markdown"]'))
     link.remove();
   if (resolveRoute(href).component) {
-    for (const lang of ["en", "zh"]) {
-      const link = document.createElement("link");
-      link.rel = "alternate";
-      link.type = "text/markdown";
-      link.hreflang = lang;
-      link.href = `${url}${lang === "en" ? "index" : "zh"}.md`;
-      document.head.append(link);
-    }
+    const link = document.createElement("link");
+    link.rel = "alternate";
+    link.type = "text/markdown";
+    link.hreflang = "zh-CN";
+    link.href = `${url}index.md`;
+    document.head.append(link);
   }
 }

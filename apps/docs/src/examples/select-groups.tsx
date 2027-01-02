@@ -9,11 +9,11 @@ import {
   SelectValue,
 } from "@wheelshed/ui/select";
 
-export default function PaperSize({ zh = false } = {}) {
+export default function PaperSize() {
   return (
     <Select>
-      <SelectTrigger className="w-56" aria-label={zh ? "纸张" : "Paper"}>
-        <SelectValue placeholder={zh ? "选择纸张" : "Select paper"} />
+      <SelectTrigger className="w-56" aria-label="纸张">
+        <SelectValue placeholder="选择纸张" />
       </SelectTrigger>
       <SelectPopup align="end">
         <SelectGroup>

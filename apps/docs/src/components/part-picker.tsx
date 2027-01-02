@@ -2,24 +2,20 @@ import { Button } from "@wheelshed/ui/button";
 import { Checkbox } from "@wheelshed/ui/checkbox";
 import { ArrowUpRight, ChevronDown, Terminal, X } from "lucide-react";
 import { Fragment, useState } from "react";
-import { CATALOG, type Entry, partNumber } from "../docs/catalog";
-import type { Locale } from "../docs/i18n";
+import { CATALOG, displayTitle, type Entry, partNumber } from "../docs/catalog";
 import { addComponents, useInstall } from "../docs/install";
 import { componentHref, guideHref } from "../docs/registry";
 import { CopyButton } from "./copy";
 import { ManagerSelect } from "./manager-select";
 
-// CSS wraps the arguments visually. Selecting the text must give the same
-// single shell command as the copy button, without prompts or line breaks.
-function CommandText({ command, locale }: { command: string; locale: Locale }) {
+function CommandText({ command }: { command: string }) {
   const [expanded, setExpanded] = useState(false);
-  const zh = locale === "zh";
   const [prefix, ...urls] = command.split(/ (?=https:\/\/)/);
   return (
     <div className="command-lines" data-full={expanded || undefined}>
       <section
         className="picker-code"
-        aria-label={locale === "zh" ? "shadcn 命令" : "shadcn command"}
+        aria-label="shadcn 命令"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: Focus lets keyboard users scroll or select the entire command.
         tabIndex={0}
         onKeyDown={(event) => {
@@ -53,7 +49,7 @@ function CommandText({ command, locale }: { command: string; locale: Locale }) {
         aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
       >
-        {expanded ? (zh ? "缩短地址" : "Shorten URLs") : zh ? "显示完整地址" : "Show full URLs"}
+        {expanded ? "缩短地址" : "显示完整地址"}
         <ChevronDown className="size-3.5" />
       </Button>
     </div>
@@ -61,23 +57,18 @@ function CommandText({ command, locale }: { command: string; locale: Locale }) {
 }
 
 export function PartPicker({
-  locale,
   entries,
   selected,
   onChange,
   empty,
 }: {
-  locale: Locale;
   entries: Entry[];
   selected: string[];
   onChange: (ids: string[]) => void;
   empty: React.ReactNode;
 }) {
-  const zh = locale === "zh";
   const { run, manager, setManager } = useInstall();
   const [review, setReview] = useState(false);
-  // A shared kit opens with its parts in view. Never move a row under the
-  // user's finger (or keyboard focus) while they are working down the list.
   const [pinned, setPinned] = useState(() => new Set(selected));
   const ordered = pinned.size
     ? [
@@ -108,14 +99,14 @@ export function PartPicker({
                   );
                 }}
               />
-              {zh ? `选择全部 ${entries.length} 项` : `Select all ${entries.length}`}
+              选择全部 {entries.length} 项
             </label>
             <ul className="picker-list">
               {ordered.map((entry) => (
                 <li key={entry.slug}>
                   <label>
                     <Checkbox
-                      aria-label={zh ? entry.titleZh : entry.title}
+                      aria-label={entry.titleZh}
                       checked={selected.includes(entry.slug)}
                       onCheckedChange={(checked) =>
                         checked ? onChange([...selected, entry.slug]) : remove(entry.slug)
@@ -123,17 +114,11 @@ export function PartPicker({
                     />
                     <span className="part-number">{partNumber(entry.slug)}</span>
                     <span>
-                      <strong>
-                        {entry.title}
-                        {zh && ` · ${entry.titleZh}`}
-                      </strong>
-                      <span>{entry.description[locale]}</span>
+                      <strong>{displayTitle(entry)}</strong>
+                      <span>{entry.description}</span>
                     </span>
                   </label>
-                  <a
-                    href={componentHref(entry.slug)}
-                    aria-label={zh ? `${entry.titleZh}文档` : `${entry.title} docs`}
-                  >
+                  <a href={componentHref(entry.slug)} aria-label={`${entry.titleZh}文档`}>
                     <ArrowUpRight className="size-4" />
                   </a>
                 </li>
@@ -144,13 +129,9 @@ export function PartPicker({
           empty
         )}
       </div>
-      <section
-        data-review={review || undefined}
-        className="picker-summary"
-        aria-label={zh ? "安装命令" : "Install command"}
-      >
+      <section data-review={review || undefined} className="picker-summary" aria-label="安装命令">
         <div className="picker-heading">
-          <h2 aria-live="polite">{zh ? `已选 ${items.length} 项` : `${items.length} selected`}</h2>
+          <h2 aria-live="polite">已选 {items.length} 项</h2>
           {items.length > 0 && (
             <div className="flex items-center gap-1">
               <Button
@@ -162,7 +143,7 @@ export function PartPicker({
                   onChange([]);
                 }}
               >
-                {zh ? "清空" : "Clear"}
+                清空
               </Button>
             </div>
           )}
@@ -174,10 +155,10 @@ export function PartPicker({
                 <button
                   type="button"
                   key={entry.slug}
-                  aria-label={zh ? `移除${entry.titleZh}` : `Remove ${entry.title}`}
+                  aria-label={`移除${entry.titleZh}`}
                   onClick={() => remove(entry.slug)}
                 >
-                  {zh ? entry.titleZh : entry.title}
+                  {entry.titleZh}
                   <X className="size-3" />
                 </button>
               ))}
@@ -186,15 +167,9 @@ export function PartPicker({
               <div className="picker-command">
                 <div className="flex items-center gap-1.5">
                   <Terminal aria-hidden="true" className="size-4" />
-                  <ManagerSelect locale={locale} manager={manager} setManager={setManager} />
+                  <ManagerSelect manager={manager} setManager={setManager} />
                 </div>
-                <CopyButton
-                  key={command}
-                  text={command}
-                  label={zh ? "复制命令" : "Copy command"}
-                  showLabel
-                  locale={locale}
-                />
+                <CopyButton key={command} text={command} label="复制命令" showLabel />
               </div>
               <button
                 type="button"
@@ -203,27 +178,21 @@ export function PartPicker({
                 aria-expanded={review}
               >
                 {review ? (
-                  <span className="me-auto text-ws-muted">
-                    {zh ? "复制时包含完整地址" : "Copy includes full URLs"}
-                  </span>
+                  <span className="me-auto text-ws-muted">复制时包含完整地址</span>
                 ) : (
                   <code>{command.split(" https://")[0]}</code>
                 )}
-                <span>{zh ? "详情" : "Details"}</span>
+                <span>详情</span>
                 <ChevronDown size={14} aria-hidden="true" />
               </button>
-              <CommandText command={command} locale={locale} />
+              <CommandText command={command} />
             </div>
           </>
         ) : (
-          <p>
-            {zh
-              ? "勾选要使用的组件，生成一条 shadcn 安装命令。切换分类会保留选择。"
-              : "Choose components to build one shadcn command. Your selection stays as you filter."}
-          </p>
+          <p>勾选要使用的组件，生成一条 shadcn 安装命令。切换分类会保留选择。</p>
         )}
         <a className="text-link" href={guideHref("installation")}>
-          {zh ? "项目准备" : "Project setup"}
+          项目准备
         </a>
       </section>
     </div>

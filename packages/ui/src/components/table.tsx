@@ -6,7 +6,7 @@ export function Table({ className, ...props }: ComponentProps<"table">) {
     <div data-slot="table-container" className="ws-focus relative w-full overflow-x-auto">
       <table
         data-slot="table"
-        className={cn("w-full text-start text-sm text-ws-ink", className)}
+        className={cn("w-full text-start text-sm text-ws-ink tabular-nums", className)}
         {...props}
       />
     </div>

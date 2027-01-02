@@ -22,8 +22,8 @@ test("open the instrument's parts, edit the selection, change manager and copy",
     });
   });
   await page.goto(homeHref);
-  await page.getByRole("link", { name: "Install all 6" }).click();
-  const command = page.getByRole("region", { name: "shadcn command" });
+  await page.getByRole("link", { name: "安装这 6 个" }).click();
+  const command = page.getByRole("region", { name: "shadcn 命令" });
   const ids = ["number-field", "select", "slider", "switch", "drafting-canvas", "ruler-frame"];
   const urls = (parts: string[]) => parts.map((id) => `${SITE}r/${id}.json`).join(" ");
   const first = `pnpm dlx shadcn@latest add ${urls(ids)}`;
@@ -33,8 +33,8 @@ test("open the instrument's parts, edit the selection, change manager and copy",
   await expect(visible.first()).toHaveText("number-field.json");
   await command.press("Control+a");
   expect(await page.evaluate(() => getSelection()?.toString())).toBe(first);
-  await page.getByRole("button", { name: "Show full URLs" }).click();
-  await expect(page.getByRole("button", { name: "Shorten URLs" })).toHaveAttribute(
+  await page.getByRole("button", { name: "显示完整地址" }).click();
+  await expect(page.getByRole("button", { name: "缩短地址" })).toHaveAttribute(
     "aria-expanded",
     "true",
   );
@@ -42,29 +42,32 @@ test("open the instrument's parts, edit the selection, change manager and copy",
   await command.press("Control+a");
   expect(await page.evaluate(() => getSelection()?.toString())).toBe(first);
   const rows = page.locator(".picker-list li");
-  await expect(rows.first()).toContainText("Number Field");
-  await expect(rows.nth(5)).toContainText("Ruler Frame");
-  await page.getByRole("button", { name: "Forms", exact: true }).click();
-  await page.getByRole("checkbox", { name: "Input", exact: true }).press("Space");
-  await page.getByRole("button", { name: "Remove Slider", exact: true }).click();
-  await page.getByRole("combobox", { name: "Package manager" }).selectOption("npm");
+  await expect(rows.first()).toContainText("数字输入框");
+  await expect(rows.nth(5)).toContainText("标尺框");
+  await page.getByRole("button", { name: "表单", exact: true }).click();
+  await page.getByRole("checkbox", { name: "输入框", exact: true }).press("Space");
+  await page.getByRole("button", { name: "移除滑块", exact: true }).click();
+  await page.getByRole("combobox", { name: "包管理器" }).selectOption("npm");
   const expected = `npx shadcn@latest add ${urls(["input", ...ids.filter((id) => id !== "slider")])}`;
   await expect(command).toHaveText(expected);
   expect(await command.textContent()).toBe(expected);
-  await page.getByRole("button", { name: "Copy command" }).click();
+  await page.getByRole("button", { name: "复制命令" }).click();
   await expect(page.locator("body")).toHaveAttribute("data-last-copy", expected);
   await page.reload();
   await expect(command).toHaveText(expected);
-  await page.getByRole("tab", { name: "Examples" }).click();
-  await page.getByLabel("Filter by name or use").fill("#09");
+  await page.getByRole("tab", { name: "预览" }).click();
+  await page.getByLabel("按名称或用途查找组件").fill("#09");
   await expect(page.locator(".sample")).toHaveCount(1);
-  await page.locator(".sample h3").getByRole("link", { name: "Number Field" }).click();
-  await expect(page.locator("h1")).toHaveText("Number Field");
+  await page
+    .locator(".sample h3")
+    .getByRole("link", { name: /数字输入框/ })
+    .click();
+  await expect(page.locator("h1")).toContainText("数字输入框");
   await page.goBack();
-  await expect(page.getByLabel("Filter by name or use")).toHaveValue("#09");
-  await page.getByRole("tab", { name: "Install (6)" }).click();
+  await expect(page.getByLabel("按名称或用途查找组件")).toHaveValue("#09");
+  await page.getByRole("tab", { name: "安装 (6)" }).click();
   await expect(command).toHaveText(expected);
-  await page.getByRole("button", { name: "Clear", exact: true }).click();
+  await page.getByRole("button", { name: "清空", exact: true }).click();
   await expect(command).toHaveCount(0);
 });
 
@@ -73,35 +76,33 @@ test("the catalogue button example is a local counter and never starts an instal
 }) => {
   await page.goto(catalogHref);
   const sample = page.locator('[data-component="button"]');
-  const count = sample.getByRole("button", { name: /Count/ });
-  const reset = sample.getByRole("button", { name: "Reset" });
+  const count = sample.getByRole("button", { name: /计数/ });
+  const reset = sample.getByRole("button", { name: "重置" });
   await expect(reset).toBeDisabled();
   await count.press("Space");
-  await expect(count).toHaveAccessibleName("Count 1");
+  await expect(count).toHaveAccessibleName("计数 1");
   await reset.click();
-  await expect(count).toHaveAccessibleName("Count 0");
+  await expect(count).toHaveAccessibleName("计数 0");
   await expect(page).toHaveURL(catalogHref);
 });
 
 test("the compact filter selects a whole group and retains other choices", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(catalogHref);
-  await page.getByRole("combobox", { name: "Category" }).selectOption("drafting");
-  await page.getByRole("tab", { name: "Install" }).click();
-  await page.getByRole("checkbox", { name: "Select all 3" }).check();
-  await page.getByRole("combobox", { name: "Category" }).selectOption("controls");
-  await page.getByRole("checkbox", { name: "Button", exact: true }).check();
-  await expect(page.getByRole("checkbox", { name: "Select all 4" })).toHaveAttribute(
+  await page.getByRole("combobox", { name: "分类" }).selectOption("drafting");
+  await page.getByRole("tab", { name: "安装" }).click();
+  await page.getByRole("checkbox", { name: "选择全部 3 项" }).check();
+  await page.getByRole("combobox", { name: "分类" }).selectOption("controls");
+  await page.getByRole("checkbox", { name: "按钮", exact: true }).check();
+  await expect(page.getByRole("checkbox", { name: "选择全部 4 项" })).toHaveAttribute(
     "aria-checked",
     "mixed",
   );
-  await page.getByRole("checkbox", { name: "Select all 4" }).click();
-  await expect(page.getByRole("heading", { name: "7 selected" })).toBeVisible();
-  await page.getByRole("checkbox", { name: "Select all 4" }).click();
-  await expect(page.getByRole("heading", { name: "3 selected" })).toBeVisible();
-  await page.getByRole("button", { name: "Details" }).click();
-  await expect(page.getByRole("region", { name: "shadcn command" })).toHaveText(
-    /ruler-frame\.json/,
-  );
+  await page.getByRole("checkbox", { name: "选择全部 4 项" }).click();
+  await expect(page.getByRole("heading", { name: "已选 7 项" })).toBeVisible();
+  await page.getByRole("checkbox", { name: "选择全部 4 项" }).click();
+  await expect(page.getByRole("heading", { name: "已选 3 项" })).toBeVisible();
+  await page.getByRole("button", { name: "详情" }).click();
+  await expect(page.getByRole("region", { name: "shadcn 命令" })).toHaveText(/ruler-frame\.json/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

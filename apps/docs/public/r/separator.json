@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "separator",
   "type": "registry:ui",
-  "title": "Separator",
-  "description": "Separate adjacent content vertically or horizontally.",
+  "title": "分隔线 Separator",
+  "description": "用水平或垂直分隔线区分相邻内容。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

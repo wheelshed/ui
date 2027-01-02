@@ -14,23 +14,23 @@ import {
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
-export default function ViewMenu({ zh = false } = {}) {
+export default function ViewMenu() {
   const [grid, setGrid] = useState(true);
   const [guides, setGuides] = useState(false);
   return (
     <Menu>
       <MenuTrigger render={<Button dot={grid || guides ? "active" : "idle"} />}>
-        {zh ? "视图选项" : "View options"}
+        视图选项
         <ChevronDown />
       </MenuTrigger>
       <MenuPopup align="start">
         <MenuGroup>
-          <MenuGroupLabel>{zh ? "显示" : "Show"}</MenuGroupLabel>
+          <MenuGroupLabel>显示</MenuGroupLabel>
           <MenuCheckboxItem checked={grid} onCheckedChange={setGrid} closeOnClick={false}>
-            {zh ? "网格" : "Grid"}
+            网格
           </MenuCheckboxItem>
           <MenuCheckboxItem checked={guides} onCheckedChange={setGuides} closeOnClick={false}>
-            {zh ? "参考线" : "Guides"}
+            参考线
           </MenuCheckboxItem>
         </MenuGroup>
         <MenuSeparator />
@@ -40,7 +40,7 @@ export default function ViewMenu({ zh = false } = {}) {
             setGuides(false);
           }}
         >
-          {zh ? "全部隐藏" : "Hide all"}
+          全部隐藏
         </MenuItem>
       </MenuPopup>
     </Menu>

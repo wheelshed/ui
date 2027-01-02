@@ -1,20 +1,16 @@
 import { Radio } from "@wheelshed/ui/radio";
 import { RadioGroup } from "@wheelshed/ui/radio-group";
 
-export default function RadioDemo({ zh = false } = {}) {
+export default function RadioDemo() {
   return (
-    <RadioGroup
-      aria-label={zh ? "方向" : "Orientation"}
-      defaultValue="portrait"
-      className="flex-row gap-5 text-sm"
-    >
+    <RadioGroup aria-label="方向" defaultValue="portrait" className="flex-row gap-5 text-sm">
       <label className="flex items-center gap-2">
         <Radio value="portrait" />
-        {zh ? "纵向" : "Portrait"}
+        纵向
       </label>
       <label className="flex items-center gap-2">
         <Radio value="landscape" />
-        {zh ? "横向" : "Landscape"}
+        横向
       </label>
     </RadioGroup>
   );

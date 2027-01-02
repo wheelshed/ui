@@ -1,9 +1,9 @@
 import { Progress, ProgressLabel, ProgressTrack } from "@wheelshed/ui/progress";
 
-export default function Indeterminate({ zh = false } = {}) {
+export default function Indeterminate() {
   return (
     <Progress className="max-w-64" value={null}>
-      <ProgressLabel>{zh ? "正在检查更新…" : "Checking for updates…"}</ProgressLabel>
+      <ProgressLabel>正在检查更新…</ProgressLabel>
       <ProgressTrack />
     </Progress>
   );

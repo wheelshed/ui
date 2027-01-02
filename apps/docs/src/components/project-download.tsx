@@ -1,7 +1,6 @@
 import { Button } from "@wheelshed/ui/button";
 import { FolderDown, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
-import type { Locale } from "../docs/i18n";
 import { Hint } from "./navigation";
 
 interface Prepared {
@@ -10,18 +9,7 @@ interface Prepared {
   href?: string;
 }
 
-export function ProjectDownload({
-  url,
-  id,
-  edited,
-  locale,
-}: {
-  url: string;
-  id: string;
-  edited?: string;
-  locale: Locale;
-}) {
-  const zh = locale === "zh";
+export function ProjectDownload({ url, id, edited }: { url: string; id: string; edited?: string }) {
   const [ready, setReady] = useState<Prepared>();
   const [attempt, retry] = useState(0);
   useEffect(() => {
@@ -54,7 +42,7 @@ export function ProjectDownload({
   const current = ready?.url === url && ready.edited === edited ? ready : undefined;
   const href = edited ? current?.href : url;
   if (edited && current && !href) {
-    const label = zh ? "下载准备失败，重试" : "Could not prepare download. Retry";
+    const label = "下载准备失败，重试";
     return (
       <Hint label={label}>
         <Button
@@ -71,7 +59,7 @@ export function ProjectDownload({
       </Hint>
     );
   }
-  const download = zh ? "下载示例项目 ZIP" : "Download example project ZIP";
+  const download = "下载示例项目 ZIP";
   return (
     <Hint label={download}>
       <Button
@@ -82,7 +70,7 @@ export function ProjectDownload({
         render={<a download={`wheelshed-${id}.zip`} href={href} />}
       >
         <FolderDown className="size-3.5" />
-        <span className="action-label">{zh ? "下载示例" : "Download"}</span>
+        <span className="action-label">下载示例</span>
         <span className="action-compact">ZIP</span>
       </Button>
     </Hint>

@@ -1,7 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import type { Locale } from "../docs/i18n";
 
-// Measure the example's container. Browser media queries still refer to the page.
 const resizable = new Set([
   "file-table",
   "grid-paper",
@@ -25,7 +23,6 @@ export function usePreviewWidth(id: string) {
     const node = ref.current;
     if (!node || !resizable.has(id)) return;
     const observer = new ResizeObserver(([entry]) => {
-      // The code tab hides the panel without unmounting its state.
       if (entry?.contentRect.width) setMax(Math.floor(entry.contentRect.width));
     });
     observer.observe(node);
@@ -45,15 +42,8 @@ export function usePreviewWidth(id: string) {
   return { ref, trigger, slider, max, value, setWidth, available, active, toggle, close };
 }
 
-export function PreviewRuler({
-  locale,
-  size,
-}: {
-  locale: Locale;
-  size: ReturnType<typeof usePreviewWidth>;
-}) {
+export function PreviewRuler({ size }: { size: ReturnType<typeof usePreviewWidth> }) {
   const { max, value } = size;
-  // Firefox keeps pointer focus on a range when the user switches to arrow keys.
   const [keyboard, setKeyboard] = useState(false);
   return (
     <div className="preview-ruler ws-ruler-x" data-keyboard={keyboard || undefined}>
@@ -70,8 +60,8 @@ export function PreviewRuler({
       <input
         ref={size.slider}
         type="range"
-        aria-label={locale === "zh" ? "预览宽度" : "Preview width"}
-        aria-valuetext={locale === "zh" ? `${value} 像素` : `${value} pixels`}
+        aria-label="预览宽度"
+        aria-valuetext={`${value} 像素`}
         min={minimum}
         max={max}
         value={value}

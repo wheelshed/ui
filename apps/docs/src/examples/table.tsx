@@ -10,23 +10,23 @@ const files = [
   { name: "Sheet.svg", size: 48 },
 ];
 
-export default function FileTable({ zh = false } = {}) {
+export default function FileTable() {
   const [ascending, setAscending] = useState(true);
   const sorted = [...files].sort((a, b) => (ascending ? a.size - b.size : b.size - a.size));
   const Icon = ascending ? ArrowUp : ArrowDown;
   return (
     <div className="w-full max-w-sm rounded-ws-md border border-ws-rule bg-ws-surface-raised">
-      <Table aria-label={zh ? "文件" : "Files"}>
+      <Table aria-label="文件">
         <TableHeader>
           <TableRow>
-            <TableHead>{zh ? "名称" : "Name"}</TableHead>
+            <TableHead>名称</TableHead>
             <TableHead className="text-end" aria-sort={ascending ? "ascending" : "descending"}>
               <button
                 type="button"
                 onClick={() => setAscending(!ascending)}
                 className="ws-focus inline-flex cursor-pointer items-center gap-1"
               >
-                {zh ? "大小" : "Size"} <Icon size={13} />
+                大小 <Icon size={13} />
               </button>
             </TableHead>
           </TableRow>

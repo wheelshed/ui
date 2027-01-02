@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "form",
   "type": "registry:ui",
-  "title": "Form",
-  "description": "Validate named fields together and handle the submitted values.",
+  "title": "表单 Form",
+  "description": "统一校验各个字段，并在通过后处理提交值。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

@@ -5,7 +5,6 @@ import { type CSSProperties, useId, useState } from "react";
 import { configure, controls, type Settings } from "../docs/controls";
 import { projectPath } from "../docs/distribution";
 import { exampleCode } from "../docs/examples";
-import type { Locale } from "../docs/i18n";
 import type { InstallOptions } from "../docs/install";
 import { usage } from "../docs/usage";
 import { CodeBlock } from "./code-block";
@@ -16,8 +15,7 @@ import { Hint } from "./navigation";
 import { PreviewRuler, usePreviewWidth } from "./preview-ruler";
 import { ProjectDownload } from "./project-download";
 
-function UsageSnippet({ jsx, locale }: { jsx: string; locale: Locale }) {
-  const zh = locale === "zh";
+function UsageSnippet({ jsx }: { jsx: string }) {
   const id = useId();
   const [expanded, setExpanded] = useState(false);
   const lines = jsx.split("\n");
@@ -37,9 +35,7 @@ function UsageSnippet({ jsx, locale }: { jsx: string; locale: Locale }) {
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label={
-              expanded ? (zh ? "收起 JSX" : "Collapse JSX") : zh ? "展开 JSX" : "Expand JSX"
-            }
+            aria-label={expanded ? "收起 JSX" : "展开 JSX"}
             aria-expanded={expanded}
             aria-controls={id}
             onClick={() => setExpanded(!expanded)}
@@ -47,12 +43,7 @@ function UsageSnippet({ jsx, locale }: { jsx: string; locale: Locale }) {
             <ChevronDown />
           </Button>
         )}
-        <CopyButton
-          key={jsx}
-          locale={locale}
-          text={jsx}
-          label={zh ? "复制 JSX 片段" : "Copy JSX snippet"}
-        />
+        <CopyButton key={jsx} text={jsx} label="复制 JSX 片段" />
       </div>
     </div>
   );
@@ -61,29 +52,26 @@ function UsageSnippet({ jsx, locale }: { jsx: string; locale: Locale }) {
 export function DemoFrame({
   id,
   source,
-  locale,
   options,
   controlState,
 }: {
   id: string;
   source: string;
-  locale: Locale;
   options: InstallOptions;
   controlState?: [Settings, (next: Settings) => void];
 }) {
   const [revision, setRevision] = useState(0);
   const [showCode, setShowCode] = useState(false);
   const size = usePreviewWidth(id);
-  const zh = locale === "zh";
-  const measure = zh ? "调整预览宽度" : "Resize preview";
+  const measure = "调整预览宽度";
   const fields = controls[id] ?? [];
   const localState = useState<Settings>({});
   const [settings, setSettings] = controlState ?? localState;
   const original = exampleCode(source, options.local);
   const code = configure(original, fields, settings);
-  const jsx = usage(id, settings, locale);
-  const url = import.meta.env.BASE_URL + projectPath(id, locale, options.local);
-  const reset = zh ? "重置示例" : "Reset example";
+  const jsx = usage(id, settings);
+  const url = import.meta.env.BASE_URL + projectPath(id, options.local);
+  const reset = "重置示例";
   return (
     <Tabs
       className="example"
@@ -92,17 +80,14 @@ export function DemoFrame({
       onValueChange={(v) => setShowCode(v === "code")}
     >
       <div className="example-toolbar">
-        <TabsList
-          aria-label={zh ? "示例视图" : "Example view"}
-          className="data-[orientation=horizontal]:border-b-0"
-        >
+        <TabsList aria-label="示例视图" className="data-[orientation=horizontal]:border-b-0">
           <TabsTab value="preview" className="h-11 gap-1.5 px-2 sm:px-3">
-            <Eye className="size-3.5 hidden sm:block" />
-            {zh ? "预览" : "Preview"}
+            <Eye className="hidden size-3.5 sm:block" />
+            预览
           </TabsTab>
           <TabsTab value="code" className="h-11 gap-1.5 px-2 sm:px-3">
-            <CodeXml className="size-3.5 hidden sm:block" />
-            {zh ? "代码" : "Code"}
+            <CodeXml className="hidden size-3.5 sm:block" />
+            代码
           </TabsTab>
         </TabsList>
         <div className="example-actions">
@@ -126,13 +111,13 @@ export function DemoFrame({
           )}
           {showCode ? (
             <select
-              className="h-7 rounded px-1 text-xs font-medium hover:text-ws-ink"
+              className="h-7 rounded-ws-sm px-1.5 text-xs font-medium text-ws-muted hover:text-ws-ink"
               value={options.local ? "local" : "package"}
               onChange={(e) => options.setMethod(e.target.value === "local" ? "cli" : "package")}
-              aria-label={zh ? "导入方式" : "Import from"}
+              aria-label="导入方式"
             >
-              <option value="local">{zh ? "本地源码" : "Local files"}</option>
-              <option value="package">{zh ? "整包" : "Package"}</option>
+              <option value="local">本地源码</option>
+              <option value="package">整包</option>
             </select>
           ) : (
             <Hint label={reset}>
@@ -150,20 +135,8 @@ export function DemoFrame({
               </Button>
             </Hint>
           )}
-          <ProjectDownload
-            url={url}
-            id={id}
-            locale={locale}
-            edited={original === code ? undefined : code}
-          />
-          <CopyButton
-            key={code}
-            locale={locale}
-            text={code}
-            showLabel
-            compactLabel={zh ? "复制" : "Copy"}
-            label={zh ? "复制示例代码" : "Copy example code"}
-          />
+          <ProjectDownload url={url} id={id} edited={original === code ? undefined : code} />
+          <CopyButton key={code} text={code} showLabel compactLabel="复制" label="复制示例代码" />
         </div>
       </div>
       <TabsPanel value="preview" keepMounted className="example-stage border-t border-ws-rule pt-0">
@@ -175,28 +148,22 @@ export function DemoFrame({
             size.active ? ({ "--preview-width": `${size.value}px` } as CSSProperties) : undefined
           }
         >
-          {size.active && <PreviewRuler locale={locale} size={size} />}
+          {size.active && <PreviewRuler size={size} />}
           <div key="stage" className="demo-preview">
             <LiveExample
               key={`${revision}:${settings.defaultChecked}`}
               id={id}
-              locale={locale}
               settings={settings}
             />
           </div>
         </div>
         {fields.length > 0 && (
-          <ExampleControls
-            fields={fields}
-            values={settings}
-            onChange={setSettings}
-            locale={locale}
-          />
+          <ExampleControls fields={fields} values={settings} onChange={setSettings} />
         )}
-        {jsx && !showCode && <UsageSnippet jsx={jsx} locale={locale} />}
+        {jsx && !showCode && <UsageSnippet jsx={jsx} />}
       </TabsPanel>
       <TabsPanel value="code" className="min-w-0 overflow-hidden border-t border-ws-rule pt-0">
-        <CodeBlock code={code} bare locale={locale} />
+        <CodeBlock code={code} bare />
       </TabsPanel>
     </Tabs>
   );

@@ -14,11 +14,6 @@ const Blocks = lazy(() => import("./components/blocks"));
 const Docs = lazy(() => import("./components/doc-views"));
 
 export function App() {
-  const [locale, setLocale] = usePreference(
-    "ws-ui-locale",
-    ["en", "zh"] as const,
-    navigator.language.startsWith("zh") ? "zh" : "en",
-  );
   const [theme, setTheme] = usePreference(
     "ws-ui-theme",
     ["light", "dark"] as const,
@@ -29,12 +24,11 @@ export function App() {
   const route = resolveRoute(address);
   const { href } = route;
   const anchored = !!(route.section && (route.component || route.guide));
-  const zh = locale === "zh";
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.lang = zh ? "zh-CN" : "en";
-    updateHead(href, locale);
-  }, [theme, locale, href, zh]);
+    document.documentElement.lang = "zh-CN";
+    updateHead(href);
+  }, [theme, href]);
   useEffect(() => {
     function changeRoute() {
       setSearching(false);
@@ -64,8 +58,6 @@ export function App() {
     };
   }, []);
   useLayoutEffect(() => {
-    // The document owns its anchor, even when the target was already cached
-    // and the child's layout effect ran before this one.
     if (href && !anchored) window.scrollTo({ top: 0, behavior: "instant" });
   }, [href, anchored]);
   return (
@@ -77,36 +69,34 @@ export function App() {
           document.getElementById("main")?.focus();
         }}
       >
-        {zh ? "跳到正文" : "Skip to content"}
+        跳到正文
       </button>
       <Header
         href={href}
-        locale={locale}
         theme={theme}
         toggleTheme={() => setTheme(theme === "light" ? "dark" : "light")}
-        toggleLocale={() => setLocale(zh ? "en" : "zh")}
         showSearch={() => setSearching(true)}
       />
       <Suspense
         fallback={
           <div className="site-wrap py-12 text-sm text-ws-muted" role="status">
-            {zh ? "载入中…" : "Loading…"}
+            载入中…
           </div>
         }
       >
         {href === homeHref ? (
-          <Home locale={locale} />
+          <Home />
         ) : href === catalogHref ? (
-          <Catalog locale={locale} />
+          <Catalog />
         ) : route.block ? (
-          <Blocks key={route.block.slug} block={route.block} locale={locale} />
+          <Blocks key={route.block.slug} block={route.block} />
         ) : href === benchHref ? (
-          <Bench locale={locale} />
+          <Bench />
         ) : (
-          <Docs locale={locale} route={route} />
+          <Docs route={route} />
         )}
       </Suspense>
-      <CommandSearch open={searching} onOpenChange={setSearching} locale={locale} />
+      <CommandSearch open={searching} onOpenChange={setSearching} />
     </TooltipProvider>
   );
 }

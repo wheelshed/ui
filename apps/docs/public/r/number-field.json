@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field",
   "type": "registry:ui",
-  "title": "Number Field",
-  "description": "Type a number, drag its label or adjust the value in steps.",
+  "title": "数字输入框 Number Field",
+  "description": "输入数字、拖动标签或按步长调整数值。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

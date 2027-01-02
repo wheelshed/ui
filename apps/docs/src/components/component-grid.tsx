@@ -2,30 +2,27 @@ import { Button } from "@wheelshed/ui/button";
 import { ArrowUpRight, Plus, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { type Entry, partNumber } from "../docs/catalog";
-import type { Locale } from "../docs/i18n";
 import { componentHref } from "../docs/registry";
 import { LiveExample } from "./live-example";
 
-function ButtonCounter({ locale }: { locale: Locale }) {
+function ButtonCounter() {
   const [count, setCount] = useState(0);
-  const zh = locale === "zh";
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <Button variant="solid" onClick={() => setCount((n) => n + 1)}>
-        <Plus /> {zh ? "计数" : "Count"}{" "}
+        <Plus /> 计数{" "}
         <span className="tabular-nums" aria-live="polite">
           {count}
         </span>
       </Button>
       <Button onClick={() => setCount(0)} disabled={count === 0}>
-        <RotateCcw /> {zh ? "重置" : "Reset"}
+        <RotateCcw /> 重置
       </Button>
     </div>
   );
 }
 
-export function ComponentGrid({ entries, locale }: { entries: Entry[]; locale: Locale }) {
-  const zh = locale === "zh";
+export function ComponentGrid({ entries }: { entries: Entry[] }) {
   return (
     <div className="component-grid">
       {entries.map((item) => (
@@ -36,19 +33,14 @@ export function ComponentGrid({ entries, locale }: { entries: Entry[]; locale: L
                 {partNumber(item.slug)}
               </span>
               <span className="sample-name">
-                {item.title}
-                {zh && <span>{item.titleZh}</span>}
+                {item.titleZh} <span>{item.title}</span>
               </span>
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </h3>
-          <p>{item.description[locale]}</p>
+          <p>{item.description}</p>
           <div className="sample-display">
-            {item.slug === "button" ? (
-              <ButtonCounter locale={locale} />
-            ) : (
-              <LiveExample id={item.slug} locale={locale} />
-            )}
+            {item.slug === "button" ? <ButtonCounter /> : <LiveExample id={item.slug} />}
           </div>
         </article>
       ))}

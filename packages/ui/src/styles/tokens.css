@@ -1,39 +1,54 @@
 :root {
   color-scheme: light dark;
-  /* Vellum, graphite and the two working surfaces above each sheet. */
-  --ws-bg: light-dark(#f2f0e9, #141413);
-  --ws-surface: light-dark(#eae7de, #1b1b19);
-  --ws-surface-raised: light-dark(#f7f5ef, #232320);
-  --ws-ink: light-dark(#201f1d, #e7e5dd);
-  --ws-muted: light-dark(#605e57, #aaa79d);
-  --ws-label: light-dark(#66635b, #a39f95);
-  --ws-rule: light-dark(#d6d3ca, #383833);
-  --ws-rule-strong: light-dark(#aca99f, #5d5c55);
-  --ws-rule-tick: light-dark(#c2bfb5, #484841);
-  --ws-dot-grid: light-dark(#ccc9bf, #33332f);
-  --ws-control-line: light-dark(#827f75, #75746c);
+  /* 微暖纸白、暖炭黑与分层工作表面 */
+  --ws-bg: light-dark(#faf9f6, #111110);
+  --ws-surface: light-dark(#f3f2ee, #191917);
+  --ws-surface-raised: light-dark(#ffffff, #21211e);
+  --ws-ink: light-dark(#181817, #f3f2ee);
+  --ws-muted: light-dark(#63625d, #a19f98);
+  --ws-label: light-dark(#6e6c65, #94928a);
+  --ws-rule: light-dark(#e6e4de, #272724);
+  --ws-rule-strong: light-dark(#c4c0b7, #45453f);
+  --ws-rule-tick: light-dark(#d8d5cd, #32322e);
+  --ws-dot-grid: light-dark(#dcd9d0, #2e2e2a);
+  --ws-control-line: light-dark(#d4d1c8, #383833);
 
-  /* Marks, measurable fills and small text have different contrast requirements. */
-  --ws-accent: light-dark(#ff4d00, #ff5f1a);
-  --ws-indicator: light-dark(#d64100, #ff5f1a);
-  --ws-accent-subtle: light-dark(#f8e1d2, #422b1f);
-  --ws-focus: light-dark(#b03500, #ff6a2a);
-  --ws-danger: light-dark(#ac2335, #ff8884);
-  --ws-danger-subtle: light-dark(#f5dfd9, #402421);
-  --ws-success: light-dark(#216345, #75d1a0);
-  --ws-warning: light-dark(#895008, #ecb95e);
-  --ws-backdrop: light-dark(rgb(32 31 29 / 32%), rgb(8 8 7 / 62%));
-  --ws-shadow-control: 0 1px 0 light-dark(rgb(32 31 29 / 9%), rgb(0 0 0 / 28%));
+  /* 信号朱橙（由主题编辑器 makeTheme("#e54d1f", 6) 精确计算得出） */
+  --ws-accent: light-dark(#e54d1f, #e85f35);
+  --ws-indicator: light-dark(#e54d1f, #e85f35);
+  --ws-accent-subtle: light-dark(#fcede9, #3d2a21);
+  --ws-focus: light-dark(#bc3f19, #eb7551);
+  --ws-danger: light-dark(#c62839, #ff757c);
+  --ws-danger-subtle: light-dark(#fcecef, #3a1d20);
+  --ws-success: light-dark(#1a744d, #57cc99);
+  --ws-warning: light-dark(#874e05, #efb757);
+  --ws-backdrop: light-dark(rgb(24 24 23 / 28%), rgb(0 0 0 / 60%));
+
+  /* 多层中性阴影：克制、无色偏 */
+  --ws-shadow-control:
+    0 1px 2px light-dark(rgb(24 24 23 / 6%), rgb(0 0 0 / 32%)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 70%), rgb(255 255 255 / 5%));
+  --ws-shadow-card:
+    0 0 0 1px light-dark(rgb(24 24 23 / 4%), rgb(255 255 255 / 4%)),
+    0 2px 6px -2px light-dark(rgb(24 24 23 / 5%), rgb(0 0 0 / 28%)),
+    0 8px 20px -10px light-dark(rgb(24 24 23 / 6%), rgb(0 0 0 / 36%));
   --ws-shadow-popup:
-    0 1px 0 rgb(32 31 29 / 12%), 0 5px 12px -5px light-dark(rgb(32 31 29 / 24%), rgb(0 0 0 / 55%));
-  --ws-radius-sm: 2px;
-  --ws-radius-md: 4px;
+    0 0 0 1px light-dark(rgb(24 24 23 / 5%), rgb(255 255 255 / 6%)),
+    0 2px 4px -1px light-dark(rgb(24 24 23 / 6%), rgb(0 0 0 / 28%)),
+    0 10px 24px -6px light-dark(rgb(24 24 23 / 14%), rgb(0 0 0 / 56%));
+
+  /* 同心圆角比例：控件 6px / 浮层面板 10px */
+  --ws-radius-sm: 6px;
+  --ws-radius-md: 10px;
   --ws-grid-step: 24px;
   --ws-ruler-size: 24px;
-  --ws-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ws-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 西文字体在前，中文系统字体在后，保障数字与等宽对齐 */
   --ws-font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --ws-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --ws-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 :root[data-theme="dark"],
@@ -67,6 +82,7 @@
   --color-ws-warning: var(--ws-warning);
   --color-ws-backdrop: var(--ws-backdrop);
   --shadow-ws-control: var(--ws-shadow-control);
+  --shadow-ws-card: var(--ws-shadow-card);
   --shadow-ws-popup: var(--ws-shadow-popup);
   --radius-ws-sm: var(--ws-radius-sm);
   --radius-ws-md: var(--ws-radius-md);

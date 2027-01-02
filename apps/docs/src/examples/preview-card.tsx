@@ -1,6 +1,6 @@
 import { PreviewCard, PreviewCardPopup, PreviewCardTrigger } from "@wheelshed/ui/preview-card";
 
-export default function PreviewDemo({ zh = false } = {}) {
+export default function PreviewDemo() {
   return (
     <PreviewCard>
       <PreviewCardTrigger
@@ -14,11 +14,7 @@ export default function PreviewDemo({ zh = false } = {}) {
       </PreviewCardTrigger>
       <PreviewCardPopup>
         <strong>Base UI</strong>
-        <p className="mt-1 text-ws-muted">
-          {zh
-            ? "为 React 应用提供无样式的可访问组件。"
-            : "Unstyled, accessible primitives for React applications."}
-        </p>
+        <p className="mt-1 text-ws-muted">为 React 应用提供无样式的可访问组件。</p>
       </PreviewCardPopup>
     </PreviewCard>
   );

@@ -1,8 +1,6 @@
 import { Button } from "@wheelshed/ui/button";
-
 import { Field, FieldLabel } from "@wheelshed/ui/field";
 import { NumberField, NumberFieldGroup, NumberFieldScrubArea } from "@wheelshed/ui/number-field";
-
 import {
   Select,
   SelectItem,
@@ -19,7 +17,6 @@ import { CATALOG, partNumber } from "../docs/catalog";
 import { collectionHref } from "../docs/collection";
 import { benchHref, drawingHref } from "../docs/distribution";
 import { defaults, drawingQuery, parseDrawing, type Unit, unitNames, units } from "../docs/drawing";
-import type { Locale } from "../docs/i18n";
 import { componentHref } from "../docs/registry";
 import { wheelFile } from "../docs/reuleaux";
 import { CopyButton } from "./copy";
@@ -38,11 +35,10 @@ const parts = ["number-field", "select", "slider", "switch", "drafting-canvas", 
   (slug) => CATALOG.find((entry) => entry.slug === slug)!,
 );
 
-function Parts({ locale }: { locale: Locale }) {
-  const zh = locale === "zh";
+function Parts() {
   const id = useId();
   const [open, setOpen] = useState(false);
-  const title = zh ? "使用的组件" : "Built with";
+  const title = "使用的组件";
   return (
     <div className="parts-list" data-open={open || undefined}>
       <div className="parts-heading">
@@ -59,8 +55,7 @@ function Parts({ locale }: { locale: Locale }) {
           </button>
         </h2>
         <a href={collectionHref({ install: true, selected: parts.map((part) => part.slug) })}>
-          {zh ? `安装这 ${parts.length} 个` : `Install all ${parts.length}`}{" "}
-          <ArrowUpRight className="size-3.5" />
+          安装这 {parts.length} 个 <ArrowUpRight className="size-3.5" />
         </a>
       </div>
       <ul id={id}>
@@ -70,7 +65,7 @@ function Parts({ locale }: { locale: Locale }) {
               <span className="part-number" aria-hidden="true">
                 {partNumber(part.slug)}
               </span>
-              {zh ? part.titleZh : part.title}
+              <span>{part.titleZh}</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           </li>
@@ -81,19 +76,16 @@ function Parts({ locale }: { locale: Locale }) {
 }
 
 function Width({
-  locale,
   mm,
   unit,
   setMm,
   setUnit,
 }: {
-  locale: Locale;
   mm: number;
   unit: Unit;
   setMm: (n: number) => void;
   setUnit: (u: Unit) => void;
 }) {
-  const zh = locale === "zh";
   return (
     <div className="bench-width">
       <Field>
@@ -107,16 +99,13 @@ function Width({
           step={unit === "in" ? 0.05 : 1 / units[unit]}
           format={{ maximumFractionDigits: 3 }}
           snapOnStep={false}
-          locale={zh ? "zh-CN" : "en-US"}
+          locale="zh-CN"
         >
           <NumberFieldScrubArea>
-            <FieldLabel>{zh ? "宽度" : "Width"}</FieldLabel>
+            <FieldLabel>宽度</FieldLabel>
             <ArrowLeftRight aria-hidden="true" className="size-3.5 text-ws-label" />
           </NumberFieldScrubArea>
-          <NumberFieldGroup
-            incrementLabel={zh ? "增加" : "Increase"}
-            decrementLabel={zh ? "减少" : "Decrease"}
-          />
+          <NumberFieldGroup incrementLabel="增加" decrementLabel="减少" />
         </NumberField>
       </Field>
       <div>
@@ -127,7 +116,7 @@ function Width({
             if (v) setUnit(v);
           }}
         >
-          <SelectLabel>{zh ? "单位" : "Unit"}</SelectLabel>
+          <SelectLabel>单位</SelectLabel>
           <SelectTrigger className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
@@ -144,8 +133,7 @@ function Width({
   );
 }
 
-export function Instrument({ locale, expanded = false }: { locale: Locale; expanded?: boolean }) {
-  const zh = locale === "zh";
+export function Instrument({ expanded = false }: { expanded?: boolean }) {
   const id = useId();
   const [initial] = useState(() => (expanded ? parseDrawing(location.search) : defaults));
   const wheel = useRotation(initial.angle);
@@ -166,7 +154,6 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
 
   useEffect(() => {
     if (!expanded || wheel.playing || location.pathname !== benchHref) return;
-    // Commit only settled edits. Continuous motion must not flood browser history.
     const timer = window.setTimeout(() => history.replaceState(history.state, "", href), 180);
     return () => window.clearTimeout(timer);
   }, [expanded, href, wheel.playing]);
@@ -183,7 +170,7 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
     <section
       className="bench-panel specimen"
       data-expanded={expanded || undefined}
-      aria-label={zh ? "等宽曲线工作台" : "Constant-width workbench"}
+      aria-label="等宽曲线工作台"
     >
       <Wheel
         id={id}
@@ -192,25 +179,24 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
         construction={construction}
         bounds={bounds}
         dimension={dimension}
-        locale={locale}
         rotate={wheel.rotate}
         href={expanded ? undefined : href}
         unit={unit}
       />
       <div className="bench-control">
         <div className="bench-heading">
-          <h2 className="bench-caption">{zh ? "几何参数" : "Geometry"}</h2>
+          <h2 className="bench-caption">几何参数</h2>
           <Button
             size="sm"
             variant="ghost"
             onClick={reset}
-            aria-label={expanded ? undefined : zh ? "重置几何参数" : "Reset geometry"}
+            aria-label={expanded ? undefined : "重置几何参数"}
           >
             <RotateCcw className="size-3.5" />
-            <span>{zh ? "重置" : "Reset"}</span>
+            <span>重置</span>
           </Button>
         </div>
-        <Width locale={locale} unit={unit} mm={mm} setMm={setMm} setUnit={setUnit} />
+        <Width unit={unit} mm={mm} setMm={setMm} setUnit={setUnit} />
         <Slider
           className="rotation-scale"
           min={0}
@@ -219,9 +205,9 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
           onValueChange={wheel.rotate}
         >
           <div className="rotation-title">
-            <SliderLabel>{zh ? "旋转角度" : "Rotation"}</SliderLabel>
+            <SliderLabel>旋转角度</SliderLabel>
             <SliderValue>{([n]) => `${n}°`}</SliderValue>
-            <RotationButton locale={locale} playing={wheel.playing} onClick={wheel.toggle} />
+            <RotationButton playing={wheel.playing} onClick={wheel.toggle} />
           </div>
           <SliderControl ticks={33} aria-controls={id} />
           <div className="scale-range" aria-hidden="true">
@@ -232,39 +218,27 @@ export function Instrument({ locale, expanded = false }: { locale: Locale; expan
         </Slider>
         <div className="bench-toggles">
           <label>
-            <span>{zh ? "辅助线" : "Construction"}</span>
+            <span>辅助线</span>
             <Switch checked={construction} onCheckedChange={setConstruction} />
           </label>
           <label>
-            <span>{zh ? "尺寸标注" : "Dimensions"}</span>
+            <span>尺寸标注</span>
             <Switch checked={bounds} onCheckedChange={setBounds} />
           </label>
         </div>
       </div>
       <div className="bench-output">
-        <Parts locale={locale} />
+        <Parts />
         <div className="drawing-export">
-          {expanded && (
-            <p>
-              {zh
-                ? "导出的 SVG 保留实际尺寸和角度，省略辅助线。"
-                : "SVG keeps the physical size and angle, without guides."}
-            </p>
-          )}
+          {expanded && <p>导出的 SVG 保留实际尺寸与角度，省略辅助线。</p>}
           <Button variant="solid" onClick={() => download(wheelFile(angle, mm))}>
             <Download />
-            {zh ? "导出 SVG" : "Export SVG"}
+            导出 SVG
           </Button>
-          <CopyButton
-            locale={locale}
-            label={zh ? "复制 JSON" : "Copy JSON"}
-            showLabel
-            text={data}
-          />
+          <CopyButton label="复制 JSON" showLabel text={data} />
           {expanded && (
             <CopyButton
-              locale={locale}
-              label={zh ? "复制工作台链接" : "Copy link"}
+              label="复制工作台链接"
               text={new URL(href, location.origin).href}
               showLabel
             />

@@ -3,7 +3,6 @@ import path from "node:path";
 import { strToU8, zipSync } from "fflate";
 import { PACKAGE_SPEC } from "../apps/docs/src/docs/distribution.ts";
 import { exampleCode, exampleDeps } from "../apps/docs/src/docs/example-code.ts";
-import type { Locale } from "../apps/docs/src/docs/i18n";
 
 interface RegistryItem {
   dependencies?: string[];
@@ -16,7 +15,6 @@ const bootstrap = `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import Example from "./example";
 import "./index.css";
-import "./ink.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -76,7 +74,6 @@ const components = {
   },
 };
 
-// Build the base archives on the server. Resolve versions from the workspace lock.
 export function createProjectBuilder(root: string) {
   const read = (file: string) => fs.readFileSync(path.join(root, file), "utf8");
   const resolveVersion = (name: string) => {
@@ -100,9 +97,7 @@ export function createProjectBuilder(root: string) {
   ]);
   const license = read("LICENSE");
   const favicon = read("apps/docs/public/favicon.svg");
-  const palette = read("apps/docs/src/styles/ink.css");
-  return (id: string, source: string, locale: Locale, local: boolean) => {
-    const zh = locale === "zh";
+  return (id: string, source: string, local: boolean) => {
     const name = `wheelshed-${id}`;
     const modules = new Set(["react", "react-dom"]);
     if (source.includes('from "lucide-react"')) modules.add("lucide-react");
@@ -112,11 +107,10 @@ export function createProjectBuilder(root: string) {
       "public/favicon.svg": favicon,
       "src/example.tsx": exampleCode(source, local),
       "src/main.tsx": bootstrap,
-      "src/ink.css": palette,
       "tsconfig.json": json(tsconfig),
       "vite.config.ts": viteConfig,
       "index.html": `<!doctype html>
-<html lang="${zh ? "zh-CN" : "en"}">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -166,23 +160,12 @@ export function createProjectBuilder(root: string) {
     });
     files["README.md"] = [
       `# Wheel Shed UI · ${id}`,
-      zh
-        ? "在这个目录中用 Node.js 22.13 或更新版本运行"
-        : "Run these commands here with Node.js 22.13 or later.",
+      "在这个目录中用 Node.js 22.13 或更新版本运行",
       "```sh\nnpm install\nnpm run dev\n```",
-      zh
-        ? "打开终端显示的地址。编辑 `src/example.tsx` 调整示例，运行 `npm run build` 检查类型并构建。"
-        : "Open the URL printed by Vite. Edit `src/example.tsx` and run `npm run build` to type-check and build.",
+      "打开终端显示的地址。编辑 `src/example.tsx` 调整示例，运行 `npm run build` 检查类型并构建。",
       local
-        ? zh
-          ? "组件源码位于 `src/components/ui`，主题在 `src/index.css`。"
-          : "Find the component sources in `src/components/ui` and the theme in `src/index.css`."
-        : zh
-          ? "示例使用 `@wheelshed/ui` 整包，在 `src/index.css` 中加载样式。"
-          : "This project uses the `@wheelshed/ui` package and loads its styles in `src/index.css`.",
-      zh
-        ? "示例用的是文档站的蓝墨配色。删除 `src/main.tsx` 里对 `./ink.css` 的导入即可恢复组件库默认配色。"
-        : "This example uses the documentation site's blue ink palette. Remove the `./ink.css` import in `src/main.tsx` to restore the default colors.",
+        ? "组件源码位于 `src/components/ui`，主题变量位于 `src/index.css`。"
+        : "示例使用 `@wheelshed/ui` 整包，在 `src/index.css` 中加载样式。",
       "[Wheel Shed UI](https://wheelshed.github.io/ui/) · [MIT](LICENSE)\n",
     ].join("\n\n");
 

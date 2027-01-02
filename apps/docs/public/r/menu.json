@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menu",
   "type": "registry:ui",
-  "title": "Menu",
-  "description": "Present actions, links and preferences in a keyboard-friendly popup.",
+  "title": "菜单 Menu",
+  "description": "在可用键盘操作的浮层中提供命令、链接和偏好设置。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

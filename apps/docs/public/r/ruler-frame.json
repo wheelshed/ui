@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ruler-frame",
   "type": "registry:ui",
-  "title": "Ruler Frame",
-  "description": "Add reference ticks to the top and left edges of a canvas.",
+  "title": "标尺框 Ruler Frame",
+  "description": "在画布顶部和左侧显示参考刻度。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"

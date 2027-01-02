@@ -44,8 +44,8 @@ export function DialogPopup({
         <DialogPrimitive.Popup
           data-slot="dialog-popup"
           className={cn(
-            "relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain origin-center rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-5 sm:p-6 text-ws-ink shadow-ws-popup outline-none",
-            "transition-[scale,translate,opacity] duration-180 ease-[var(--ws-ease-out)]",
+            "relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain origin-center rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised p-5 sm:p-6 text-ws-ink shadow-ws-popup outline-none",
+            "transition-[scale,translate,opacity] duration-200 ease-[var(--ws-ease-out)] data-[ending-style]:duration-140",
             "data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0",
             "data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0",
             className,
@@ -81,10 +81,7 @@ export function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn(
-        "m-0 font-ws-sans text-lg font-semibold tracking-[-0.02em] text-ws-ink",
-        className,
-      )}
+      className={cn("m-0 font-ws-sans text-lg font-semibold text-ws-ink", className)}
       {...props}
     />
   );

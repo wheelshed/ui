@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton",
   "type": "registry:ui",
-  "title": "Skeleton",
-  "description": "Reserve the shape of content while data loads.",
+  "title": "骨架屏 Skeleton",
+  "description": "在数据加载期间预留内容空间。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"

@@ -13,7 +13,7 @@ test("legacy links, direct links, history and heading links address the same sec
   await expect(section).toBeInViewport();
   await page.reload();
   await expect(section).toBeInViewport();
-  await page.locator(".sidebar").getByRole("link", { name: "Installation" }).click();
+  await page.locator(".sidebar").getByRole("link", { name: "安装" }).click();
   await expect(page).toHaveURL(guideHref("installation"));
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -21,21 +21,21 @@ test("legacy links, direct links, history and heading links address the same sec
   );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     "content",
-    "Installation – Wheel Shed UI",
+    "安装 – Wheel Shed UI",
   );
   await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(0);
   await page.goBack();
   await expect(page).toHaveURL(`${current}?section=ex-multiple`);
   await expect(section).toBeInViewport();
-  await expect(page.locator('link[rel="alternate"][hreflang="zh"]')).toHaveAttribute(
+  await expect(page.locator('link[rel="alternate"][hreflang="zh-CN"]')).toHaveAttribute(
     "href",
-    `${absoluteHref(current)}zh.md`,
+    `${absoluteHref(current)}index.md`,
   );
   await page.goForward();
-  await expect(page.locator("h1")).toHaveText("Installation");
+  await expect(page.locator("h1")).toHaveText("安装");
   await page
-    .getByRole("navigation", { name: "Primary" })
-    .getByRole("link", { name: "Components" })
+    .getByRole("navigation", { name: "主导航" })
+    .getByRole("link", { name: "组件" })
     .click();
   await expect(page).toHaveURL(catalogHref);
 });
@@ -55,7 +55,7 @@ test("the sitemap lists every canonical page and each path serves page-specific 
     const html = await response.text();
     expect(html).toContain(`rel="canonical" href="${url}"`);
     expect(html).toContain(`property="og:url" content="${url}"`);
-    expect(html).toContain(`<title>${page.title.en}`);
+    expect(html).toContain(`<title>${page.title}`);
     expect(html).not.toContain('href="./favicon');
     expect(html).toContain(`property="og:image" data-preview content="${url}share.png"`);
     const image = await request.get(`${page.href}share.png`);
@@ -72,22 +72,20 @@ test.describe("static reading", () => {
     request,
   }) => {
     await page.goto(catalogHref);
-    await page.getByRole("link", { name: "Dialog", exact: true }).click();
-    await expect(page.locator("h1")).toHaveText("Dialog");
+    await page.getByRole("link", { name: "对话框 Dialog", exact: true }).click();
+    await expect(page.locator("h1")).toHaveText("对话框 Dialog");
     await expect(page.locator("pre").first()).toContainText("/r/dialog.json");
     await expect(page.locator("pre").last()).toContainText("DialogTrigger");
     await expect(page.locator("dl")).toContainText("onOpenChange");
     const [zip] = await Promise.all([
       page.waitForEvent("download"),
-      page.getByRole("link", { name: "download the Vite project" }).click(),
+      page.getByRole("link", { name: "下载 Vite 示例项目" }).click(),
     ]);
     expect(zip.suggestedFilename()).toBe("wheelshed-dialog.zip");
-    for (const lang of ["index", "zh"]) {
-      const md = await request.get(`${componentHref("dialog")}${lang}.md`);
-      const text = await md.text();
-      expect(text).toContain("DialogTrigger");
-      expect(text).toContain(lang === "zh" ? "## 常用属性" : "## Common props");
-    }
+    const md = await request.get(`${componentHref("dialog")}index.md`);
+    const text = await md.text();
+    expect(text).toContain("DialogTrigger");
+    expect(text).toContain("## 常用属性");
     expect(await page.locator("html").evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(360);
   });
 });

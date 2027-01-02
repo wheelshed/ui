@@ -1,5 +1,5 @@
 .workbench.page-main {
-  padding-block-start: clamp(1.25rem, 2.4vw, 2.25rem);
+  padding-block-start: clamp(1.5rem, 2.6vw, 2.5rem);
 }
 .bench-top,
 .workbench-modes,
@@ -19,58 +19,68 @@
   flex-wrap: wrap;
 }
 .workbench-modes {
-  border: 1px solid var(--keyline);
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--ws-rule);
+  border-radius: var(--ws-radius-md);
+  background: var(--ws-surface);
 }
 .workbench-modes a {
-  gap: 0.5rem;
-  padding-inline: 1rem;
-  font-size: 0.9375rem;
-  font-weight: 550;
-  min-height: 2.75rem;
+  gap: 0.375rem;
+  padding-inline: 0.875rem;
+  border-radius: calc(var(--ws-radius-md) - 3px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-height: 2.25rem;
+  color: var(--ws-muted);
+  transition:
+    color 140ms var(--ws-ease-out),
+    background-color 140ms var(--ws-ease-out);
 }
 .workbench-modes svg {
-  width: 1rem;
-  height: 1rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
 }
 .workbench-modes [aria-current] {
-  color: var(--ws-bg);
-  background: var(--ws-ink);
-  outline-color: var(--ws-bg);
-  outline-offset: -4px;
+  color: var(--ws-ink);
+  background: var(--ws-surface-raised);
+  box-shadow: var(--ws-shadow-control);
+  font-weight: 550;
 }
 .bench-description {
-  max-width: 64ch;
-  margin: 0.75rem 0 1.75rem;
+  max-width: 38em;
+  margin: 0.625rem 0 1.5rem;
   color: var(--ws-muted);
-  font-size: clamp(0.9375rem, 1.15vw, 1.125rem);
+  font-size: 1rem;
+  line-height: 1.7;
   text-wrap: pretty;
 }
 .compare-tools {
-  border-block: 2px solid var(--keyline);
-  min-height: 4rem;
+  border-block: 1px solid var(--ws-rule);
+  min-height: 3.75rem;
   padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
 }
 .compare-pairs {
-  gap: 0.375rem;
+  gap: 0.25rem;
   flex-wrap: wrap;
 }
 .compare-actions {
   gap: 0.5rem;
 }
 .compare-tools [data-slot="button"] {
-  min-height: 2.25rem;
+  min-height: 2.125rem;
   font-size: 0.875rem;
-  box-shadow: none;
 }
 .compare-pairs [aria-pressed="true"] {
   background: var(--ws-surface);
-  border-color: var(--ws-rule-strong);
   color: var(--ws-ink);
+  font-weight: 550;
 }
 .compare-stages {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.875rem, 1.5vw, 1.5rem);
+  gap: clamp(1rem, 2vw, 1.5rem);
   align-items: start;
 }
 .compare-stages article {
@@ -80,15 +90,14 @@
   grid-row: span 2;
   row-gap: 0;
 }
-/* Share header baselines, but never stretch a preview to match its neighbor's code. */
 .compare-stages .example {
   align-self: start;
 }
 .compare-stages header {
-  padding-block: 1.25rem 1rem;
+  padding-block: 1rem 0.875rem;
 }
 .compare-name {
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 .compare-name label {
   display: grid;
@@ -103,14 +112,16 @@
   border: 1px solid var(--ws-control-line);
   border-radius: var(--ws-radius-sm);
   background: var(--ws-surface-raised);
-  padding: 0 2.375rem 0 0.75rem;
-  font: 600 clamp(1.125rem, 1.6vw, 1.625rem) / 1.15 var(--display);
-  letter-spacing: -0.035em;
+  box-shadow: var(--ws-shadow-control);
+  padding: 0 2.25rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
   text-overflow: ellipsis;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
 }
 .compare-name :is(option, optgroup) {
-  font: 400 1rem / 1.5 var(--ws-font-sans);
+  font: 400 0.9375rem / 1.5 var(--ws-font-sans);
 }
 .compare-name label svg {
   pointer-events: none;
@@ -118,20 +129,23 @@
   right: 0.625rem;
   top: 50%;
   translate: 0 -50%;
+  color: var(--ws-muted);
 }
 .compare-name a {
   flex: none;
-  gap: 0.375rem;
-  min-height: 2.75rem;
+  gap: 0.25rem;
+  min-height: 2.5rem;
   margin-inline-start: auto;
-  font-size: 0.875rem;
-  font-weight: 550;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ws-muted);
 }
 .compare-stages header p {
   margin-top: 0.5rem;
   color: var(--ws-muted);
-  font-size: 0.9375rem;
-  max-width: 60ch;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  max-width: 40em;
   text-wrap: pretty;
 }
 .compare-stages .demo-preview {
@@ -139,14 +153,18 @@
 }
 @media (hover: hover) {
   .compare-name a:where(:hover) {
+    color: var(--ws-ink);
     text-decoration: underline;
   }
   .workbench-modes a:where(:not([aria-current]):hover) {
-    background: var(--ws-surface);
+    color: var(--ws-ink);
   }
 }
 @media (width < 50rem), (pointer: coarse) {
-  .compare-tools [data-slot="button"] {
+  .compare-tools [data-slot="button"],
+  .workbench-modes a,
+  .compare-name select,
+  .compare-name a {
     min-width: 2.75rem;
     min-height: 2.75rem;
   }
@@ -177,7 +195,7 @@
     gap: 0.5rem;
   }
   .compare-pairs [data-slot="button"] {
-    padding-inline: 0.375rem;
+    padding-inline: 0.5rem;
     font-size: 0.8125rem;
   }
 }
@@ -185,7 +203,6 @@
   .compare-tools {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    border-bottom-width: 1px;
   }
   .compare-actions [data-slot="button"] {
     flex: 1;
@@ -205,6 +222,6 @@
     gap: 0.5rem;
   }
   .compare-name select {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 }

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spinner",
   "type": "registry:ui",
-  "title": "Spinner",
-  "description": "Indicate ongoing work without displaying a percentage.",
+  "title": "加载指示器 Spinner",
+  "description": "在没有具体百分比时表示操作仍在进行。",
   "dependencies": [
     "lucide-react"
   ],

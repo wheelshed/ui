@@ -1,9 +1,8 @@
 import { type ComponentType, lazy } from "react";
-import type { BiText } from "./i18n";
 
-type Demo = ComponentType<{ zh?: boolean }>;
+type Demo = ComponentType<Record<string, unknown>>;
 const modules = import.meta.glob<{ default: Demo }>(["../examples/*.tsx", "../blocks/*.tsx"]);
-const raw = import.meta.glob<BiText>(["../examples/*.tsx", "../blocks/*.tsx"], {
+const raw = import.meta.glob<string>(["../examples/*.tsx", "../blocks/*.tsx"], {
   query: "?example-source",
   import: "default",
 });
@@ -18,7 +17,7 @@ export function getDemo(id: string) {
   return component;
 }
 
-const cache = new Map<string, Promise<BiText>>();
+const cache = new Map<string, Promise<string>>();
 export function getSource(id: string) {
   let result = cache.get(id);
   if (!result) {

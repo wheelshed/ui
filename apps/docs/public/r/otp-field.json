@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "otp-field",
   "type": "registry:ui",
-  "title": "OTP Field",
-  "description": "Enter or paste a one-time code across a row of inputs.",
+  "title": "验证码 OTP Field",
+  "description": "在分格输入框中键入或粘贴一次性验证码。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

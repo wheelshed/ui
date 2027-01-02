@@ -9,13 +9,11 @@ export default function ButtonDemo({
   size = "md",
   loading = false,
   disabled = false,
-  zh = false,
 }: {
   variant?: ButtonProps["variant"];
   size?: ButtonProps["size"];
   loading?: boolean;
   disabled?: boolean;
-  zh?: boolean;
 } = {}) {
   const [added, setAdded] = useState(false);
   return (
@@ -28,7 +26,7 @@ export default function ButtonDemo({
       onClick={() => setAdded(!added)}
     >
       {added ? <Check /> : <Plus />}
-      {added ? (zh ? "已加入项目" : "Added to project") : zh ? "加入项目" : "Add to project"}
+      {added ? "已加入项目" : "加入项目"}
     </Button>
   );
 }

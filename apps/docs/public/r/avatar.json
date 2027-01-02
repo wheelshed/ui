@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "avatar",
   "type": "registry:ui",
-  "title": "Avatar",
-  "description": "Show a profile image with a fallback while it loads or if it fails.",
+  "title": "头像 Avatar",
+  "description": "头像加载中或加载失败时显示备用内容。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "class-variance-authority"

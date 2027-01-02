@@ -2,9 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import postcss, { type Container } from "postcss";
 import ts from "typescript";
-import { BLOCKS, blockId } from "../apps/docs/src/docs/blocks";
-import { CATALOG } from "../apps/docs/src/docs/catalog";
-import { localizeExample } from "./localize-example.ts";
+import { BLOCKS } from "../apps/docs/src/docs/blocks";
+import { CATALOG, displayTitle } from "../apps/docs/src/docs/catalog";
 
 const root = path.resolve(import.meta.dirname, "..");
 const src = path.join(root, "packages/ui/src");
@@ -31,7 +30,6 @@ interface Rules {
   [key: string]: Rules | string;
 }
 
-// Convert the same stylesheet the package ships to shadcn's CSS and Tailwind v4 tokens.
 function rules(container: Container): Rules {
   const result: Rules = {};
   for (const node of container.nodes ?? []) {
@@ -51,8 +49,8 @@ if (!theme || typeof theme === "string") throw new Error("Missing Tailwind theme
 const tokens: Item = {
   name: "tokens",
   type: "registry:style",
-  title: "Wheel Shed theme",
-  description: "Wheel Shed colors, typography and shared control styles for Tailwind CSS v4.",
+  title: "Wheel Shed 主题",
+  description: "适用于 Tailwind CSS v4 的精密工业极简配色、字体栈与基础控件样式。",
   cssVars: { theme: Object.fromEntries(Object.entries(theme).map(([k, v]) => [k.slice(2), v])) },
   css: styles,
 };
@@ -60,8 +58,8 @@ const tokens: Item = {
 const utils: Item = {
   name: "utils",
   type: "registry:lib",
-  title: "Wheel Shed class names",
-  description: "Merge utility classes and Base UI state callbacks.",
+  title: "Wheel Shed 类名合并",
+  description: "合并 Tailwind 工具类与 Base UI 状态回调。",
   dependencies: ["clsx", "tailwind-merge"],
   files: [{ path: "lib/wheelshed.ts", type: "registry:lib", content: read("lib/cn.ts") }],
 };
@@ -80,7 +78,8 @@ if (paths.size !== CATALOG.length || new Set(CATALOG.map((c) => c.slug)).size !=
 }
 
 const iconSources: string[] = [];
-const components = CATALOG.map(({ slug: name, title, description }): Item => {
+const components = CATALOG.map((entry): Item => {
+  const { slug: name, description } = entry;
   const file = paths.get(name);
   if (!file || !pkg.exports[`./${name}`]) throw new Error(`Missing source or export for ${name}`);
   let content = read(file);
@@ -109,8 +108,8 @@ const components = CATALOG.map(({ slug: name, title, description }): Item => {
   return {
     name,
     type: "registry:ui",
-    title,
-    description: description.en,
+    title: displayTitle(entry),
+    description,
     ...(deps.size && { dependencies: [...deps].sort() }),
     registryDependencies: [...local].sort().map(url),
     files: [{ path: `components/ui/${name}.tsx`, type: "registry:ui", content }],
@@ -120,41 +119,44 @@ const components = CATALOG.map(({ slug: name, title, description }): Item => {
 fs.mkdirSync(out, { recursive: true });
 const write = (name: string, data: unknown) =>
   fs.writeFileSync(path.join(out, `${name}.json`), `${JSON.stringify(data, null, 2)}\n`);
+
 const blocks: Item[] = [];
 for (const { slug, title, description } of BLOCKS) {
   const source = fs.readFileSync(path.join(root, "apps/docs/src/blocks", `${slug}.tsx`), "utf8");
-  for (const locale of ["en", "zh"] as const) {
-    const name = blockId(slug, locale);
-    const localized = await localizeExample(source, locale);
-    const deps = new Set<string>();
-    const registry = new Set<string>();
-    for (const { fileName } of ts.preProcessFile(localized, true, true).importedFiles) {
-      if (fileName.startsWith("@wheelshed/ui/")) {
-        const component = path.basename(fileName);
-        if (!paths.has(component)) throw new Error(`Missing block dependency ${fileName}`);
-        registry.add(component);
-      } else if (fileName !== "react" && fileName !== "react-dom") {
-        if (!pkg.dependencies[fileName]) throw new Error(`Unknown block import ${fileName}`);
-        deps.add(fileName);
-      }
+  const deps = new Set<string>();
+  const registry = new Set<string>();
+  for (const { fileName } of ts.preProcessFile(source, true, true).importedFiles) {
+    if (fileName.startsWith("@wheelshed/ui/")) {
+      const component = path.basename(fileName);
+      if (!paths.has(component)) throw new Error(`Missing block dependency ${fileName}`);
+      registry.add(component);
+    } else if (fileName !== "react" && fileName !== "react-dom") {
+      if (!pkg.dependencies[fileName]) throw new Error(`Unknown block import ${fileName}`);
+      deps.add(fileName);
     }
-    blocks.push({
-      name,
-      type: "registry:block",
-      title: title[locale],
-      description: description[locale],
-      dependencies: [...deps].sort(),
-      registryDependencies: [...registry].sort().map(url),
-      files: [
-        {
-          path: `components/${name}.tsx`,
-          type: "registry:component",
-          content: localized.replaceAll("@wheelshed/ui/", "@/components/ui/"),
-        },
-      ],
-    });
   }
+  blocks.push({
+    name: slug,
+    type: "registry:block",
+    title,
+    description,
+    dependencies: [...deps].sort(),
+    registryDependencies: [...registry].sort().map(url),
+    files: [
+      {
+        path: `components/${slug}.tsx`,
+        type: "registry:component",
+        content: source.replaceAll("@wheelshed/ui/", "@/components/ui/"),
+      },
+    ],
+  });
 }
+
+// 清理旧的 -zh 后缀注册表清单。
+for (const stale of ["file-table-zh.json", "grid-paper-zh.json"]) {
+  fs.rmSync(path.join(out, stale), { force: true });
+}
+
 const items = [tokens, utils, ...components, ...blocks];
 for (const item of items) write(item.name, { $schema: schema, ...item });
 const index = {
@@ -167,7 +169,7 @@ const index = {
   })),
 };
 write("index", index);
-// Only include an explicit icon install step when none of the requested files provides it.
+
 const generated = path.resolve(root, "apps/docs/src/generated");
 fs.mkdirSync(generated, { recursive: true });
 const providers = new Set(iconSources);
@@ -182,6 +184,4 @@ fs.writeFileSync(
   path.join(generated, "icon-sources.json"),
   `${JSON.stringify([...providers].sort(), null, 2)}\n`,
 );
-console.log(
-  `Built ${components.length} components, ${BLOCKS.length} bilingual blocks, theme and utilities`,
-);
+console.log(`Built ${components.length} components, ${BLOCKS.length} blocks, theme and utilities`);

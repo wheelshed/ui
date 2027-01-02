@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "autocomplete",
   "type": "registry:ui",
-  "title": "Autocomplete",
-  "description": "Suggest matches as people type while allowing a custom value.",
+  "title": "自动补全 Autocomplete",
+  "description": "输入时显示建议，也允许保留列表之外的内容。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

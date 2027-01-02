@@ -9,24 +9,20 @@ import { Dialog, DialogClose, DialogPopup, DialogTitle } from "@wheelshed/ui/dia
 import { Kbd } from "@wheelshed/ui/kbd";
 import { ArrowDown, ArrowUp, CornerDownLeft, Search } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import type { Locale } from "../docs/i18n";
 import { type SearchResult, searchDocs } from "../docs/registry";
 import { navigate } from "../docs/router";
 
 export function CommandSearch({
   open,
   onOpenChange,
-  locale,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  locale: Locale;
 }) {
-  const zh = locale === "zh";
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
-  const results = useMemo(() => searchDocs(query, locale), [query, locale]);
-  const title = zh ? "搜索文档与组件" : "Search docs and components";
+  const results = useMemo(() => searchDocs(query), [query]);
+  const title = "搜索文档与组件";
   return (
     <Dialog
       open={open}
@@ -46,7 +42,7 @@ export function CommandSearch({
           open
           autoHighlight="always"
           filteredItems={results}
-          itemToStringValue={(item) => item.title[locale]}
+          itemToStringValue={(item) => item.title}
           value={query}
           onValueChange={setQuery}
         >
@@ -58,15 +54,12 @@ export function CommandSearch({
               placeholder={`${title}…`}
               className="h-full sm:text-[15px]"
             />
-            <DialogClose
-              aria-label={zh ? "关闭搜索 (Esc)" : "Close search (Esc)"}
-              className="ws-focus cursor-pointer"
-            >
+            <DialogClose aria-label="关闭搜索 (Esc)" className="ws-focus cursor-pointer">
               <Kbd>Esc</Kbd>
             </DialogClose>
           </div>
           <AutocompleteEmpty className="p-8 empty:hidden">
-            {zh ? "没有找到匹配项，试试组件的英文名。" : "No results. Try another component name."}
+            没有找到匹配项，试试组件中文名或英文名。
           </AutocompleteEmpty>
           <AutocompleteList className="max-h-[min(52dvh,410px)] scroll-py-1.5 p-1.5 empty:hidden">
             {(item: SearchResult) => (
@@ -79,9 +72,9 @@ export function CommandSearch({
                   navigate(item.href);
                 }}
               >
-                <span className="truncate">{item.title[locale]}</span>
+                <span className="truncate">{item.title}</span>
                 <span className="flex shrink-0 items-center gap-2 text-xs text-ws-muted">
-                  {item.section[locale]}
+                  {item.section}
                   <CornerDownLeft className="invisible size-3.5 group-data-highlighted:visible" />
                 </span>
               </AutocompleteItem>
@@ -94,11 +87,11 @@ export function CommandSearch({
             <Kbd>
               <ArrowDown />
             </Kbd>
-            {zh ? "移动" : "Navigate"}
+            移动
             <Kbd className="ms-3">
               <CornerDownLeft />
             </Kbd>
-            {zh ? "打开" : "Open"}
+            打开
           </div>
         </Autocomplete>
       </DialogPopup>

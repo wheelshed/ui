@@ -1,42 +1,28 @@
-# Contributing to Wheel Shed UI
+# 贡献指南
 
-## Run the site
+感谢关注 Wheel Shed UI。本仓库为纯中文维护，包含 `@wheelshed/ui` 组件包与 `apps/docs` 文档站。
 
-Use Node.js 22.13 or newer and the pnpm version pinned in `package.json`.
+## 环境要求
 
-```sh
-pnpm install --frozen-lockfile
-pnpm build:registry
-pnpm dev
-```
+- Node.js 22.13 或更高版本
+- pnpm 12
 
-Open the local Vite URL with the `/ui/` prefix. The dev server watches component sources. Production builds consume the package entry points.
-
-## Change a component
-
-1. Work in `packages/ui/src/components`. Preserve Base UI props, refs, accessible names and keyboard behavior. Prefer shared tokens in `packages/ui/src/styles` over component-specific colors.
-2. For a new component, export it from `packages/ui/src/index.ts` and add a subpath in `packages/ui/package.json`. Register its description in `apps/docs/src/docs/catalog.ts` and its key props in `reference.ts`.
-3. Add a runnable example to `apps/docs/src/examples/<slug>.tsx`. Import from `@wheelshed/ui/<slug>`. Use `{ zh = false } = {}` for bilingual examples and plain `zh ? … : …` expressions. Each copyable snippet is built from that file. Register additional examples in `EXAMPLES` in `apps/docs/src/docs/registry.ts`.
-4. Add a regression test for interactions or markup you changed. Include loading, disabled and error states where applicable.
-5. Run `pnpm build:registry` and commit the resulting files in `apps/docs/public` and `apps/docs/src/generated` alongside the implementation.
-
-## Add a block
-
-Keep each block self-contained under `apps/docs/src/blocks`. Use a default export with an optional props object. Put the docs-only `zh` flag last so it can be removed from the localized source. Register the block and a usage example in `apps/docs/src/docs/blocks.ts`. The registry generator reads UI imports from the source and publishes separate English and Chinese items. Cover the user workflow in `e2e/blocks.spec.ts`, including the content of any downloads.
-
-## Verify a change
+## 常用命令
 
 ```sh
-pnpm exec playwright install chromium
-pnpm check
+pnpm install           # 安装依赖
+pnpm dev               # 启动文档站本地开发
+pnpm build:registry    # 重新生成 shadcn 注册表与 llms.txt
+pnpm lint              # Biome 代码检查
+pnpm typecheck         # TypeScript 类型检查
+pnpm test              # 运行单元测试
+pnpm build             # 构建组件包与文档站
+pnpm check:package     # 校验发布包、注册表与示例项目 ZIP
+pnpm test:e2e          # 运行 Playwright 端到端与无障碍检查
 ```
 
-The check regenerates the registry, lints, type-checks, runs Vitest, builds the package and site, verifies the npm file list and compiles every localized example against both distributions. It also opens every starter ZIP, compares the example with the displayed source and checks each imported dependency. Vite generates the archives in `apps/docs/dist/projects` during builds and serves them on demand in development. Playwright then exercises the production site, including keyboard paths, mobile navigation and accessibility checks. On macOS it uses Chrome when installed.
+## 提交流程
 
-## Documentation URLs and previews
-
-The Vite build emits a static entry point for each route, a sitemap and English and Chinese component references under `dist/docs/components/<slug>/`. Keep public paths in `apps/docs/src/docs/registry.ts` and `pages.ts`. Legacy hash links still resolve, including `?section=` links.
-
-Run `pnpm build:previews` after `pnpm build` to regenerate page-specific social cards from the production site. The full check does this automatically. Adjust the captured state in `apps/docs/scripts/previews.ts` when changing a popup demo.
-
-For a visual change, include screenshots at desktop and phone widths. For a bug, include the smallest example that reproduces it and the browser or framework version. Please check keyboard focus and dark mode as well as the default appearance.
+1. 新增或修改组件时，同步更新 `apps/docs/src/docs/catalog.ts`、`apps/docs/src/docs/reference.ts` 与 `apps/docs/src/examples/`。
+2. 遵循精密工业极简风格与中文排版规范：使用 `tokens.css` 变量、西文字体优先栈，不要在中文标题上使用负字距。
+3. 提交前确保 `pnpm check` 全部通过。

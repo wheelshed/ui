@@ -1,7 +1,7 @@
 {
   "name": "@wheelshed/ui",
   "version": "0.2.0",
-  "description": "React components for forms, overlays and data-rich interfaces, built with Base UI and Tailwind CSS.",
+  "description": "精密工业极简风中文 React 组件库，基于 Base UI 与 Tailwind CSS v4。",
   "license": "MIT",
   "homepage": "https://wheelshed.github.io/ui/",
   "repository": {

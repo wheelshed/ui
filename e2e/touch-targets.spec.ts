@@ -51,19 +51,19 @@ test("the mobile command stays available after scrolling and can expand in place
   page,
 }) => {
   await page.goto(`${catalogHref}?view=install&parts=button,slider`);
-  const details = page.getByRole("button", { name: /Details/ });
+  const details = page.getByRole("button", { name: /详情/ });
   await expect(details).toContainText("pnpm dlx shadcn@latest add");
   await page.evaluate(() => window.scrollTo(0, 1200));
   await expect(details).toBeInViewport({ ratio: 1 });
   await details.tap();
-  const command = page.getByRole("region", { name: "shadcn command" });
+  const command = page.getByRole("region", { name: "shadcn 命令" });
   await expect(command).toBeInViewport();
   await expect(command).toHaveText(/button\.json .*slider\.json/);
   await checkTargets(
     page,
     ".catalogue-tabs button, .compact-filter select, .picker-heading button, .picker-terminal :is(button, select), .picked-parts button",
   );
-  await page.getByRole("button", { name: "Show full URLs" }).tap();
+  await page.getByRole("button", { name: "显示完整地址" }).tap();
   await expect(command).toContainText("https://wheelshed.github.io/ui/r/button.json");
   await details.tap();
   await expect(command).toBeHidden();

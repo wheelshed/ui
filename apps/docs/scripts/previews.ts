@@ -56,14 +56,13 @@ async function capture(page: Page, base: string, info: PageInfo) {
     const target = document.querySelector(selector);
     return (
       target &&
-      !target.textContent?.includes("Loading…") &&
+      !target.textContent?.includes("载入中…") &&
       (target.childElementCount > 0 || target instanceof SVGElement)
     );
   }, selector);
   let sample = selector;
   if (overlays.has(slug)) {
-    if (slug === "context-menu")
-      await example.getByText("Right-click or long press").click({ button: "right" });
+    if (slug === "context-menu") await example.getByText(/右键|长按/).click({ button: "right" });
     else if (slug === "tooltip" || slug === "preview-card")
       await example.locator("button,a").first().hover();
     else if (slug === "autocomplete") await example.locator("input").first().fill("B");
@@ -98,10 +97,6 @@ async function capture(page: Page, base: string, info: PageInfo) {
       const caption = make(left, "p", "", description);
       make(left, "div", "address", address);
       const board = make(art, "div", "board");
-      // The wheel already has registration marks inside the drawing.
-      if (!(source instanceof SVGElement)) {
-        for (let i = 0; i < 4; i++) make(board, "i", "mark");
-      }
       const center = make(board, "div", "sample-root");
       center.style.width = `${width}px`;
       if (comparison) {
@@ -118,9 +113,9 @@ async function capture(page: Page, base: string, info: PageInfo) {
       document.body.append(art);
       for (
         let size = Number.parseFloat(getComputedStyle(heading).fontSize) - 1;
-        size >= 44 &&
+        size >= 36 &&
         (heading.scrollWidth > heading.clientWidth ||
-          heading.offsetHeight + caption.offsetHeight > 318);
+          heading.offsetHeight + caption.offsetHeight > 320);
         size--
       ) {
         heading.style.fontSize = `${size}px`;
@@ -134,7 +129,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
       center.style.transform = `scale(${Math.min(504 / w, 482 / h, scale)})`;
       if (
         heading.scrollWidth > heading.clientWidth ||
-        heading.offsetHeight + caption.offsetHeight > 348
+        heading.offsetHeight + caption.offsetHeight > 360
       )
         throw new Error(`Long label for ${title}`);
     },
@@ -142,11 +137,11 @@ async function capture(page: Page, base: string, info: PageInfo) {
       sample,
       comparison,
       home: info.href === homeHref,
-      title: info.href === homeHref ? "Tools for making tools." : info.title.en,
+      title: info.href === homeHref ? "精密工业极简\n组件库" : info.title,
       description:
         info.href === homeHref
-          ? "Open-source React components built with Base UI and Tailwind CSS."
-          : info.description.en,
+          ? "面向中文工具类应用的开源 React 组件，基于 Base UI 与 Tailwind CSS v4。"
+          : info.description,
       address: component
         ? `@wheelshed/ui/${slug}`
         : info.href === homeHref
@@ -178,7 +173,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
     )
     .replace(
       /<meta property="og:image:alt" [^>]*>/,
-      `<meta property="og:image:alt" content="${info.href === homeHref ? "Wheel Shed UI" : `${info.title.en} · Wheel Shed UI`}" />`,
+      `<meta property="og:image:alt" content="${info.href === homeHref ? "Wheel Shed UI" : `${info.title} · Wheel Shed UI`}" />`,
     );
   await writeFile(index, updated);
 }
@@ -203,7 +198,7 @@ try {
     const worker = async () => {
       const page = await browser.newPage({
         viewport: { width: 1200, height: 630 },
-        locale: "en",
+        locale: "zh-CN",
         colorScheme: "light",
         reducedMotion: "reduce",
       });

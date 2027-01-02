@@ -4,16 +4,9 @@ import path from "node:path";
 import { strFromU8, unzipSync } from "fflate";
 import ts from "typescript";
 import { PACKAGE_SPEC, projectPath } from "../apps/docs/src/docs/distribution";
-import type { Locale } from "../apps/docs/src/docs/i18n";
 
-export function checkExampleProject(
-  docs: string,
-  id: string,
-  locale: Locale,
-  local: boolean,
-  expected: string,
-) {
-  const url = projectPath(id, locale, local);
+export function checkExampleProject(docs: string, id: string, local: boolean, expected: string) {
+  const url = projectPath(id, local);
   const files = unzipSync(fs.readFileSync(path.join(docs, "dist", url)));
   const prefix = `wheelshed-${id}/`;
   const get = (file: string) => {
@@ -26,10 +19,10 @@ export function checkExampleProject(
   assert.equal(manifest.private, true);
   assert.equal(deps["@wheelshed/ui"], local ? undefined : PACKAGE_SPEC);
   assert.equal(get("src/example.tsx"), expected);
-  assert.equal(get("src/ink.css"), fs.readFileSync(path.join(docs, "src/styles/ink.css"), "utf8"));
-  assert.match(get("src/main.tsx"), /import "\.\/index\.css";\s+import "\.\/ink\.css";/);
+  assert.ok(!files[`${prefix}src/ink.css`], `${url} should not include ink.css`);
+  assert.match(get("src/main.tsx"), /import "\.\/index\.css";/);
   assert.match(get("src/index.css"), local ? /--ws-ink:/ : /@import "@wheelshed\/ui\/styles.css"/);
-  assert.ok(get("index.html").includes(locale === "zh" ? 'lang="zh-CN"' : 'lang="en"'));
+  assert.ok(get("index.html").includes('lang="zh-CN"'));
   assert.ok(get("index.html").includes('href="/favicon.svg"'));
   assert.match(get("public/favicon.svg"), /^<svg /);
   for (const file of ["LICENSE", "tsconfig.json", "src/main.tsx", "vite.config.ts", "README.md"])

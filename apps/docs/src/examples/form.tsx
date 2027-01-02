@@ -6,7 +6,7 @@ import { Form } from "@wheelshed/ui/form";
 import { Input } from "@wheelshed/ui/input";
 import { useState } from "react";
 
-export default function ProjectForm({ zh = false } = {}) {
+export default function ProjectForm() {
   const [project, setProject] = useState("");
   return (
     <Form<{ project: string }>
@@ -15,27 +15,19 @@ export default function ProjectForm({ zh = false } = {}) {
     >
       <Field
         name="project"
-        validate={(value) =>
-          String(value).trim().length < 3
-            ? zh
-              ? "请至少输入 3 个字符。"
-              : "Enter at least 3 characters."
-            : null
-        }
+        validate={(value) => (String(value).trim().length < 3 ? "请至少输入 3 个字符。" : null)}
       >
-        <FieldLabel>{zh ? "项目名称" : "Project name"}</FieldLabel>
+        <FieldLabel>项目名称</FieldLabel>
         <Input placeholder="Atlas" required onValueChange={() => setProject("")} />
-        <FieldError match="valueMissing">
-          {zh ? "项目名称不能为空。" : "Enter a project name."}
-        </FieldError>
+        <FieldError match="valueMissing">项目名称不能为空。</FieldError>
         <FieldError match="customError" />
       </Field>
       <div className="flex items-center justify-between gap-3">
         <output className="truncate text-sm text-ws-success">
-          {project && (zh ? "已提交 " : "Submitted ") + project}
+          {project && `已提交 ${project}`}
         </output>
         <Button type="submit" variant="solid">
-          {zh ? "提交" : "Submit"}
+          提交
         </Button>
       </div>
     </Form>

@@ -3,10 +3,10 @@ import { controls, type Settings } from "./controls";
 import { benchHref } from "./distribution";
 
 export const pairs = [
-  { ids: ["select", "combobox"], en: "Selection", zh: "选取" },
-  { ids: ["button", "toggle"], en: "Actions", zh: "操作" },
-  { ids: ["slider", "number-field"], en: "Numbers", zh: "数字" },
-  { ids: ["dialog", "drawer"], en: "Overlays", zh: "浮层" },
+  { ids: ["select", "combobox"], label: "选取" },
+  { ids: ["button", "toggle"], label: "操作" },
+  { ids: ["slider", "number-field"], label: "数字" },
+  { ids: ["dialog", "drawer"], label: "浮层" },
 ] as const;
 
 export interface Specimen {

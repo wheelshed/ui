@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "select",
   "type": "registry:ui",
-  "title": "Select",
-  "description": "Choose from a fixed set of options in a popup.",
+  "title": "下拉选择 Select",
+  "description": "从下拉列表中选择已有选项。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

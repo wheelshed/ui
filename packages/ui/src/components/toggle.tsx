@@ -6,14 +6,14 @@ import { cn } from "../lib/cn";
 
 const toggleVariants = cva(
   [
-    "ws-focus group/toggle inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-ws-sm border border-ws-rule-strong bg-ws-surface-raised font-ws-sans text-sm font-medium text-ws-muted select-none",
-    "transition-[background-color,color,scale] duration-150 hover:bg-ws-surface hover:text-ws-ink data-pressed:text-ws-ink data-disabled:pointer-events-none data-disabled:opacity-50 active:bg-ws-rule",
+    "ws-focus group/toggle inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-ws-sm border border-ws-control-line bg-ws-surface-raised font-ws-sans text-sm font-medium text-ws-muted select-none",
+    "transition-[background-color,color,border-color,scale] duration-140 ease-[var(--ws-ease-out)] hover:border-ws-rule-strong hover:bg-ws-surface hover:text-ws-ink data-pressed:text-ws-ink data-disabled:pointer-events-none data-disabled:opacity-50 motion-safe:active:scale-[0.98]",
   ],
   {
     variants: {
       variant: {
         hardware:
-          "shadow-ws-control data-pressed:border-ws-control-line data-pressed:bg-ws-surface data-pressed:shadow-none",
+          "shadow-ws-control data-pressed:border-ws-rule-strong data-pressed:bg-ws-surface data-pressed:shadow-none",
         surface: "data-pressed:bg-ws-ink data-pressed:text-ws-bg",
       },
       size: {

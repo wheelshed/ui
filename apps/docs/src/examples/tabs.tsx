@@ -1,22 +1,16 @@
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
 
-export default function TabsDemo({ zh = false } = {}) {
+export default function TabsDemo() {
   return (
     <Tabs className="max-w-xs" defaultValue="today">
-      <TabsList aria-label={zh ? "时间范围" : "Period"}>
-        <TabsTab value="today">{zh ? "今天" : "Today"}</TabsTab>
-        <TabsTab value="week">{zh ? "本周" : "Week"}</TabsTab>
-        <TabsTab value="month">{zh ? "本月" : "Month"}</TabsTab>
+      <TabsList aria-label="时间范围">
+        <TabsTab value="today">今天</TabsTab>
+        <TabsTab value="week">本周</TabsTab>
+        <TabsTab value="month">本月</TabsTab>
       </TabsList>
-      <TabsPanel value="today">
-        {zh ? "今天完成了 3 项任务。" : "3 tasks completed today."}
-      </TabsPanel>
-      <TabsPanel value="week">
-        {zh ? "本周完成了 14 项任务。" : "14 tasks completed this week."}
-      </TabsPanel>
-      <TabsPanel value="month">
-        {zh ? "本月完成了 56 项任务。" : "56 tasks completed this month."}
-      </TabsPanel>
+      <TabsPanel value="today">今天完成了 3 项任务。</TabsPanel>
+      <TabsPanel value="week">本周完成了 14 项任务。</TabsPanel>
+      <TabsPanel value="month">本月完成了 56 项任务。</TabsPanel>
     </Tabs>
   );
 }

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radio",
   "type": "registry:ui",
-  "title": "Radio",
-  "description": "Represent one option inside a radio group.",
+  "title": "单选按钮 Radio",
+  "description": "在 Radio Group 中表示一个互斥选项。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

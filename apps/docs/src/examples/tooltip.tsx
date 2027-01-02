@@ -5,9 +5,9 @@ import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from "@wheelsh
 import { Pin, PinOff } from "lucide-react";
 import { useState } from "react";
 
-export default function PinButton({ zh = false } = {}) {
+export default function PinButton() {
   const [pinned, setPinned] = useState(false);
-  const action = pinned ? (zh ? "取消置顶" : "Unpin") : zh ? "置顶" : "Pin";
+  const action = pinned ? "取消置顶" : "置顶";
   return (
     <TooltipProvider delay={300}>
       <Tooltip>

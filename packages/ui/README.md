@@ -1,49 +1,26 @@
 # @wheelshed/ui
 
-React 19 components for forms, overlays and data-rich interfaces. Built with Base UI and Tailwind CSS v4.
+精密工业极简风中文 React 19 组件库，基于 [Base UI](https://base-ui.com/react) 与 [Tailwind CSS v4](https://tailwindcss.com/)。
 
-[Documentation](https://wheelshed.github.io/ui/) · [Component gallery](https://wheelshed.github.io/ui/components/) · [Source](https://github.com/wheelshed/ui)
-
-## Install
+## 安装
 
 ```sh
 npm install https://github.com/wheelshed/ui/releases/download/v0.2.0/wheelshed-ui-0.2.0.tgz
 ```
 
-Import the styles once in your Tailwind v4 stylesheet. The package registers its own component directory for class detection.
+在全局 CSS 中引入一次：
 
 ```css
 @import "tailwindcss";
 @import "@wheelshed/ui/styles.css";
 ```
 
-## Compose a dialog
+按需导入组件：
 
 ```tsx
 import { Button } from "@wheelshed/ui/button";
-import {
-  Dialog,
-  DialogDescription,
-  DialogPopup,
-  DialogTitle,
-  DialogTrigger,
-} from "@wheelshed/ui/dialog";
-
-export function ProjectDetails() {
-  return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="solid" />}>Project details</DialogTrigger>
-      <DialogPopup>
-        <DialogTitle>Atlas</DialogTitle>
-        <DialogDescription>Three drawings ready to export.</DialogDescription>
-      </DialogPopup>
-    </Dialog>
-  );
-}
 ```
 
-Set `data-theme="light"` or `data-theme="dark"` on the document root to override the system theme. The default theme uses vellum and graphite surfaces, orange focus rings and 2 px control corners. [Edit a theme](https://wheelshed.github.io/ui/docs/styling/?section=override) and paste the generated variables after the imports to customize the library.
+使用图标组件（如 `lucide-react`）时，请按需在业务项目中安装对应依赖。主题默认跟随系统，可在 `html` 上设置 `data-theme="dark"` 或 `data-theme="light"`。
 
-See [installation](https://wheelshed.github.io/ui/docs/installation/) for the shadcn registry and [theming](https://wheelshed.github.io/ui/docs/styling/) for the token list.
-
-[MIT](https://github.com/wheelshed/ui/blob/main/LICENSE)
+文档与示例：<https://wheelshed.github.io/ui/> · MIT 许可

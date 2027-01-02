@@ -41,7 +41,7 @@ export function ScrollAreaScrollbar({
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="relative flex-1 rounded-[1px] bg-ws-rule-strong hover:bg-ws-muted"
+        className="relative flex-1 rounded-full bg-ws-rule-strong hover:bg-ws-muted"
       />
     </ScrollAreaPrimitive.Scrollbar>
   );

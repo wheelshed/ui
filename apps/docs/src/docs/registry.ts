@@ -1,59 +1,46 @@
 import { BLOCKS, blockHref } from "./blocks";
-import { CATALOG, type Entry, GROUPS } from "./catalog";
+import { CATALOG, displayTitle, type Entry, GROUPS } from "./catalog";
 import { benchHref, catalogHref, homeHref, REPO } from "./distribution";
-import type { BiText, Locale } from "./i18n";
 
 export { REPO, SITE } from "./distribution";
+
 export const GUIDES = [
   {
     slug: "introduction",
-    description: {
-      en: "Wheel Shed UI is a React component library for building tools. Base UI handles interaction and keyboard navigation. Tailwind CSS gives you control over the styling.",
-      zh: "Wheel Shed UI 是为工具类应用设计的 React 组件库。用 Base UI 处理交互和键盘操作，用 Tailwind CSS 调整样式。",
-    },
-    title: { en: "Introduction", zh: "介绍" },
+    title: "介绍",
+    description:
+      "Wheel Shed UI 是面向中文工具类应用的 React 组件库。用 Base UI 处理交互与键盘操作，用 Tailwind CSS 定制样式。",
   },
   {
     slug: "installation",
-    description: {
-      en: "Try a runnable example or add a button to an existing React 19 project with Tailwind CSS v4.",
-      zh: "下载一个可以直接运行的示例，或将 Button 添加到已有的 React 19 和 Tailwind CSS v4 项目。",
-    },
-    title: { en: "Installation", zh: "安装" },
+    title: "安装",
+    description:
+      "下载可直接运行的示例项目，或将按钮组件添加到现有的 React 19 + Tailwind CSS v4 项目。",
   },
   {
     slug: "styling",
-    description: {
-      en: "Customize colors and corners, compare light and dark modes, then copy the CSS or share your theme.",
-      zh: "自定义组件颜色和圆角，比较浅色与深色效果。将 CSS 复制到项目，或把主题链接分享给同事。",
-    },
-    title: { en: "Theming", zh: "主题与样式" },
+    title: "主题与样式",
+    description: "自定义强调色与圆角，实时对比浅色与深色效果，复制 CSS 或分享主题链接。",
   },
   {
     slug: "composition",
-    description: {
-      en: "Compose triggers, buttons and links through Base UI’s render prop. This keeps each action on a single interactive element.",
-      zh: "使用 Base UI 的 render 属性组合触发器、按钮和链接，避免嵌套多个可交互元素。",
-    },
-    title: { en: "Composition", zh: "组件组合" },
+    title: "组件组合",
+    description: "通过 Base UI 的 render 属性组合触发器、按钮与链接，避免嵌套多个可交互元素。",
   },
   {
     slug: "ai",
-    description: {
-      en: "Give your coding assistant the import convention, source and current example for each component.",
-      zh: "给编程助手提供项目所用的导入方式、组件源码和当前示例，减少对接口的猜测。",
-    },
-    title: { en: "For AI agents", zh: "AI 助手" },
+    title: "AI 助手",
+    description: "为编程助手提供项目所用的导入路径、组件源码与当前示例，减少对接口的猜测。",
   },
 ] as const;
 
 export const componentHref = (slug: string) => `${homeHref}docs/components/${slug}/`;
 export const guideHref = (slug: string) => `${homeHref}docs/${slug}/`;
 export const NAV = [
-  { slug: "docs", href: guideHref("introduction"), title: { en: "Docs", zh: "文档" } },
-  { slug: "components", href: catalogHref, title: { en: "Components", zh: "组件" } },
-  { slug: "blocks", href: blockHref(BLOCKS[0].slug), title: { en: "Blocks", zh: "组合示例" } },
-  { slug: "bench", href: benchHref, title: { en: "Workbench", zh: "工作台" } },
+  { slug: "docs", href: guideHref("introduction"), title: "文档" },
+  { slug: "components", href: catalogHref, title: "组件" },
+  { slug: "blocks", href: blockHref(BLOCKS[0].slug), title: "组合示例" },
+  { slug: "bench", href: benchHref, title: "工作台" },
 ] as const;
 
 export const sourceHref = (entry: Entry) =>
@@ -61,10 +48,10 @@ export const sourceHref = (entry: Entry) =>
 
 export const PAGES = [
   ...GUIDES.map(({ slug, title, description }) => ({ href: guideHref(slug), title, description })),
-  ...CATALOG.map(({ slug, title, titleZh, description }) => ({
-    description,
-    href: componentHref(slug),
-    title: { en: title, zh: `${title} · ${titleZh}` },
+  ...CATALOG.map((entry) => ({
+    description: entry.description,
+    href: componentHref(entry.slug),
+    title: displayTitle(entry),
   })),
 ];
 
@@ -97,70 +84,57 @@ export function normalize(text: string) {
 }
 
 export function matches(entry: Entry, query: string) {
-  return [entry.slug, entry.title, entry.titleZh, entry.description.en, entry.description.zh].some(
-    (text) => normalize(text).includes(normalize(query)),
+  return [entry.slug, entry.title, entry.titleZh, entry.description].some((text) =>
+    normalize(text).includes(normalize(query)),
   );
 }
 
 export interface SearchResult {
   href: string;
-  title: BiText;
-  section: BiText;
+  title: string;
+  section: string;
   keywords: string[];
 }
-const intro = { en: "Getting started", zh: "入门" };
+
 const SEARCH: SearchResult[] = [
   ...NAV.filter(({ slug }) => slug === "components" || slug === "bench").map(({ href, title }) => ({
     href,
     title,
-    section: { en: "Pages", zh: "页面" },
+    section: "页面",
     keywords: [],
   })),
   ...GUIDES.map(({ slug, title }) => ({
     href: guideHref(slug),
     title,
-    section: intro,
+    section: "入门",
     keywords: [
       slug,
       ...(slug === "styling"
-        ? ["Theme editor", "CSS", "主题编辑器", "强调色", "圆角"]
+        ? ["主题编辑器", "CSS", "强调色", "圆角"]
         : slug === "installation"
-          ? ["Next.js", "NextJS", "Vite", "Tailwind CSS"]
+          ? ["Next.js", "Vite", "Tailwind CSS"]
           : []),
     ],
   })),
   ...BLOCKS.map(({ slug, title, description }) => ({
     href: blockHref(slug),
     title,
-    section: { en: "Blocks", zh: "组合示例" },
-    keywords: [
-      slug,
-      title.zh,
-      description.zh,
-      description.en,
-      slug === "grid-paper" ? "SVG" : "CSV",
-      "blocks",
-      "组合示例",
-    ],
+    section: "组合示例",
+    keywords: [slug, title, description, slug === "grid-paper" ? "SVG" : "CSV", "组合示例"],
   })),
   ...CATALOG.map((doc) => ({
     href: componentHref(doc.slug),
-    title: { en: doc.title, zh: `${doc.title} · ${doc.titleZh}` },
+    title: displayTitle(doc),
     section: GROUPS[doc.group],
-    keywords: [doc.slug, doc.titleZh, doc.description.zh, doc.description.en],
+    keywords: [doc.slug, doc.title, doc.titleZh, doc.description],
   })),
 ];
 
-export function searchDocs(query: string, locale: Locale) {
+export function searchDocs(query: string) {
   const term = normalize(query);
   if (!term) return SEARCH;
   const scored = SEARCH.map((item) => {
-    const names = [
-      item.title.en,
-      item.title.zh,
-      item.title[locale],
-      ...item.keywords.slice(0, 2),
-    ].map(normalize);
+    const names = [item.title, ...item.keywords.slice(0, 3)].map(normalize);
     const score = names.includes(term)
       ? 0
       : names.some((n) => n.startsWith(term))
@@ -178,32 +152,32 @@ export function searchDocs(query: string, locale: Locale) {
     .map(({ item }) => item);
 }
 
-export const EXAMPLES: Record<string, Array<{ id: string; title: BiText }>> = {
+export const EXAMPLES: Record<string, Array<{ id: string; title: string }>> = {
   button: [
-    { id: "variants", title: { en: "Variants", zh: "样式变体" } },
-    { id: "sizes", title: { en: "Sizes and icons", zh: "尺寸与图标" } },
-    { id: "loading", title: { en: "Loading", zh: "加载状态" } },
-    { id: "link", title: { en: "Link", zh: "作为链接" } },
-    { id: "status", title: { en: "Status indicator", zh: "状态指示" } },
+    { id: "variants", title: "样式变体" },
+    { id: "sizes", title: "尺寸与图标" },
+    { id: "loading", title: "加载状态" },
+    { id: "link", title: "作为链接" },
+    { id: "status", title: "状态指示" },
   ],
-  checkbox: [{ id: "states", title: { en: "Mixed and disabled", zh: "半选与禁用" } }],
-  combobox: [{ id: "multiple", title: { en: "Multiple selection", zh: "多选标签" } }],
-  dialog: [{ id: "scroll", title: { en: "Scrollable content", zh: "滚动内容" } }],
-  drawer: [{ id: "bottom", title: { en: "Bottom sheet", zh: "底部面板" } }],
+  checkbox: [{ id: "states", title: "半选与禁用" }],
+  combobox: [{ id: "multiple", title: "多选标签" }],
+  dialog: [{ id: "scroll", title: "滚动内容" }],
+  drawer: [{ id: "bottom", title: "底部面板" }],
   input: [
-    { id: "sizes", title: { en: "Sizes", zh: "尺寸" } },
-    { id: "states", title: { en: "Read-only, disabled and invalid", zh: "只读、禁用与校验错误" } },
+    { id: "sizes", title: "尺寸" },
+    { id: "states", title: "只读、禁用与校验错误" },
   ],
-  menu: [{ id: "submenu", title: { en: "Submenu", zh: "子菜单" } }],
-  progress: [{ id: "indeterminate", title: { en: "Indeterminate", zh: "未知进度" } }],
+  menu: [{ id: "submenu", title: "子菜单" }],
+  progress: [{ id: "indeterminate", title: "未知进度" }],
   select: [
-    { id: "groups", title: { en: "Grouped options", zh: "分组选项" } },
-    { id: "multiple", title: { en: "Multiple selection", zh: "多选" } },
+    { id: "groups", title: "分组选项" },
+    { id: "multiple", title: "多选" },
   ],
   slider: [
-    { id: "range", title: { en: "Range", zh: "区间选择" } },
-    { id: "vertical", title: { en: "Vertical", zh: "垂直方向" } },
+    { id: "range", title: "区间选择" },
+    { id: "vertical", title: "垂直方向" },
   ],
-  tabs: [{ id: "vertical", title: { en: "Vertical", zh: "垂直方向" } }],
-  "toggle-group": [{ id: "multiple", title: { en: "Multiple selection", zh: "多选" } }],
+  tabs: [{ id: "vertical", title: "垂直方向" }],
+  "toggle-group": [{ id: "multiple", title: "多选" }],
 };

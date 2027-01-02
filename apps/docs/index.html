@@ -1,23 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Wheel Shed UI · React components built on Base UI</title>
-    <meta name="description" content="React components for building tools. Explore live examples, install the package or copy source with shadcn. Built with Base UI and Tailwind CSS v4." />
-    <meta name="theme-color" content="#f9f9f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09172c" media="(prefers-color-scheme: dark)" />
+    <title>Wheel Shed UI · 精密工业极简中文 React 组件库</title>
+    <meta name="description" content="面向中文工具类应用的 React 组件库，基于 Base UI 与 Tailwind CSS v4。试用交互示例、下载独立项目，或通过 shadcn 复制源码。" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content="Wheel Shed UI" />
-    <meta property="og:description" content="React components for building tools. Try live examples and copy the source into your app." />
+    <meta property="og:description" content="面向中文工具类应用的 React 组件库，试用交互示例并复制源码到你的项目。" />
     <meta property="og:url" content="https://wheelshed.github.io/ui/" />
     <meta property="og:image" content="https://wheelshed.github.io/ui/preview.png" />
-    <meta property="og:image:alt" content="A Reuleaux triangle and live examples of the combobox, slider and dialog." />
+    <meta property="og:image:alt" content="Wheel Shed UI 首页预览：精密工业极简组件工作台与文件表格。" />
     <link rel="canonical" href="https://wheelshed.github.io/ui/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       try {
         const saved = localStorage.getItem("ws-ui-theme");
@@ -27,7 +26,7 @@
       } catch {}
     </script>
     <script>
-      // This must run before the hashed entry script, including when that script is missing.
+      // 必须在带 hash 的入口脚本之前执行，包括该脚本加载失败的场景。
       (() => {
         const key = "_ws_retry";
         const initial = new URL(location.href);
@@ -48,18 +47,15 @@
             return;
           }
           function offerRetry() {
-            let locale;
-            try { locale = localStorage.getItem("ws-ui-locale"); } catch {}
-            const zh = (locale || navigator.language).startsWith("zh");
             const main = document.createElement("main");
             main.className = "readable-page";
-            main.lang = zh ? "zh-CN" : "en";
+            main.lang = "zh-CN";
             const title = document.createElement("h1");
-            title.textContent = zh ? "页面未能载入" : "This page couldn’t load";
+            title.textContent = "页面未能载入";
             const retry = document.createElement("button");
             retry.type = "button";
             retry.className = "ws-control px-3 h-9";
-            retry.textContent = zh ? "重新载入" : "Reload page";
+            retry.textContent = "重新载入";
             retry.addEventListener("click", () => location.reload());
             main.append(title, retry);
             document.body.replaceChildren(main);

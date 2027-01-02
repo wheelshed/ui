@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "collapsible",
   "type": "registry:ui",
-  "title": "Collapsible",
-  "description": "Show optional details below a trigger.",
+  "title": "折叠面板 Collapsible",
+  "description": "按需显示或收起补充信息。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

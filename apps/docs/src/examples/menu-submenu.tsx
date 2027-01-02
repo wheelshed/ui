@@ -12,16 +12,14 @@ import {
 } from "@wheelshed/ui/menu";
 import { useState } from "react";
 
-export default function QualityMenu({ zh = false } = {}) {
+export default function QualityMenu() {
   const [quality, setQuality] = useState("1080p");
   return (
     <Menu>
-      <MenuTrigger render={<Button />}>
-        {zh ? "画质" : "Quality"} · {quality}
-      </MenuTrigger>
+      <MenuTrigger render={<Button />}>画质 · {quality}</MenuTrigger>
       <MenuPopup>
         <MenuSubmenuRoot>
-          <MenuSubmenuTrigger>{zh ? "分辨率" : "Resolution"}</MenuSubmenuTrigger>
+          <MenuSubmenuTrigger>分辨率</MenuSubmenuTrigger>
           <MenuPopup side="right">
             <MenuRadioGroup value={quality} onValueChange={setQuality}>
               {["720p", "1080p", "2160p"].map((item) => (

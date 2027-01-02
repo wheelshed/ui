@@ -8,18 +8,18 @@ import {
   NavigationMenuTrigger,
 } from "@wheelshed/ui/navigation-menu";
 
-export default function NavigationDemo({ zh = false } = {}) {
+export default function NavigationDemo() {
   return (
-    <NavigationMenu aria-label={zh ? "资源" : "Resources"}>
+    <NavigationMenu aria-label="资源">
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>{zh ? "文档" : "Docs"}</NavigationMenuTrigger>
+          <NavigationMenuTrigger>文档</NavigationMenuTrigger>
           <NavigationMenuContent className="w-48">
             <NavigationMenuLink href="https://wheelshed.github.io/ui/#/docs/installation">
-              {zh ? "安装" : "Installation"}
+              安装
             </NavigationMenuLink>
             <NavigationMenuLink href="https://wheelshed.github.io/ui/#/docs/styling">
-              {zh ? "主题" : "Theming"}
+              主题
             </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>

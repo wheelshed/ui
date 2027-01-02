@@ -1,12 +1,9 @@
 import { controls, type Settings } from "./controls";
-import type { Locale } from "./i18n";
 
-// A minimal public API example. The Code tab also includes imports, state,
-// handlers and the full set of options used by the working demo.
-export function usage(id: string, values: Settings, locale: Locale) {
+// 精简的公开 API 用法示例。完整代码页包含导入、状态、事件处理和演示所需的全部选项。
+export function usage(id: string, values: Settings) {
   const settings: Settings = {};
   for (const { prop, initial } of controls[id] ?? []) settings[prop] = values[prop] ?? initial;
-  const zh = locale === "zh";
   const props = (...names: string[]) =>
     names
       .map((name) => {
@@ -20,47 +17,40 @@ export function usage(id: string, values: Settings, locale: Locale) {
   const disabled = props("disabled");
   switch (id) {
     case "button":
-      return `<Button${props("variant", "size", "loading", "disabled")}>${zh ? "加入项目" : "Add to project"}</Button>`;
+      return `<Button${props("variant", "size", "loading", "disabled")}>加入项目</Button>`;
     case "toggle":
-      return `<Toggle${props("variant", "size", "disabled")} defaultPressed>${zh ? "吸附网格" : "Snap to grid"}</Toggle>`;
+      return `<Toggle${props("variant", "size", "disabled")} defaultPressed>吸附网格</Toggle>`;
     case "checkbox":
     case "switch": {
       const tag = id === "checkbox" ? "Checkbox" : "Switch";
-      const label =
-        id === "checkbox"
-          ? zh
-            ? "在这台设备上记住我"
-            : "Remember me on this device"
-          : zh
-            ? "自动保存"
-            : "Autosave";
+      const label = id === "checkbox" ? "在这台设备上记住我" : "自动保存";
       return `<label><${tag}${props("defaultChecked", "disabled")} /> ${label}</label>`;
     }
     case "input":
-      return `<Input type="email"${props("size", "mono", "disabled")} aria-label="${zh ? "邮箱" : "Email"}" />`;
+      return `<Input type="email"${props("size", "mono", "disabled")} aria-label="邮箱" />`;
     case "textarea":
-      return `<Textarea${props("rows", "disabled")} maxLength={240} aria-label="${zh ? "评论" : "Comment"}" />`;
+      return `<Textarea${props("rows", "disabled")} maxLength={240} aria-label="评论" />`;
     case "slider":
       return `<Slider defaultValue={64}${props("step", "disabled")}>
-  <SliderLabel>${zh ? "不透明度" : "Opacity"}</SliderLabel>
+  <SliderLabel>不透明度</SliderLabel>
   <SliderControl${props("ticks")} />
 </Slider>`;
     case "number-field":
       return `<Field name="width">
   <NumberField min={10} max={100} defaultValue={48}${props("step", "disabled")}>
-    <FieldLabel>${zh ? "画板宽度" : "Canvas width"}</FieldLabel>
+    <FieldLabel>画板宽度</FieldLabel>
     <NumberFieldGroup unit="mm" />
   </NumberField>
 </Field>`;
     case "select":
       return `<Select defaultValue="medium"${disabled}>
-  <SelectLabel>${zh ? "优先级" : "Priority"}</SelectLabel>
+  <SelectLabel>优先级</SelectLabel>
   <SelectTrigger><SelectValue /></SelectTrigger>
   <SelectPopup${props("alignItemWithTrigger")}>
-    <SelectItem value="low">${zh ? "低" : "Low"}</SelectItem>
-    <SelectItem value="medium">${zh ? "中" : "Medium"}</SelectItem>
-    <SelectItem value="high">${zh ? "高" : "High"}</SelectItem>
-    <SelectItem value="urgent">${zh ? "紧急" : "Urgent"}</SelectItem>
+    <SelectItem value="low">低</SelectItem>
+    <SelectItem value="medium">中</SelectItem>
+    <SelectItem value="high">高</SelectItem>
+    <SelectItem value="urgent">紧急</SelectItem>
   </SelectPopup>
 </Select>`;
     case "combobox":
@@ -70,12 +60,12 @@ export function usage(id: string, values: Settings, locale: Locale) {
   ]}
 >
   <ComboboxInputGroup>
-    <ComboboxInput aria-label="${zh ? "框架" : "Framework"}" />
-    <ComboboxClear aria-label="${zh ? "清空" : "Clear"}" />
-    <ComboboxTrigger aria-label="${zh ? "显示选项" : "Toggle options"}" />
+    <ComboboxInput aria-label="框架" />
+    <ComboboxClear aria-label="清空" />
+    <ComboboxTrigger aria-label="显示选项" />
   </ComboboxInputGroup>
   <ComboboxPopup>
-    <ComboboxEmpty>${zh ? "没有匹配的框架" : "No frameworks found"}</ComboboxEmpty>
+    <ComboboxEmpty>没有匹配的框架</ComboboxEmpty>
     <ComboboxList>
       {(item: string) => (
         <ComboboxItem key={item} value={item}>{item}</ComboboxItem>
@@ -85,18 +75,18 @@ export function usage(id: string, values: Settings, locale: Locale) {
 </Combobox>`;
     case "dialog":
       return `<Dialog>
-  <DialogTrigger render={<Button />}>${zh ? "重命名" : "Rename"}</DialogTrigger>
-  <DialogPopup closeLabel="${zh ? "关闭" : "Close"}">
-    <DialogTitle>${zh ? "重命名项目" : "Rename project"}</DialogTitle>
-    <Input aria-label="${zh ? "名称" : "Name"}" defaultValue="Atlas" />
+  <DialogTrigger render={<Button />}>重命名</DialogTrigger>
+  <DialogPopup closeLabel="关闭">
+    <DialogTitle>重命名项目</DialogTitle>
+    <Input aria-label="名称" defaultValue="Atlas" />
   </DialogPopup>
 </Dialog>`;
     case "drawer":
       return `<Drawer swipeDirection="right">
-  <DrawerTrigger render={<Button />}>${zh ? "偏好设置" : "Preferences"}</DrawerTrigger>
-  <DrawerPopup side="right" closeLabel="${zh ? "关闭" : "Close"}">
-    <DrawerTitle>${zh ? "偏好设置" : "Preferences"}</DrawerTitle>
-    <label><Switch defaultChecked /> ${zh ? "显示参考线" : "Show guides"}</label>
+  <DrawerTrigger render={<Button />}>偏好设置</DrawerTrigger>
+  <DrawerPopup side="right" closeLabel="关闭">
+    <DrawerTitle>偏好设置</DrawerTitle>
+    <label><Switch defaultChecked /> 显示参考线</label>
   </DrawerPopup>
 </Drawer>`;
     default:

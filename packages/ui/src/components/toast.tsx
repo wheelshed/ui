@@ -56,7 +56,7 @@ export function ToastRoot({ className, ...props }: ToastPrimitive.Root.Props) {
     <ToastPrimitive.Root
       data-slot="toast"
       className={cn(
-        "relative rounded-ws-md border border-ws-rule-strong bg-ws-surface-raised p-3.5 text-ws-ink shadow-ws-popup select-none",
+        "relative rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised p-3.5 text-ws-ink shadow-ws-popup select-none",
         "translate-x-(--toast-swipe-movement-x) translate-y-(--toast-swipe-movement-y) transition-[translate,opacity] data-swiping:duration-0 duration-220 ease-[var(--ws-ease-out)]",
         "data-[starting-style]:translate-y-2 data-[starting-style]:opacity-0",
         "data-[ending-style]:translate-y-2 data-[ending-style]:opacity-0",

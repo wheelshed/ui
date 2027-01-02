@@ -45,8 +45,8 @@ export function pose(angle: number) {
 export function wheelFile(angle: number, mm: number) {
   const size = `${Number(mm.toFixed(5))}mm`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="${size}" height="${size}">
-  <title>Reuleaux triangle, ${size}</title>
-  <path fill="#1b1b1a" fill-rule="evenodd" transform="${pose(angle).transform}" d="${outline}${bore}"/>
+  <title>勒洛三角形，${size}</title>
+  <path fill="#181817" fill-rule="evenodd" transform="${pose(angle).transform}" d="${outline}${bore}"/>
 </svg>
 `;
 }

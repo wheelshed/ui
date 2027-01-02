@@ -22,7 +22,7 @@ const sizes = [
   { value: "Letter", label: "US Letter", width: 215.9, height: 279.4 },
 ];
 
-export default function GridPaper({ zh = false } = {}) {
+export default function GridPaper() {
   const [size, setSize] = useState("A4");
   const [landscape, setLandscape] = useState(false);
   const [pattern, setPattern] = useState("grid");
@@ -34,9 +34,9 @@ export default function GridPaper({ zh = false } = {}) {
   const height = landscape ? sheet.width : sheet.height;
   const inset = margin ? 10 : 0;
   const styles = [
-    { id: "grid", label: zh ? "方格" : "Grid", icon: Grid2X2 },
-    { id: "dots", label: zh ? "点阵" : "Dots", icon: Grip },
-    { id: "lines", label: zh ? "横线" : "Lines", icon: Rows3 },
+    { id: "grid", label: "方格", icon: Grid2X2 },
+    { id: "dots", label: "点阵", icon: Grip },
+    { id: "lines", label: "横线", icon: Rows3 },
   ];
 
   // Each viewBox unit is one millimeter. Center the ruling and keep it inside the margins.
@@ -69,7 +69,7 @@ export default function GridPaper({ zh = false } = {}) {
     >
       <div className="grid @2xl:grid-cols-[1fr_19rem]">
         <div className="relative flex min-w-0 flex-col items-center justify-center gap-4 border-b border-ws-rule bg-ws-surface p-5 @2xl:border-e @2xl:border-b-0 @2xl:p-7">
-          <div className="flex h-48 w-full items-center justify-center @sm:h-64 @2xl:h-80 [&>svg]:w-auto [&>svg]:h-auto [&>svg]:max-h-full [&>svg]:max-w-full [&>svg]:shadow-ws-popup [&>svg]:ring-1 [&>svg]:ring-ws-rule-strong [&_rect]:fill-[#f7f5ef] [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-width:0.5px] [&_path[stroke-linecap=round]]:[stroke-width:1px]">
+          <div className="flex h-48 w-full items-center justify-center @sm:h-64 @2xl:h-80 [&>svg]:w-auto [&>svg]:h-auto [&>svg]:max-h-full [&>svg]:max-w-full [&>svg]:shadow-ws-popup [&>svg]:ring-1 [&>svg]:ring-ws-rule [&_rect]:fill-[#faf9f6] [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-width:0.5px] [&_path[stroke-linecap=round]]:[stroke-width:1px]">
             <svg
               ref={paper}
               width={`${width}mm`}
@@ -77,13 +77,13 @@ export default function GridPaper({ zh = false } = {}) {
               viewBox={`0 0 ${width} ${height}`}
               xmlns="http://www.w3.org/2000/svg"
               role="img"
-              aria-label={zh ? "纸张预览" : "Paper preview"}
+              aria-label="纸张预览"
             >
               <rect width={width} height={height} fill="white" />
               <path
                 d={path}
                 fill="none"
-                stroke={dots ? "#3e5157" : "#849293"}
+                stroke={dots ? "#57564f" : "#9c9a92"}
                 strokeWidth={dots ? 0.7 : 0.23}
                 strokeLinecap={dots ? "round" : "butt"}
               />
@@ -102,7 +102,7 @@ export default function GridPaper({ zh = false } = {}) {
                 if (value) setSize(value);
               }}
             >
-              <SelectLabel>{zh ? "纸张尺寸" : "Paper size"}</SelectLabel>
+              <SelectLabel>纸张尺寸</SelectLabel>
               <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
@@ -116,10 +116,10 @@ export default function GridPaper({ zh = false } = {}) {
             </Select>
           </div>
           <div>
-            <div className="mb-1.5 font-medium">{zh ? "样式" : "Pattern"}</div>
+            <div className="mb-1.5 font-medium">样式</div>
             <ToggleGroup
               className="w-full"
-              aria-label={zh ? "样式" : "Pattern"}
+              aria-label="样式"
               value={[pattern]}
               onValueChange={([next]) => {
                 if (next) setPattern(next);
@@ -139,24 +139,24 @@ export default function GridPaper({ zh = false } = {}) {
           </div>
           <Slider min={3} max={20} step={1} value={spacing} onValueChange={setSpacing}>
             <div className="flex items-center justify-between">
-              <SliderLabel>{zh ? "间距" : "Spacing"}</SliderLabel>
+              <SliderLabel>间距</SliderLabel>
               <SliderValue>{([value]) => `${value} mm`}</SliderValue>
             </div>
             <SliderControl ticks={18} />
           </Slider>
           <div className="grid gap-3 border-t border-ws-rule pt-4">
             <label className="flex cursor-pointer items-center justify-between">
-              {zh ? "横向" : "Landscape"}
+              横向
               <Switch checked={landscape} onCheckedChange={setLandscape} />
             </label>
             <label className="flex cursor-pointer items-center justify-between">
-              {zh ? "留白 10 mm" : "10 mm margins"}
+              留白 10 mm
               <Switch checked={margin} onCheckedChange={setMargin} />
             </label>
           </div>
           <Button variant="solid" onClick={download}>
             <Download />
-            {zh ? "下载 SVG" : "Download SVG"}
+            下载 SVG
           </Button>
         </div>
       </div>

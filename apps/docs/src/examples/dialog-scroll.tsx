@@ -8,12 +8,12 @@ import {
   DialogTrigger,
 } from "@wheelshed/ui/dialog";
 
-export default function LongDialog({ zh = false } = {}) {
+export default function LongDialog() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button />}>{zh ? "查看任务队列" : "View queue"}</DialogTrigger>
+      <DialogTrigger render={<Button />}>查看任务队列</DialogTrigger>
       <DialogPopup showClose={false}>
-        <DialogTitle>{zh ? "导出队列" : "Export queue"}</DialogTitle>
+        <DialogTitle>导出队列</DialogTitle>
         <ol className="mt-4 max-h-[45dvh] divide-y divide-ws-rule overflow-auto overscroll-contain rounded-ws-sm border border-ws-rule text-sm">
           {Array.from({ length: 30 }, (_, i) => (
             <li key={i} className="px-3 py-2">
@@ -22,7 +22,7 @@ export default function LongDialog({ zh = false } = {}) {
           ))}
         </ol>
         <DialogFooter>
-          <DialogClose render={<Button />}>{zh ? "关闭" : "Close"}</DialogClose>
+          <DialogClose render={<Button />}>关闭</DialogClose>
         </DialogFooter>
       </DialogPopup>
     </Dialog>

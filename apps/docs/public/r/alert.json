@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert",
   "type": "registry:ui",
-  "title": "Alert",
-  "description": "Keep an important message next to the content it concerns.",
+  "title": "提示信息 Alert",
+  "description": "将重要提示保留在相关内容旁。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"

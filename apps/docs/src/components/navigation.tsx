@@ -6,16 +6,13 @@ import { ArrowUpRight, Menu, Moon, Search, Sun } from "lucide-react";
 import { type ReactElement, useEffect, useRef, useState } from "react";
 import { partNumber } from "../docs/catalog";
 import { homeHref, RELEASE } from "../docs/distribution";
-import type { Locale } from "../docs/i18n";
 import { componentHref, GUIDES, guideHref, NAV, REPO, SECTIONS } from "../docs/registry";
 
 interface NavProps {
   href: string;
-  locale: Locale;
 }
 
-export function Sidebar({ href, locale, onNavigate }: NavProps & { onNavigate?: () => void }) {
-  const zh = locale === "zh";
+export function Sidebar({ href, onNavigate }: NavProps & { onNavigate?: () => void }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!href) return;
@@ -29,9 +26,9 @@ export function Sidebar({ href, locale, onNavigate }: NavProps & { onNavigate?: 
     }
   }, [href]);
   return (
-    <nav ref={ref} className="sidebar" aria-label={zh ? "文档目录" : "Documentation"}>
+    <nav ref={ref} className="sidebar" aria-label="文档目录">
       <div>
-        <h2>{zh ? "快速上手" : "Getting started"}</h2>
+        <h2>快速上手</h2>
         {GUIDES.map((guide) => (
           <a
             key={guide.slug}
@@ -39,13 +36,13 @@ export function Sidebar({ href, locale, onNavigate }: NavProps & { onNavigate?: 
             aria-current={href === guideHref(guide.slug) ? "page" : undefined}
             onClick={onNavigate}
           >
-            {guide.title[locale]}
+            {guide.title}
           </a>
         ))}
       </div>
       {SECTIONS.map(({ id, title, entries }) => (
         <div key={id}>
-          <h2>{title[locale]}</h2>
+          <h2>{title}</h2>
           {entries.map((entry) => (
             <a
               key={entry.slug}
@@ -58,8 +55,8 @@ export function Sidebar({ href, locale, onNavigate }: NavProps & { onNavigate?: 
                 className="sidebar-no"
                 data-number={partNumber(entry.slug)}
               />
-              <span>{entry.title}</span>
-              {zh && <span className="ms-1 text-xs text-current opacity-85">{entry.titleZh}</span>}
+              <span className="truncate">{entry.titleZh}</span>
+              <span className="ms-1.5 truncate text-xs text-ws-label">{entry.title}</span>
             </a>
           ))}
         </div>
@@ -71,7 +68,7 @@ export function Sidebar({ href, locale, onNavigate }: NavProps & { onNavigate?: 
 function Logo() {
   return (
     <a href={homeHref} className="brand ws-focus" aria-label="Wheel Shed UI">
-      <svg viewBox="4 4 56 56" width="29" height="29" aria-hidden="true" fill="currentColor">
+      <svg viewBox="4 4 56 56" width="24" height="24" aria-hidden="true" fill="currentColor">
         <path
           fillRule="evenodd"
           d="M32 8A48 48 0 0 1 56 49.5A48 48 0 0 1 8 49.5A48 48 0 0 1 32 8ZM24 28H40V44H24Z"
@@ -92,7 +89,7 @@ export function Hint({ label, children }: { label: string; children: ReactElemen
   );
 }
 
-function NavLinks({ locale, href }: NavProps) {
+function NavLinks({ href }: NavProps) {
   const path = href.slice(homeHref.length);
   const current = path.startsWith("docs/components/") ? "components" : path.split("/")[0];
   return (
@@ -103,7 +100,7 @@ function NavLinks({ locale, href }: NavProps) {
           href={item.href}
           aria-current={current === item.slug ? "page" : undefined}
         >
-          {item.title[locale]}
+          {item.title}
         </a>
       ))}
     </>
@@ -111,81 +108,57 @@ function NavLinks({ locale, href }: NavProps) {
 }
 
 export function Header({
-  locale,
   href,
   theme,
   toggleTheme,
-  toggleLocale,
   showSearch,
 }: NavProps & {
   theme: "light" | "dark";
   toggleTheme: () => void;
-  toggleLocale: () => void;
   showSearch: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  const zh = locale === "zh";
-  const label = zh ? "打开菜单" : "Open navigation";
-  const themeLabel =
-    theme === "light"
-      ? zh
-        ? "切换到深色"
-        : "Switch to dark mode"
-      : zh
-        ? "切换到浅色"
-        : "Switch to light mode";
-  const search = zh ? "搜索文档" : "Search docs";
-  const langLabel = zh ? "Switch to English" : "切换到简体中文";
+  const themeLabel = theme === "light" ? "切换到深色" : "切换到浅色";
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
   return (
     <header className="site-header">
-      <div className="site-wrap flex h-full items-center gap-2 sm:gap-6">
+      <div className="site-wrap flex h-full items-center gap-2 sm:gap-5">
         <div className="-ms-1.5 lg:hidden">
           <Drawer open={open} onOpenChange={setOpen} swipeDirection="left">
-            <DrawerTrigger render={<Button variant="ghost" size="icon" aria-label={label} />}>
+            <DrawerTrigger render={<Button variant="ghost" size="icon" aria-label="打开菜单" />}>
               <Menu className="size-5" />
             </DrawerTrigger>
-            <DrawerPopup
-              side="left"
-              closeLabel={zh ? "关闭目录" : "Close navigation"}
-              className="max-w-80 pb-0"
-            >
+            <DrawerPopup side="left" closeLabel="关闭目录" className="max-w-80 pb-0">
               <DrawerTitle>Wheel Shed UI</DrawerTitle>
-              <nav
-                className="nav-links my-4 flex flex-wrap gap-4 border-b border-ws-rule pb-4"
-                aria-label={zh ? "站点导航" : "Site navigation"}
-              >
+              <nav className="nav-links my-4 flex flex-wrap gap-3 pb-4" aria-label="站点导航">
                 {NAV.map((item) => (
                   <a key={item.slug} href={item.href} onClick={() => setOpen(false)}>
-                    {item.title[locale]}
+                    {item.title}
                   </a>
                 ))}
                 <a href={REPO} target="_blank" rel="noreferrer">
                   GitHub
                 </a>
               </nav>
-              <div className="min-h-0 flex-1 overflow-y-auto">
-                <Sidebar href={href} locale={locale} onNavigate={() => setOpen(false)} />
+              <div className="min-h-0 flex-1 overflow-y-auto border-t border-ws-rule pt-4">
+                <Sidebar href={href} onNavigate={() => setOpen(false)} />
               </div>
             </DrawerPopup>
           </Drawer>
         </div>
         <Logo />
-        <nav
-          className="nav-links ms-3 hidden items-center gap-6 lg:flex"
-          aria-label={zh ? "主导航" : "Primary"}
-        >
-          <NavLinks href={href} locale={locale} />
+        <nav className="nav-links ms-4 hidden items-center gap-6 lg:flex" aria-label="主导航">
+          <NavLinks href={href} />
         </nav>
-        <div className="ms-auto flex items-center gap-0.5 sm:gap-1">
+        <div className="ms-auto flex items-center gap-1">
           <button
             type="button"
             aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
             onClick={showSearch}
             className="search-trigger ws-focus"
           >
-            <Search className="size-[17px] shrink-0 sm:size-[15px]" />
-            <span className="sr-only sm:not-sr-only">{search}</span>
+            <Search className="size-[16px] shrink-0 sm:size-[14px]" />
+            <span className="sr-only sm:not-sr-only">搜索组件与文档…</span>
             <Kbd aria-hidden className="ms-auto hidden sm:inline-flex">
               {isMac ? "⌘" : "Ctrl "}K
             </Kbd>
@@ -200,7 +173,7 @@ export function Header({
             >
               <svg
                 viewBox="0 0 24 24"
-                className="size-[18px]"
+                className="size-[17px]"
                 aria-hidden="true"
                 fill="currentColor"
               >
@@ -208,23 +181,12 @@ export function Header({
               </svg>
             </Button>
           </Hint>
-          <Hint label={langLabel}>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={zh ? "EN · Switch to English" : "中 · 切换到简体中文"}
-              onClick={toggleLocale}
-              className="text-[13px] font-semibold"
-            >
-              {zh ? "EN" : "中"}
-            </Button>
-          </Hint>
           <Hint label={themeLabel}>
             <Button variant="ghost" size="icon" aria-label={themeLabel} onClick={toggleTheme}>
               {theme === "light" ? (
-                <Moon className="size-[17px]" />
+                <Moon className="size-[16px]" />
               ) : (
-                <Sun className="size-[18px]" />
+                <Sun className="size-[17px]" />
               )}
             </Button>
           </Hint>
@@ -234,17 +196,24 @@ export function Header({
   );
 }
 
-export function Footer({ locale }: { locale: Locale }) {
+export function Footer() {
   return (
-    <footer className="site-wrap flex flex-wrap items-center justify-between gap-4 border-t border-ws-rule py-7 text-[13px] text-ws-muted">
+    <footer className="site-wrap flex flex-wrap items-center justify-between gap-4 border-t border-ws-rule py-8 text-[13px] text-ws-muted">
       <span>
-        Wheel Shed UI <span className="mx-1">·</span> <a href={`${REPO}/blob/main/LICENSE`}>MIT</a>
+        Wheel Shed UI <span className="mx-1.5 text-ws-label">·</span>{" "}
+        <a href={`${REPO}/blob/main/LICENSE`} className="hover:text-ws-ink">
+          MIT
+        </a>
       </span>
-      <nav className="flex gap-5" aria-label={locale === "zh" ? "页脚" : "Footer"}>
-        <a href={guideHref("installation")}>{locale === "zh" ? "安装" : "Installation"}</a>
-        <a href={RELEASE}>{locale === "zh" ? "版本记录" : "Releases"}</a>
-        <a href={REPO} className="inline-flex items-center gap-1">
-          GitHub <ArrowUpRight className="size-3" />
+      <nav className="flex gap-6" aria-label="页脚">
+        <a href={guideHref("installation")} className="hover:text-ws-ink">
+          安装
+        </a>
+        <a href={RELEASE} className="hover:text-ws-ink">
+          版本记录
+        </a>
+        <a href={REPO} className="inline-flex items-center gap-1 hover:text-ws-ink">
+          GitHub <ArrowUpRight className="size-3.5" />
         </a>
       </nav>
     </footer>

@@ -8,7 +8,7 @@ body {
   z-index: 2147483647;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 570px 630px;
+  grid-template-columns: 560px 640px;
   width: 1200px;
   height: 630px;
   background: var(--ws-bg);
@@ -17,40 +17,39 @@ body {
 }
 #share .label {
   position: relative;
-  padding-inline: 58px 26px;
+  padding-inline: 60px 28px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 #share .brand {
   position: absolute;
-  top: 54px;
-  left: 56px;
-  font-size: 30px;
-  gap: 11px;
+  top: 56px;
+  left: 60px;
+  font-size: 26px;
+  gap: 10px;
 }
 #share .brand svg {
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
 }
 #share .label > h1 {
-  font-family: var(--display);
-  font-size: 76px;
-  font-weight: 680;
-  letter-spacing: -0.055em;
-  line-height: 1.01;
+  font-size: 56px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.22;
+  white-space: pre-line;
   text-wrap: balance;
 }
 #share .label > .home-title {
-  font-size: 78px;
-  line-height: 0.98;
+  font-size: 54px;
+  line-height: 1.22;
 }
 #share .label > p {
-  margin-top: 24px;
+  margin-top: 20px;
   max-width: 470px;
-  font-size: 27px;
-  line-height: 1.38;
-  letter-spacing: -0.012em;
+  font-size: 23px;
+  line-height: 1.65;
   color: var(--ws-muted);
   text-wrap: pretty;
 }
@@ -58,61 +57,37 @@ body {
   position: absolute;
   left: 60px;
   bottom: 56px;
-  font: 20px / 1.2 var(--ws-font-mono);
-  letter-spacing: -0.02em;
-  color: var(--ws-muted);
+  font: 19px / 1.2 var(--ws-font-mono);
+  color: var(--ws-label);
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
 }
 #share .address::before {
   content: "";
-  width: 12px;
-  height: 12px;
-  border: 2px solid currentColor;
-  outline: 2px solid var(--ws-bg);
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
   background: var(--ws-accent);
-  color: var(--ws-accent);
 }
 #share .board {
   position: relative;
   display: grid;
   place-items: center;
-  margin: 38px;
-  --mesh: color-mix(in srgb, var(--ws-control-line) 14%, transparent);
-  background-color: var(--blueprint);
-  background-image:
-    linear-gradient(to right, var(--mesh) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--mesh) 1px, transparent 1px);
-  background-size: 24px 24px;
+  margin: 40px 40px 40px 20px;
+  border-radius: 16px;
+  background-color: var(--ws-surface-raised);
+  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.9px, transparent 1px);
+  background-size: 22px 22px;
   background-position: center;
-  border: 1px solid var(--ws-rule-strong);
+  border: 1px solid var(--ws-rule);
+  box-shadow: var(--ws-shadow-card);
   overflow: clip;
 }
 #share .sample-root > .wheel {
   position: static;
   height: auto;
   aspect-ratio: 1;
-}
-#share .mark {
-  position: absolute;
-  width: 21px;
-  height: 21px;
-  background:
-    linear-gradient(var(--ws-rule-strong) 0 0) center / 100% 1px no-repeat,
-    linear-gradient(var(--ws-rule-strong) 0 0) center / 1px 100% no-repeat;
-}
-#share .mark:nth-child(odd) {
-  left: -11px;
-}
-#share .mark:nth-child(even) {
-  right: -11px;
-}
-#share .mark:nth-child(-n + 2) {
-  top: -11px;
-}
-#share .mark:nth-child(n + 3) {
-  bottom: -11px;
 }
 #share .sample-root {
   container-type: inline-size;

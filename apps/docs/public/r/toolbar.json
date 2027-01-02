@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toolbar",
   "type": "registry:ui",
-  "title": "Toolbar",
-  "description": "Group related actions into one tab stop with arrow key navigation.",
+  "title": "工具栏 Toolbar",
+  "description": "用 Tab 聚焦工具栏，再用方向键在操作之间移动。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

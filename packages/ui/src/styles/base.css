@@ -4,13 +4,16 @@
   font-family: var(--ws-font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  text-autospace: normal;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .ws-dot-grid {
   background-color: var(--ws-bg);
-  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.8px, transparent 1px);
+  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.85px, transparent 1px);
   background-size: var(--ws-grid-step) var(--ws-grid-step);
-  /* Align dot centers and ticks to the first physical pixel of each grid cell. */
   background-position: calc(0.5px - var(--ws-grid-step) / 2) calc(0.5px - var(--ws-grid-step) / 2);
 }
 
@@ -24,47 +27,47 @@
 }
 
 .ws-ruler-x {
-  border-bottom: 1px solid var(--ws-rule-tick);
+  border-bottom: 1px solid var(--ws-rule);
   background-image:
     repeating-linear-gradient(
       to right,
-      var(--ws-control-line) 0 1px,
+      var(--ws-rule-strong) 0 1px,
       transparent 1px var(--ws-major)
     ),
     repeating-linear-gradient(
       to right,
-      var(--ws-rule-strong) 0 1px,
+      var(--ws-rule-tick) 0 1px,
       transparent 1px var(--ws-grid-step)
     ),
-    repeating-linear-gradient(to right, var(--ws-rule-tick) 0 1px, transparent 1px var(--ws-minor));
+    repeating-linear-gradient(to right, var(--ws-rule) 0 1px, transparent 1px var(--ws-minor));
   background-size:
-    100% 11px,
-    100% 7px,
+    100% 10px,
+    100% 6px,
     100% 3px;
 }
 
 .ws-ruler-y {
-  border-right: 1px solid var(--ws-rule-tick);
+  border-right: 1px solid var(--ws-rule);
   background-position: right top;
   background-image:
     repeating-linear-gradient(
       to bottom,
-      var(--ws-control-line) 0 1px,
+      var(--ws-rule-strong) 0 1px,
       transparent 1px var(--ws-major)
     ),
     repeating-linear-gradient(
       to bottom,
-      var(--ws-rule-strong) 0 1px,
+      var(--ws-rule-tick) 0 1px,
       transparent 1px var(--ws-grid-step)
     ),
-    repeating-linear-gradient(to bottom, var(--ws-rule-tick) 0 1px, transparent 1px var(--ws-minor));
+    repeating-linear-gradient(to bottom, var(--ws-rule) 0 1px, transparent 1px var(--ws-minor));
   background-size:
-    11px 100%,
-    7px 100%,
+    10px 100%,
+    6px 100%,
     3px 100%;
 }
 
-/* Base UI isolation root for portals */
+/* Base UI portal 隔离层 */
 .ws-portal-root {
   isolation: isolate;
 }
@@ -82,14 +85,16 @@
     background-color: var(--ws-surface-raised);
     color: var(--ws-ink);
     caret-color: var(--ws-focus);
+    box-shadow: var(--ws-shadow-control);
     transition:
-      border-color 120ms ease,
-      box-shadow 120ms ease;
+      border-color 150ms var(--ws-ease-out),
+      box-shadow 150ms var(--ws-ease-out),
+      background-color 150ms var(--ws-ease-out);
   }
 
   @media (hover: hover) {
     .ws-control:hover {
-      border-color: var(--ws-ink);
+      border-color: var(--ws-rule-strong);
     }
   }
 
@@ -97,7 +102,7 @@
   .ws-control[data-popup-open] {
     outline: none;
     border-color: var(--ws-accent);
-    box-shadow: 0 0 0 1px var(--ws-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-accent) 16%, transparent);
   }
 
   .ws-control:is(:disabled, [data-disabled]) {
@@ -111,10 +116,11 @@
   }
 
   .ws-control:is([data-invalid], [aria-invalid="true"]):focus-within {
-    box-shadow: 0 0 0 1px var(--ws-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-danger) 18%, transparent);
   }
 
   .ws-option[data-highlighted] {
+    background-color: var(--ws-surface);
     box-shadow: inset 2px 0 var(--ws-indicator);
   }
 
@@ -128,19 +134,23 @@
     overflow: auto;
     overscroll-behavior: contain;
     transform-origin: var(--transform-origin);
-    border: 1px solid var(--ws-rule-strong);
+    border: 1px solid var(--ws-rule-tick);
     border-radius: var(--ws-radius-md);
     background: var(--ws-surface-raised);
     color: var(--ws-ink);
     box-shadow: var(--ws-shadow-popup);
     outline: none;
     transition:
-      scale 160ms var(--ws-ease-out),
-      opacity 120ms ease;
+      scale 200ms var(--ws-ease-out),
+      opacity 160ms var(--ws-ease-out);
+  }
+
+  .ws-popup[data-ending-style] {
+    transition-duration: 140ms;
   }
 
   .ws-popup:is([data-starting-style], [data-ending-style]) {
-    scale: 0.98;
+    scale: 0.97;
     opacity: 0;
   }
 

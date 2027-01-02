@@ -6,17 +6,14 @@ import {
   PasswordFieldToggle,
 } from "@wheelshed/ui/password-field";
 
-export default function PasswordDemo({ zh = false } = {}) {
+export default function PasswordDemo() {
   return (
     <Field className="max-w-72" name="password">
-      <FieldLabel>{zh ? "密码" : "Password"}</FieldLabel>
+      <FieldLabel>密码</FieldLabel>
       <PasswordField>
         <PasswordFieldGroup>
-          <PasswordFieldInput
-            autoComplete="new-password"
-            placeholder={zh ? "输入示例密码" : "Enter a sample password"}
-          />
-          <PasswordFieldToggle aria-label={zh ? "显示密码" : "Show password"} />
+          <PasswordFieldInput autoComplete="new-password" placeholder="输入示例密码" />
+          <PasswordFieldToggle aria-label="显示密码" />
         </PasswordFieldGroup>
       </PasswordField>
     </Field>

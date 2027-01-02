@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover",
   "type": "registry:ui",
-  "title": "Popover",
-  "description": "Place a small interactive panel next to its trigger.",
+  "title": "弹出面板 Popover",
+  "description": "在触发按钮旁显示可交互的小面板。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

@@ -64,10 +64,8 @@ function exportCsv(files: ProjectFile[]) {
 
 export default function FileTable({
   files = sampleFiles,
-  zh = false,
 }: {
   files?: readonly ProjectFile[];
-  zh?: boolean;
 } = {}) {
   const [query, setQuery] = useState("");
   const [type, setType] = useState("");
@@ -78,7 +76,7 @@ export default function FileTable({
   });
 
   const types = [
-    { value: "", label: zh ? "全部格式" : "All types" },
+    { value: "", label: "全部格式" },
     ...Array.from(new Set(files.map((file) => extension(file.name))))
       .sort()
       .map((value) => ({ value, label: value })),
@@ -132,8 +130,8 @@ export default function FileTable({
             <Input
               type="search"
               className="ps-8"
-              placeholder={zh ? "搜索" : "Search"}
-              aria-label={zh ? "搜索文件" : "Search files"}
+              placeholder="搜索"
+              aria-label="搜索文件"
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -149,7 +147,7 @@ export default function FileTable({
               setSelected([]);
             }}
           >
-            <SelectTrigger className="min-w-0 w-28" aria-label={zh ? "文件格式" : "File type"}>
+            <SelectTrigger className="min-w-0 w-28" aria-label="文件格式">
               <SelectValue />
             </SelectTrigger>
             <SelectPopup>
@@ -166,16 +164,16 @@ export default function FileTable({
             disabled={!output.length}
             onClick={() => exportCsv(output)}
           >
-            <Download /> {zh ? "导出 CSV" : "Export CSV"}
+            <Download /> 导出 CSV
             {selection.length ? ` (${selection.length})` : null}
           </Button>
         </div>
-        <Table className="table-fixed" aria-label={zh ? "项目文件" : "Project files"}>
+        <Table className="table-fixed" aria-label="项目文件">
           <TableHeader>
             <TableRow className="bg-ws-surface">
               <TableHead className="w-11 text-center">
                 <Checkbox
-                  aria-label={zh ? "选择所有可见文件" : "Select all visible files"}
+                  aria-label="选择所有可见文件"
                   className="align-middle"
                   disabled={!visible.length}
                   checked={all}
@@ -185,11 +183,9 @@ export default function FileTable({
                   }
                 />
               </TableHead>
-              {sortHeader("name", zh ? "名称" : "Name")}
-              <TableHead className="hidden w-28 @sm:table-cell">
-                {zh ? "修订号" : "Revision"}
-              </TableHead>
-              {sortHeader("bytes", zh ? "大小" : "Size")}
+              {sortHeader("name", "名称")}
+              <TableHead className="hidden w-28 @sm:table-cell">修订号</TableHead>
+              {sortHeader("bytes", "大小")}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -206,7 +202,7 @@ export default function FileTable({
                   <TableCell className="text-center">
                     <Checkbox
                       className="align-middle"
-                      aria-label={zh ? `选择 ${name}` : `Select ${name}`}
+                      aria-label={`选择 ${name}`}
                       checked={checked}
                       onCheckedChange={(next) =>
                         setSelected((ids) =>
@@ -240,7 +236,7 @@ export default function FileTable({
             {!visible.length && (
               <TableRow>
                 <TableCell colSpan={4} className="h-44 text-center text-ws-muted">
-                  <p>{zh ? "没有符合条件的文件" : "No matching files"}</p>
+                  <p>没有符合条件的文件</p>
                   {(query || type) && (
                     <Button
                       variant="link"
@@ -250,7 +246,7 @@ export default function FileTable({
                         setSelected([]);
                       }}
                     >
-                      {zh ? "清除筛选" : "Clear filters"}
+                      清除筛选
                     </Button>
                   )}
                 </TableCell>
@@ -260,13 +256,7 @@ export default function FileTable({
         </Table>
         <div className="flex min-h-11 items-center justify-between gap-3 border-t border-ws-rule px-4 text-[13px] text-ws-muted tabular-nums">
           <span role="status">
-            {selection.length
-              ? zh
-                ? `已选择 ${selection.length} 个文件`
-                : `${selection.length} selected`
-              : zh
-                ? `共 ${visible.length} 个文件`
-                : `${visible.length} ${visible.length === 1 ? "file" : "files"}`}
+            {selection.length ? `已选择 ${selection.length} 个文件` : `共 ${visible.length} 个文件`}
             <span aria-hidden className="mx-2">
               ·
             </span>
@@ -274,7 +264,7 @@ export default function FileTable({
           </span>
           {!!selection.length && (
             <Button size="sm" variant="link" className="px-0" onClick={() => setSelected([])}>
-              {zh ? "取消选择" : "Deselect all"}
+              取消选择
             </Button>
           )}
         </div>

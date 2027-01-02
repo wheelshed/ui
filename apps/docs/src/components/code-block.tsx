@@ -1,6 +1,5 @@
 import { FileCode2, Terminal } from "lucide-react";
 import { lazy, Suspense, useCallback, useState } from "react";
-import type { Locale } from "../docs/i18n";
 import { CopyButton } from "./copy";
 
 const Syntax = lazy(() => import("./highlight"));
@@ -9,13 +8,11 @@ export function CodeBlock({
   code,
   lang = "tsx",
   filename,
-  locale,
   bare = false,
 }: {
   code: string;
   lang?: "tsx" | "bash" | "css" | "json";
   filename?: string;
-  locale: Locale;
   bare?: boolean;
 }) {
   const [scrollable, setScrollable] = useState(false);
@@ -38,7 +35,7 @@ export function CodeBlock({
   const region = scrollable
     ? {
         role: "region",
-        "aria-label": filename ?? (locale === "zh" ? "示例代码" : "Example code"),
+        "aria-label": filename ?? "示例代码",
         tabIndex: 0,
       }
     : undefined;
@@ -57,7 +54,7 @@ export function CodeBlock({
           <Icon className="size-3.5 shrink-0" />
           <span className="truncate">{filename ?? lang}</span>
         </span>
-        <CopyButton locale={locale} text={content} />
+        <CopyButton text={content} />
       </div>
       {body}
     </div>

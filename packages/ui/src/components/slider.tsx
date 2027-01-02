@@ -110,7 +110,7 @@ export function SliderTrack({ className, ...props }: SliderPrimitive.Track.Props
     <SliderPrimitive.Track
       data-slot="slider-track"
       className={cn(
-        "relative h-1 w-full rounded-[1px] bg-ws-rule data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
+        "relative h-1 w-full rounded-full bg-ws-rule data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
         className,
       )}
       {...props}
@@ -122,7 +122,7 @@ export function SliderIndicator({ className, ...props }: SliderPrimitive.Indicat
   return (
     <SliderPrimitive.Indicator
       data-slot="slider-indicator"
-      className={cn("rounded-[1px] bg-ws-indicator", className)}
+      className={cn("rounded-full bg-ws-indicator", className)}
       {...props}
     />
   );
@@ -133,18 +133,13 @@ export function SliderThumb({ className, children, ...props }: SliderPrimitive.T
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
       className={cn(
-        "flex h-5 w-3 items-center justify-center rounded-ws-sm border border-ws-ink bg-ws-surface-raised shadow-ws-control after:absolute after:-inset-2",
-        "data-[orientation=vertical]:h-3 data-[orientation=vertical]:w-5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ws-focus hover:border-ws-focus data-dragging:border-ws-focus",
+        "flex h-4.5 w-3.5 items-center justify-center rounded-full border border-ws-rule-strong bg-ws-surface-raised shadow-ws-control after:absolute after:-inset-2 transition-[scale,border-color] duration-140 ease-[var(--ws-ease-out)]",
+        "data-[orientation=vertical]:h-3.5 data-[orientation=vertical]:w-4.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ws-focus hover:border-ws-ink data-dragging:scale-105 data-dragging:border-ws-ink",
         className,
       )}
       {...props}
     >
-      {children ?? (
-        <span
-          aria-hidden="true"
-          className="h-2.5 w-0.5 bg-ws-accent group-data-[orientation=vertical]/slider:rotate-90"
-        />
-      )}
+      {children ?? <span aria-hidden="true" className="size-1.5 rounded-full bg-ws-accent" />}
     </SliderPrimitive.Thumb>
   );
 }

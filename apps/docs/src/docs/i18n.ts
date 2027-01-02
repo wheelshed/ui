@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
 
-export type Locale = "zh" | "en";
-export interface BiText {
-  zh: string;
-  en: string;
-}
-
 export function usePreference<T extends string>(key: string, options: readonly T[], fallback: T) {
   const [value, setValue] = useState<T>(() => {
     try {
@@ -19,7 +13,7 @@ export function usePreference<T extends string>(key: string, options: readonly T
     try {
       localStorage.setItem(key, value);
     } catch {
-      // The current tab still works when storage is disabled.
+      // 禁用本地存储时，当前标签页仍可正常工作。
     }
   }, [key, value]);
   return [value, setValue] as const;

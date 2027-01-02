@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radio-group",
   "type": "registry:ui",
-  "title": "Radio Group",
-  "description": "Choose exactly one option from a visible set.",
+  "title": "单选组 Radio Group",
+  "description": "从一组可见的选项中选择一项。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

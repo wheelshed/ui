@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menubar",
   "type": "registry:ui",
-  "title": "Menubar",
-  "description": "Move between adjacent application menus with the arrow keys.",
+  "title": "菜单栏 Menubar",
+  "description": "用方向键在相邻的应用菜单之间切换。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

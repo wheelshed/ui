@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56" role="img" aria-label="Wheel Shed">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 56 56" role="img" aria-label="Wheel Shed UI">
   <style>
-    .ink { fill: #13346b; }
-    .signal { fill: #ff4d00; }
+    .ink { fill: #181817; }
+    .signal { fill: #e54d1f; }
     @media (prefers-color-scheme: dark) {
-      .ink { fill: #e7effd; }
-      .signal { fill: #ff5f1a; }
+      .ink { fill: #f3f2ee; }
+      .signal { fill: #e85f35; }
     }
   </style>
   <path class="ink" fill-rule="evenodd" d="M32 8A48 48 0 0 1 56 49.5A48 48 0 0 1 8 49.5A48 48 0 0 1 32 8ZM24 28H40V44H24Z"/>

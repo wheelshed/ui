@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group",
   "type": "registry:ui",
-  "title": "Toggle Group",
-  "description": "Choose one or more modes from a row of buttons.",
+  "title": "切换按钮组 Toggle Group",
+  "description": "在一组按钮中选择一种或多种模式。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

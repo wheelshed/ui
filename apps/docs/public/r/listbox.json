@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "listbox",
   "type": "registry:ui",
-  "title": "Listbox",
-  "description": "Keep the options visible while people make a selection.",
+  "title": "列表框 Listbox",
+  "description": "让用户直接在展开的列表中选择。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

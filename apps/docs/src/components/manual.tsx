@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import base from "../../../../packages/ui/src/styles/base.css?raw";
 import tokens from "../../../../packages/ui/src/styles/tokens.css?raw";
-import type { Locale } from "../docs/i18n";
 import { REPO } from "../docs/registry";
 import { CodeBlock } from "./code-block";
 
@@ -45,14 +44,11 @@ export default function Manual({
   names,
   icons,
   add,
-  locale,
 }: {
   names: string;
   icons: boolean;
   add: string;
-  locale: Locale;
 }) {
-  const zh = locale === "zh";
   const [data, setData] = useState<Awaited<ReturnType<typeof getFiles>> | null>(null);
   const [failed, setFailed] = useState(false);
   const [index, setIndex] = useState(0);
@@ -68,29 +64,23 @@ export default function Manual({
   if (failed)
     return (
       <p role="alert">
-        {zh ? "暂时无法读取安装文件。" : "Source files are unavailable. "}{" "}
+        暂时无法读取安装文件。{" "}
         <a className="text-link" href={`${REPO}/tree/main/packages/ui/src`}>
           GitHub
         </a>
       </p>
     );
-  if (!data) return <p role="status">{zh ? "读取源码中…" : "Loading source…"}</p>;
+  if (!data) return <p role="status">读取源码中…</p>;
   const file = data.files[index]!;
   return (
     <div className="grid min-w-0 gap-4">
-      <CodeBlock
-        code={`${add} ${data.dependencies}`}
-        lang="bash"
-        locale={locale}
-        filename={zh ? "安装依赖" : "Install dependencies"}
-      />
+      <CodeBlock code={`${add} ${data.dependencies}`} lang="bash" filename="安装依赖" />
       <p className="note">
-        {zh
-          ? "复制下拉列表中的每个文件。将 @/ 指向源码根目录，把 globals.css 的内容追加到已引入 Tailwind CSS v4 的全局样式中。"
-          : "Copy each file below. Resolve @/ to your source directory and append globals.css to the stylesheet that imports Tailwind CSS v4."}
+        复制下拉列表中的每个文件。将 <code>@/</code> 指向源码根目录，把 <code>globals.css</code>{" "}
+        的内容追加到已引入 Tailwind CSS v4 的全局样式中。
       </p>
       <label className="flex min-w-0 items-center gap-3 text-sm">
-        <span className="shrink-0">{zh ? "安装文件" : "Source files"}</span>
+        <span className="shrink-0">安装文件</span>
         <select
           className="ws-control h-8 min-w-0 max-w-full px-2"
           value={index}
@@ -107,7 +97,6 @@ export default function Manual({
         key={file.path}
         code={file.content}
         lang={file.path.endsWith("css") ? "css" : "tsx"}
-        locale={locale}
         filename={file.path}
       />
     </div>

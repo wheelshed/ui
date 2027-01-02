@@ -1,53 +1,59 @@
 .catalogue.page-main {
-  --rail: clamp(11rem, 15vw, 14rem);
-  --column: calc((100% - var(--rail)) / 3);
-  padding-block-start: clamp(1.25rem, 2.4vw, 2.25rem);
+  --rail: clamp(11rem, 15vw, 13.5rem);
+  padding-block-start: clamp(1.5rem, 2.6vw, 2.5rem);
 }
 .catalogue-heading {
   display: grid;
-  grid-template-columns: 1fr var(--column) var(--column);
-  align-items: end;
-  padding-bottom: clamp(1rem, 1.85vw, 1.875rem);
+  grid-template-columns: 1fr minmax(15rem, 21rem) auto;
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: clamp(1.25rem, 2vw, 1.75rem);
 }
 .catalogue-heading h1 {
   display: flex;
-  align-items: start;
-  gap: 0.75rem;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.06em;
-  margin-inline-start: -0.045em;
+  align-items: baseline;
+  gap: 0.625rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 .catalogue-heading :where(h1) span {
-  font: 1rem / 1.5 var(--ws-font-mono);
-  letter-spacing: 0;
-  color: var(--ws-muted);
-  padding-top: 0.2rem;
+  font: 0.875rem / 1.4 var(--ws-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ws-label);
 }
 .catalogue-filter,
 .compact-filter {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  height: 2.625rem;
+  gap: 0.5rem;
+  height: 2.5rem;
   padding-inline: 0.75rem 0.375rem;
-  background: transparent;
 }
 .catalogue-tabs {
   justify-self: end;
-  border: 1px solid var(--ws-control-line);
-  gap: 0;
+  padding: 3px;
+  border: 1px solid var(--ws-rule);
+  border-radius: var(--ws-radius-md);
+  background: var(--ws-surface);
+  gap: 2px;
+}
+.catalogue-tabs.data-\[orientation\=horizontal\]\:border-b,
+.catalogue-tabs[data-orientation="horizontal"] {
+  border-bottom: 1px solid var(--ws-rule);
 }
 .catalogue-tabs [data-slot="tabs-tab"] {
-  height: 2.5rem;
-  gap: 0.5rem;
-  padding-inline: 1rem;
-  color: var(--ws-ink);
+  height: 2rem;
+  gap: 0.375rem;
+  padding-inline: 0.875rem;
+  border-radius: calc(var(--ws-radius-md) - 3px);
+  color: var(--ws-muted);
+  font-size: 0.875rem;
 }
 .catalogue-tabs [data-active] {
-  background-color: var(--ws-ink);
-  color: var(--ws-bg);
-  outline-color: var(--ws-bg);
+  background-color: var(--ws-surface-raised);
+  color: var(--ws-ink);
+  box-shadow: var(--ws-shadow-control);
 }
 .catalogue-tabs [data-slot="tabs-indicator"] {
   display: none;
@@ -55,13 +61,13 @@
 .compact-filter {
   display: none;
   position: relative;
-  border: 1px solid var(--ws-control-line);
 }
 .compact-filter select {
   font-size: 0.875rem;
   width: 100%;
   height: 100%;
   appearance: none;
+  background: transparent;
   padding-inline: 0.625rem 1.875rem;
 }
 .compact-filter svg {
@@ -72,136 +78,144 @@
 .catalogue-body {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
-  border-inline: 1px solid var(--keyline);
+  gap: clamp(1.25rem, 2.2vw, 2rem);
   align-items: start;
-  border-top: 2px solid var(--keyline);
-  border-bottom: 1px solid var(--keyline);
 }
+/* 左侧分组栏：无多余分隔线，以接近性与选中背景块建立层级 */
 .catalogue-groups {
   position: sticky;
-  top: var(--header);
+  top: calc(var(--header) + 1rem);
   display: grid;
   min-width: 0;
   align-content: start;
-  padding: 1.25rem 0.875rem 1.5rem;
-  max-height: calc(100svh - var(--header));
+  gap: 2px;
+  max-height: calc(100dvh - var(--header) - 2rem);
   overflow-y: auto;
 }
 .catalogue-groups h2 {
-  font: 0.8125rem / 1.5 var(--ws-font-mono);
-  color: var(--ws-muted);
-  margin-bottom: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ws-label);
+  padding: 0 0.75rem 0.375rem;
 }
 .catalogue-groups button {
   justify-content: space-between;
-  height: 2.5rem;
-  font-size: 0.9375rem;
-  border-radius: 0;
+  height: 2.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--ws-radius-sm);
   border: none;
-  border-block-end: 1px solid var(--ws-rule);
   box-shadow: none;
-  padding-inline: 0.625rem;
+  padding-inline: 0.75rem;
 }
 .catalogue-groups button span[aria-hidden] {
   font: 0.75rem / 1 var(--ws-font-mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
 }
 .catalogue-page {
   align-self: stretch;
   min-width: 0;
-  border-left: 1px solid var(--keyline);
-}
-:where(.catalogue-page) .component-grid {
-  margin-inline-end: -1px;
-  margin-bottom: -1px;
 }
 .catalogue-empty {
   display: grid;
   gap: 1rem;
-  padding: 3rem 1rem;
+  padding: 4rem 1rem;
   min-height: 16rem;
   align-content: center;
   justify-items: center;
   text-align: center;
   color: var(--ws-muted);
+  border: 1px dashed var(--ws-rule-strong);
+  border-radius: var(--ws-radius-md);
 }
+/* 圆角卡片网格（取代厚重蓝线表格框） */
 .component-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 .sample {
-  --pad: clamp(1rem, 1.4vw, 1.375rem);
+  --pad: 1.125rem;
   display: grid;
   grid-row: span 3;
   grid-template-rows: subgrid;
   min-width: 0;
-  border-right: 1px solid var(--keyline);
-  border-bottom: 1px solid var(--keyline);
+  border: 1px solid var(--ws-rule);
+  border-radius: var(--ws-radius-md);
+  background: var(--ws-surface-raised);
+  box-shadow: var(--ws-shadow-control);
+  overflow: hidden;
+  transition:
+    border-color 150ms var(--ws-ease-out),
+    box-shadow 150ms var(--ws-ease-out);
 }
 .sample h3 {
   padding: 1rem var(--pad) 0;
 }
 .sample :where(h3) a {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.5rem;
   align-items: baseline;
   outline-offset: 4px;
 }
 .sample-meta {
-  color: var(--ws-muted);
-  padding-right: 0.675rem;
-  border-right: 1px solid var(--ws-rule-strong);
+  color: var(--ws-label);
   font: 0.75rem / 1.25 var(--ws-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .sample :where(h3) svg {
   margin-left: auto;
   flex: none;
   align-self: center;
+  color: var(--ws-label);
 }
 .sample-name {
-  font: 700 clamp(1.25rem, 1.55vw, 1.5rem) / 1.2 var(--display);
-  letter-spacing: -0.04em;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ws-ink);
 }
 .sample-name span {
-  color: var(--ws-muted);
-  font: 500 0.875rem / 1.5 var(--ws-font-sans);
-  letter-spacing: 0;
-  margin-left: 0.625rem;
+  color: var(--ws-label);
+  font-size: 0.8125rem;
+  font-weight: 450;
+  margin-inline-start: 0.375rem;
   display: inline-block;
 }
 .sample > p {
   padding: 0 var(--pad) 0.875rem;
   color: var(--ws-muted);
-  margin-top: 0.375rem;
-  line-height: 1.5;
-  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  line-height: 1.6;
+  font-size: 0.8125rem;
   text-wrap: pretty;
 }
 .sample-display {
   display: flex;
   align-items: center;
   justify-content: safe center;
-  min-height: 5.125rem;
+  min-height: 5.5rem;
   min-width: 0;
   padding: 1rem var(--pad);
-  background-color: var(--blueprint);
+  background-color: var(--ws-bg);
   border-top: 1px solid var(--ws-rule);
 }
 .sample:focus-within {
-  background: color-mix(in srgb, var(--ws-surface) 45%, var(--ws-bg));
+  border-color: var(--ws-rule-strong);
 }
 @media (hover: hover) and (pointer: fine) {
+  .sample:hover {
+    border-color: var(--ws-rule-strong);
+    box-shadow: var(--ws-shadow-card);
+  }
   .sample :where(h3) a:hover,
   .sample :where(h3) a:hover svg {
     color: var(--ws-focus);
   }
-  .sample:has(h3 a:hover) {
-    background: var(--ws-surface);
-  }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .sample {
-    transition: background-color 140ms var(--ws-ease-out);
-  }
   .sample :where(h3) svg {
     transition: transform 140ms var(--ws-ease-out);
   }
@@ -213,7 +227,14 @@
 .part-picker {
   display: grid;
   align-items: start;
-  grid-template-columns: minmax(0, 1fr) minmax(19rem, 42%);
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 38%);
+}
+.part-picker > div:first-child {
+  border: 1px solid var(--ws-rule);
+  border-radius: var(--ws-radius-md);
+  background: var(--ws-surface-raised);
+  overflow: hidden;
 }
 .picker-all,
 .picker-list li,
@@ -227,25 +248,29 @@
 }
 .picker-all,
 .picker-list li {
-  padding-inline: 1.25rem;
-  border-bottom: 1px solid var(--ws-rule);
+  padding-inline: 1rem;
+}
+.picker-list li + li {
+  border-top: 1px solid var(--ws-rule);
 }
 .picker-all,
 .picker-list label {
   cursor: pointer;
-  gap: 1rem;
+  gap: 0.875rem;
   flex: 1;
-  padding-block: 0.875rem;
+  padding-block: 0.75rem;
 }
 .picker-all {
   background: var(--ws-surface);
-  font-weight: 500;
-  min-height: 3.25rem;
+  border-bottom: 1px solid var(--ws-rule);
+  font-weight: 550;
+  font-size: 0.875rem;
+  min-height: 3rem;
 }
 .picker-list strong {
   display: block;
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 550;
+  font-size: 0.9375rem;
 }
 .picker-list :where(strong) + span {
   display: block;
@@ -253,29 +278,35 @@
   font-size: 0.8125rem;
   color: var(--ws-muted);
 }
-.picker-list li:where(:has([data-checked])) {
-  background-color: var(--blueprint);
-  box-shadow: inset 3px 0 var(--ws-indicator);
+.picker-list li:has([data-checked]) {
+  background-color: var(--ws-accent-subtle);
+  box-shadow: inset 2px 0 var(--ws-indicator);
 }
-.picker-list li:where(:hover, :focus-within) {
-  background-color: var(--ws-surface);
+@media (hover: hover) {
+  .picker-list li:hover {
+    background-color: var(--ws-surface);
+  }
 }
 .picker-list a {
-  min-height: 2.5rem;
-  min-width: 2.5rem;
+  min-height: 2.25rem;
+  min-width: 2.25rem;
   justify-content: center;
+  border-radius: var(--ws-radius-sm);
+  color: var(--ws-muted);
 }
 .picker-summary {
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
   position: sticky;
-  top: var(--header);
+  top: calc(var(--header) + 1rem);
   display: grid;
   gap: 0.875rem;
-  border-left: 1px solid var(--keyline);
-  border-bottom: 1px solid var(--keyline);
+  border: 1px solid var(--ws-rule);
+  border-radius: var(--ws-radius-md);
+  background: var(--ws-surface-raised);
+  box-shadow: var(--ws-shadow-card);
   padding: 1.25rem;
-  max-height: calc(100svh - var(--header));
+  max-height: calc(100dvh - var(--header) - 2rem);
   overflow: auto;
 }
 .picker-heading,
@@ -285,12 +316,14 @@
   gap: 0.5rem;
 }
 .picker-heading h2 {
-  font: 700 1.375rem / 1.2 var(--display);
-  letter-spacing: -0.035em;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .picker-summary p {
+  font-size: 0.875rem;
   color: var(--ws-muted);
-  line-height: 1.55;
+  line-height: 1.65;
 }
 .picked-parts {
   display: flex;
@@ -300,48 +333,55 @@
   overflow: auto;
 }
 .picked-parts button {
-  gap: 0.625rem;
-  padding: 0.25rem 0.375rem 0.25rem 0.625rem;
-  font-size: 0.8125rem;
-  border: 1px solid var(--ws-rule-strong);
+  gap: 0.375rem;
+  padding: 0.25rem 0.4rem 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--ws-rule);
+  border-radius: var(--ws-radius-sm);
+  background: var(--ws-surface);
   outline-offset: -2px;
 }
 .review-parts {
   display: none;
 }
 .picker-terminal {
-  background: var(--blueprint);
-  border: 1px solid var(--keyline);
+  background: var(--ws-bg);
+  border: 1px solid var(--ws-rule);
+  border-radius: var(--ws-radius-sm);
+  overflow: hidden;
 }
 .picker-command {
-  background-color: light-dark(#143972, #1a385e);
-  color: #f4f8ff;
+  background-color: var(--ws-ink);
+  color: var(--ws-bg);
   padding: 0.375rem 0.5rem 0.375rem 0.75rem;
 }
 .picker-command select {
-  min-height: 2.25rem;
-  font: 500 0.875rem / 1.5 var(--ws-font-mono);
-  color-scheme: dark;
+  min-height: 2rem;
+  font: 500 0.8125rem / 1.5 var(--ws-font-mono);
+  color: inherit;
   outline-color: currentColor;
 }
 .picker-command button {
-  min-height: 2.125rem;
+  min-height: 2rem;
   padding-inline: 0.625rem;
   font-size: 0.8125rem;
   background-color: transparent;
   color: inherit;
-  border-color: #91add3;
+  border-color: color-mix(in srgb, var(--ws-bg) 35%, transparent);
   box-shadow: none;
   outline-color: currentColor;
 }
-.picker-command button:where(:hover) {
-  background-color: #ffffff1f;
+@media (hover: hover) {
+  .picker-command button:hover {
+    background-color: color-mix(in srgb, var(--ws-bg) 14%, transparent);
+  }
 }
 .picker-command button svg {
   color: inherit;
 }
 .picker-code {
-  max-height: min(15rem, 35svh);
+  max-height: min(15rem, 35dvh);
   overflow: auto;
   padding: 0.75rem;
   font: 0.75rem / 1.75 var(--ws-font-mono);
@@ -375,6 +415,7 @@
 }
 .command-lines button {
   border-top: 1px solid var(--ws-rule);
+  border-radius: 0;
   width: 100%;
   justify-content: space-between;
   height: 2.25rem;
@@ -385,13 +426,14 @@
 }
 .picker-summary > a {
   width: fit-content;
+  font-size: 0.875rem;
 }
 @media (width < 76rem) {
   .component-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .catalogue-heading {
-    grid-template-columns: 1fr minmax(16rem, 25vw) auto;
+    grid-template-columns: 1fr minmax(14rem, 25vw) auto;
     gap: 0.75rem;
   }
   .part-picker {
@@ -405,12 +447,9 @@
   .catalogue-groups {
     display: none;
   }
-  .catalogue-page {
-    border-left: none;
-  }
   .catalogue-heading {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1rem;
+    gap: 0.75rem;
     align-items: center;
     padding-bottom: 1rem;
   }
@@ -425,7 +464,7 @@
     padding: 0;
   }
   .catalogue-filter {
-    width: 18.5rem;
+    width: 18rem;
   }
 }
 @media (width < 43rem) {
@@ -444,35 +483,21 @@
     grid-row: 3;
   }
   .catalogue-tabs [data-slot="tabs-tab"] {
-    padding-inline: 0.625rem;
+    padding-inline: 0.75rem;
     gap: 0.375rem;
   }
   .catalogue-heading h1 {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
     gap: 0.5rem;
   }
   .catalogue-heading :where(h1) span {
     font-size: 0.875rem;
-    padding-top: 0;
-  }
-  .catalogue-body {
-    border-inline: 0;
   }
   .catalogue-page .component-grid {
     grid-template-columns: minmax(0, 1fr);
-    border-left: 0;
-    margin: 0;
   }
   .sample {
-    --pad: 0.875rem;
-    border-right: none;
-  }
-  .sample h3,
-  .sample > p {
-    padding-inline: 0;
-  }
-  .sample :where(h3) a {
-    gap: 0.625rem;
+    --pad: 1rem;
   }
   .sample-display {
     min-height: 5rem;
@@ -484,13 +509,11 @@
     align-items: stretch;
   }
   .picker-summary {
-    top: var(--header);
+    top: calc(var(--header) + 0.5rem);
     z-index: 3;
-    background: var(--ws-bg);
     gap: 0.5rem;
-    padding: 0.25rem 0 0.75rem;
-    border-left: 0;
-    max-height: min(50svh, 16rem);
+    padding: 0.875rem;
+    max-height: min(50dvh, 16rem);
   }
   .picker-summary .picker-code {
     max-height: 7.75rem;
@@ -499,7 +522,7 @@
     font-size: 0.8125rem;
   }
   .picker-heading h2 {
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
   .review-parts {
     display: flex;
@@ -544,10 +567,10 @@
     scroll-margin-top: 11.5rem;
   }
   .picker-summary[data-review] {
-    max-height: min(60svh, 30rem);
+    max-height: min(60dvh, 30rem);
   }
   .picker-summary[data-review] .picker-code {
-    max-height: min(11rem, 25svh);
+    max-height: min(11rem, 25dvh);
   }
   .picker-heading button {
     min-height: 2rem;
@@ -555,7 +578,7 @@
   }
   .picker-all,
   .picker-list li {
-    padding-inline: 0.375rem;
+    padding-inline: 0.75rem;
   }
   .picker-list label {
     gap: 0.625rem;
@@ -592,7 +615,7 @@
   }
   .catalogue-heading h1 {
     grid-column: 1;
-    font-size: clamp(1.5rem, 7vw, 2rem);
+    font-size: 1.5rem;
   }
   .catalogue-heading :where(h1) span {
     display: none;
@@ -626,7 +649,7 @@
     align-items: center;
   }
   .sample h3 {
-    padding-block-start: 0.375rem;
+    padding-block-start: 0.5rem;
   }
   .sample :where(h3) a {
     align-items: center;

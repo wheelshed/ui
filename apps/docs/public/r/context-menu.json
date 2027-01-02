@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-menu",
   "type": "registry:ui",
-  "title": "Context Menu",
-  "description": "Offer actions for an item on right-click or long press.",
+  "title": "上下文菜单 Context Menu",
+  "description": "右键点击或长按对象，显示针对该对象的操作。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

@@ -3,7 +3,7 @@
 import { Button } from "@wheelshed/ui/button";
 import { useEffect, useState } from "react";
 
-export default function LoadingButton({ zh = false } = {}) {
+export default function LoadingButton() {
   const [pending, setPending] = useState(false);
   const [count, setCount] = useState(0);
   useEffect(() => {
@@ -18,11 +18,9 @@ export default function LoadingButton({ zh = false } = {}) {
   return (
     <div className="flex items-center gap-3">
       <Button loading={pending} variant="solid" onClick={() => setPending(true)}>
-        {zh ? "模拟提交" : "Simulate submit"}
+        模拟提交
       </Button>
-      <output className="text-sm text-ws-muted">
-        {zh ? "提交次数" : "Submissions"} · {count}
-      </output>
+      <output className="text-sm text-ws-muted">提交次数 · {count}</output>
     </div>
   );
 }

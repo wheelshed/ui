@@ -4,12 +4,10 @@ export default function InputDemo({
   size = "md",
   mono = false,
   disabled = false,
-  zh = false,
 }: {
   size?: InputProps["size"];
   mono?: boolean;
   disabled?: boolean;
-  zh?: boolean;
 } = {}) {
   return (
     <Input
@@ -17,7 +15,7 @@ export default function InputDemo({
       size={size}
       mono={mono}
       disabled={disabled}
-      aria-label={zh ? "邮箱" : "Email"}
+      aria-label="邮箱"
       className="max-w-72"
       placeholder="you@example.com"
     />

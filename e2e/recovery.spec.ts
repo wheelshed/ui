@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { componentHref } from "../apps/docs/src/docs/registry";
 
-// These tests deliberately fail HTTP requests, so they don't use the console-error fixture.
 test("one lost lazy chunk reloads the latest HTML and preserves the deep link", async ({
   page,
 }) => {
@@ -18,7 +17,7 @@ test("one lost lazy chunk reloads the latest HTML and preserves the deep link", 
   const href = `${componentHref("combobox")}?section=ex-multiple`;
   await page.goto(href, { waitUntil: "commit" });
   await expect(page.locator("#ex-multiple")).toBeInViewport();
-  await expect(page.getByRole("heading", { name: "Combobox", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /组合框 Combobox/, level: 1 })).toBeVisible();
   await expect(page).toHaveURL(href);
   expect(failed).toBeTruthy();
   expect(navigations).toHaveLength(2);
@@ -34,7 +33,6 @@ test("a persistent missing entry stops after one retry, with a keyboard recovery
     requests++;
     await route.fulfill({ status: 404, body: "Gone" });
   });
-  await page.addInitScript(() => localStorage.setItem("ws-ui-locale", "zh"));
   const href = componentHref("slider");
   await page.goto(href, { waitUntil: "commit" });
   const retry = page.getByRole("button", { name: "重新载入" });
@@ -43,6 +41,6 @@ test("a persistent missing entry stops after one retry, with a keyboard recovery
   expect(requests).toBe(2);
   await page.unroute(entry);
   await retry.press("Enter");
-  await expect(page.getByRole("heading", { level: 1, name: /Slider/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /滑块 Slider/ })).toBeVisible();
   expect(requests).toBe(2);
 });

@@ -6,10 +6,10 @@ test("the ruler measures the live container and keeps the example state", async 
   await page.goto(blockHref("file-table"));
   const panel = page.locator('[data-example="file-table"]');
   const search = panel.getByRole("searchbox");
-  const toggle = panel.getByRole("button", { name: "Resize preview" });
-  const grip = panel.getByRole("slider", { name: "Preview width" });
+  const toggle = panel.getByRole("button", { name: "调整预览宽度" });
+  const grip = panel.getByRole("slider", { name: "预览宽度" });
   const stage = panel.locator(".demo-preview");
-  const revision = panel.getByRole("columnheader", { name: "Revision" });
+  const revision = panel.getByRole("columnheader", { name: "修订号" });
   await search.fill("pdf");
   await expect(revision).toBeVisible();
   await expect(grip).toHaveCount(0);
@@ -29,9 +29,9 @@ test("the ruler measures the live container and keeps the example state", async 
   await expect(stage).toHaveCSS("width", "320px");
   await expect(revision).toBeHidden();
   expect(await stage.evaluate((el) => el.scrollWidth)).toBe(320);
-  await panel.getByRole("tab", { name: "Code", exact: true }).click();
+  await panel.getByRole("tab", { name: "代码", exact: true }).click();
   await expect(toggle).toBeHidden();
-  await panel.getByRole("tab", { name: "Preview", exact: true }).click();
+  await panel.getByRole("tab", { name: "预览", exact: true }).click();
   await expect(stage).toHaveCSS("width", "320px");
   await expect(search).toHaveValue("pdf");
   await grip.press("End");
@@ -45,7 +45,7 @@ test("the ruler measures the live container and keeps the example state", async 
 
 test("the preview cursor and boundary stay visible in forced colors", async ({ page }) => {
   await page.goto(blockHref("file-table"));
-  await page.getByRole("button", { name: "Resize preview" }).click();
+  await page.getByRole("button", { name: "调整预览宽度" }).click();
   const ruler = page.locator(".preview-ruler");
   await ruler.getByRole("slider").press("Home");
   for (const colorScheme of ["light", "dark"] as const) {
@@ -64,16 +64,16 @@ test("the preview cursor and boundary stay visible in forced colors", async ({ p
 test("the ruler is optional on layouts and leaves small screens and single controls alone", async ({
   page,
 }) => {
-  const toggle = page.getByRole("button", { name: "Resize preview" });
+  const toggle = page.getByRole("button", { name: "调整预览宽度" });
   await page.goto(componentHref("form"));
   await toggle.click();
-  await page.getByRole("slider", { name: "Preview width" }).press("Home");
+  await page.getByRole("slider", { name: "预览宽度" }).press("Home");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(toggle).toHaveCount(0);
   await expect(page.locator(".preview-ruler")).toHaveCount(0);
   await page.setViewportSize({ width: 1360, height: 900 });
   await expect(toggle).toBeVisible();
-  await page.getByRole("button", { name: "Reset example" }).first().click();
+  await page.getByRole("button", { name: "重置示例" }).first().click();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   await page.goto(componentHref("button"));
   await expect(page.locator('[data-example="button"]')).toBeVisible();

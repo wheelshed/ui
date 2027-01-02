@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea",
   "type": "registry:ui",
-  "title": "Textarea",
-  "description": "Edit multiple lines of plain text inside or outside a field.",
+  "title": "多行文本框 Textarea",
+  "description": "编辑多行纯文本，也可以配合 Field 进行校验。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

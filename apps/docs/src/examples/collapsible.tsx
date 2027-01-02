@@ -1,16 +1,16 @@
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@wheelshed/ui/collapsible";
 
-export default function FileInfo({ zh = false } = {}) {
+export default function FileInfo() {
   return (
     <Collapsible className="max-w-60">
-      <CollapsibleTrigger>{zh ? "文件详情" : "File information"}</CollapsibleTrigger>
+      <CollapsibleTrigger>文件详情</CollapsibleTrigger>
       <CollapsiblePanel>
         <dl className="mt-3 grid grid-cols-2 gap-2 rounded-ws-sm bg-ws-surface p-3 tabular-nums">
-          <dt>{zh ? "格式" : "Format"}</dt>
+          <dt>格式</dt>
           <dd>SVG</dd>
-          <dt>{zh ? "尺寸" : "Dimensions"}</dt>
+          <dt>尺寸</dt>
           <dd>800 × 600</dd>
-          <dt>{zh ? "大小" : "Size"}</dt>
+          <dt>大小</dt>
           <dd>32 KB</dd>
         </dl>
       </CollapsiblePanel>

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field",
   "type": "registry:ui",
-  "title": "Field",
-  "description": "Connect a control to its label, hint and validation message.",
+  "title": "表单字段 Field",
+  "description": "将控件与标签、提示和校验信息关联。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

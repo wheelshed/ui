@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "combobox",
   "type": "registry:ui",
-  "title": "Combobox",
-  "description": "Search a list and choose one or more matching options.",
+  "title": "组合框 Combobox",
+  "description": "按关键词筛选列表，再选择一项或多项。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

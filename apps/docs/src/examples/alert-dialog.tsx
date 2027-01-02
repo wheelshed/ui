@@ -12,32 +12,26 @@ import {
 import { Button } from "@wheelshed/ui/button";
 import { useState } from "react";
 
-export default function DeleteDraft({ zh = false } = {}) {
+export default function DeleteDraft() {
   const [deleted, setDeleted] = useState(false);
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
-      <output>{deleted ? (zh ? "草稿已删除" : "Draft deleted") : "Proposal.md"}</output>
+      <output>{deleted ? "草稿已删除" : "Proposal.md"}</output>
       {deleted ? (
-        <Button onClick={() => setDeleted(false)}>{zh ? "恢复草稿" : "Restore draft"}</Button>
+        <Button onClick={() => setDeleted(false)}>恢复草稿</Button>
       ) : (
         <AlertDialog>
-          <AlertDialogTrigger render={<Button variant="danger" />}>
-            {zh ? "删除草稿" : "Delete draft"}
-          </AlertDialogTrigger>
+          <AlertDialogTrigger render={<Button variant="danger" />}>删除草稿</AlertDialogTrigger>
           <AlertDialogPopup>
-            <AlertDialogTitle>{zh ? "删除这份草稿？" : "Delete this draft?"}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {zh
-                ? "将从当前示例中移除 Proposal.md。"
-                : "This removes Proposal.md from this example."}
-            </AlertDialogDescription>
+            <AlertDialogTitle>删除这份草稿？</AlertDialogTitle>
+            <AlertDialogDescription>将从当前示例中移除 Proposal.md。</AlertDialogDescription>
             <AlertDialogFooter>
-              <AlertDialogClose render={<Button />}>{zh ? "取消" : "Cancel"}</AlertDialogClose>
+              <AlertDialogClose render={<Button />}>取消</AlertDialogClose>
               <AlertDialogClose
                 render={<Button variant="destructive" />}
                 onClick={() => setDeleted(true)}
               >
-                {zh ? "删除" : "Delete"}
+                删除
               </AlertDialogClose>
             </AlertDialogFooter>
           </AlertDialogPopup>

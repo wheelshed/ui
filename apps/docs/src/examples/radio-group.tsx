@@ -1,18 +1,18 @@
 import { Radio } from "@wheelshed/ui/radio";
 import { RadioGroup } from "@wheelshed/ui/radio-group";
 
-export default function AccessLevel({ zh = false } = {}) {
+export default function AccessLevel() {
   return (
     <RadioGroup
       name="access"
-      aria-label={zh ? "访问权限" : "Access"}
+      aria-label="访问权限"
       defaultValue="view"
       className="w-full max-w-60 text-sm"
     >
       {[
-        { id: "view", label: zh ? "仅查看" : "Can view" },
-        { id: "comment", label: zh ? "可评论" : "Can comment" },
-        { id: "edit", label: zh ? "可编辑" : "Can edit" },
+        { id: "view", label: "仅查看" },
+        { id: "comment", label: "可评论" },
+        { id: "edit", label: "可编辑" },
       ].map(({ id, label }) => (
         <label
           key={id}

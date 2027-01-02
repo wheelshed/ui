@@ -12,29 +12,27 @@ import {
 import { Switch } from "@wheelshed/ui/switch";
 import { useState } from "react";
 
-export default function SettingsCard({ zh = false } = {}) {
+export default function SettingsCard() {
   const [saved, setSaved] = useState(true);
   const [draft, setDraft] = useState(saved);
   return (
     <Card className="w-full max-w-xs">
       <CardHeader>
-        <CardTitle>{zh ? "通知设置" : "Notifications"}</CardTitle>
-        <CardDescription>
-          {zh ? "在预览中试用本地偏好设置。" : "Try a local preference in this preview."}
-        </CardDescription>
+        <CardTitle>通知设置</CardTitle>
+        <CardDescription>在预览中试用本地偏好设置。</CardDescription>
       </CardHeader>
       <CardContent>
         <label className="flex items-center justify-between gap-3">
-          {zh ? "每周摘要" : "Weekly digest"}
+          每周摘要
           <Switch checked={draft} onCheckedChange={setDraft} />
         </label>
       </CardContent>
       <CardFooter className="justify-end">
         <Button variant="ghost" disabled={saved === draft} onClick={() => setDraft(saved)}>
-          {zh ? "取消" : "Cancel"}
+          取消
         </Button>
         <Button variant="solid" disabled={saved === draft} onClick={() => setSaved(draft)}>
-          {saved === draft ? (zh ? "已保存" : "Saved") : zh ? "保存" : "Save"}
+          {saved === draft ? "已保存" : "保存"}
         </Button>
       </CardFooter>
     </Card>

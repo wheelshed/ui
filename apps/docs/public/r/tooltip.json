@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tooltip",
   "type": "registry:ui",
-  "title": "Tooltip",
-  "description": "Explain a control on hover or keyboard focus.",
+  "title": "工具提示 Tooltip",
+  "description": "悬停或用键盘聚焦时，简短说明控件的用途。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

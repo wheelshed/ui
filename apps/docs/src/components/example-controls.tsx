@@ -3,26 +3,23 @@ import { Toggle } from "@wheelshed/ui/toggle";
 import { ToggleGroup } from "@wheelshed/ui/toggle-group";
 import { ChevronDown } from "lucide-react";
 import type { Control, Settings } from "../docs/controls";
-import type { Locale } from "../docs/i18n";
 
 interface Props {
   fields: Control[];
   values: Settings;
   onChange: (values: Settings) => void;
-  locale: Locale;
 }
 
-export function ExampleControls({ fields, values, onChange, locale }: Props) {
+export function ExampleControls({ fields, values, onChange }: Props) {
   return (
     <fieldset className="example-controls">
-      <legend className="sr-only">{locale === "zh" ? "示例参数" : "Example settings"}</legend>
+      <legend className="sr-only">示例参数</legend>
       {fields.map(({ prop, label, initial, values: choices }) => {
         const value = values[prop] ?? initial;
-        const name = label[locale];
         if (!choices) {
           return (
             <label className="setting" key={prop}>
-              {name}
+              {label}
               <Switch
                 checked={Boolean(value)}
                 onCheckedChange={(checked) => onChange({ ...values, [prop]: checked })}
@@ -37,9 +34,9 @@ export function ExampleControls({ fields, values, onChange, locale }: Props) {
         if (choices.length <= 4 && choices.every((choice) => String(choice).length <= 2)) {
           return (
             <div className="setting setting-options" key={prop}>
-              {name}
+              {label}
               <ToggleGroup
-                aria-label={name}
+                aria-label={label}
                 value={[String(value)]}
                 onValueChange={([key]) => select(key)}
               >
@@ -54,7 +51,7 @@ export function ExampleControls({ fields, values, onChange, locale }: Props) {
         }
         return (
           <label className="setting setting-options" key={prop}>
-            {name}
+            {label}
             <span>
               <select value={String(value)} onChange={(e) => select(e.target.value)}>
                 {choices.map((option) => (

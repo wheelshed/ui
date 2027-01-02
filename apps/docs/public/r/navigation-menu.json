@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "navigation-menu",
   "type": "registry:ui",
-  "title": "Navigation Menu",
-  "description": "Organize site links into panels that share a single viewport.",
+  "title": "导航菜单 Navigation Menu",
+  "description": "将站点链接分组，显示在共享的下拉面板中。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "lucide-react"

@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { BLOCKS, blockId, blockUsage } from "../apps/docs/src/docs/blocks";
+import { BLOCKS, blockUsage } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
 import { controls } from "../apps/docs/src/docs/controls";
 import { PACKAGE_SPEC, RELEASE, REPO } from "../apps/docs/src/docs/distribution";
@@ -11,7 +11,6 @@ import { reference } from "../apps/docs/src/docs/reference";
 import { EXAMPLES } from "../apps/docs/src/docs/registry";
 import { usage } from "../apps/docs/src/docs/usage";
 import { checkExampleProject } from "./check-example-project.ts";
-import { localizeExample } from "./localize-example.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const library = path.join(root, "packages/ui");
@@ -30,7 +29,7 @@ const shipped = new Set<string>(pack.files.map(({ path }: { path: string }) => p
 const tag = `v${pkg.version}`;
 assert.equal(RELEASE, `${REPO}/releases/tag/${tag}`);
 assert.equal(PACKAGE_SPEC, `${REPO}/releases/download/${tag}/${pack.filename}`);
-for (const file of ["README.md", "README.zh-CN.md", "packages/ui/README.md"]) {
+for (const file of ["README.md", "packages/ui/README.md"]) {
   assert.ok(
     read(path.join(root, file)).includes(`npm install ${PACKAGE_SPEC}`),
     `Stale package install command in ${file}`,
@@ -53,7 +52,7 @@ for (const file of shipped) assert.doesNotMatch(file, /(__tests__|\.test\.|\.env
 const all = JSON.parse(read(path.join(registry, "index.json"))).items as { name: string }[];
 const names = new Set(all.map((item) => item.name));
 const slugs = CATALOG.map((item) => item.slug);
-const blockIds = BLOCKS.flatMap(({ slug }) => [blockId(slug, "en"), blockId(slug, "zh")]);
+const blockIds = BLOCKS.map(({ slug }) => slug);
 assert.deepEqual(names, new Set([...slugs, ...blockIds, "tokens", "utils"]));
 assert.equal(names.size, all.length);
 assert.deepEqual(new Set(Object.keys(reference)), new Set(slugs));
@@ -78,7 +77,6 @@ for (const { slug, group } of CATALOG) {
   }
 }
 
-// Type-check exactly the snippets displayed to a reader, with either distribution.
 const dir = fs.mkdtempSync(path.join(library, ".examples-"));
 try {
   const files: string[] = [];
@@ -107,42 +105,32 @@ try {
     }
   }
   for (const { slug } of BLOCKS) {
-    for (const locale of ["en", "zh"] as const) {
-      write(`usage/${locale}/${slug}.tsx`, blockUsage(slug, locale));
-    }
+    write(`usage/${slug}.tsx`, blockUsage(slug));
   }
-  for (const id of [...ids, ...BLOCKS.map((block) => block.slug)]) {
-    const isBlock = blockIds.includes(id);
+  for (const id of [...ids, ...blockIds]) {
+    const isBlock = blockIds.includes(id as (typeof blockIds)[number]);
     const source = read(path.join(docs, "src", isBlock ? "blocks" : "examples", `${id}.tsx`));
-    for (const locale of ["en", "zh"] as const) {
-      const localized = await localizeExample(source, locale);
-      // Check every interactive prop choice in the same import scope as its example.
-      const variants =
-        controls[id]?.flatMap(({ prop, values }) =>
-          (values ?? [true, false]).map((value) => usage(id, { [prop]: value }, locale)),
-        ) ?? [];
-      const baseUsage = usage(id, {}, locale);
-      if (baseUsage) variants.push(baseUsage);
-      const checked = [
-        localized,
-        ...Array.from(new Set(variants), (jsx) => {
-          assert.ok(jsx.startsWith("<"), `Missing public JSX for ${id}`);
-          return `void (${jsx});`;
-        }),
-      ].join("\n");
-      write(`package/${locale}/${id}.tsx`, checked);
-      const local = localized.replaceAll("@wheelshed/ui/", "@/components/ui/");
-      checkExampleProject(docs, id, locale, true, local);
-      checkExampleProject(docs, id, locale, false, localized);
-      if (isBlock) {
-        const name = blockId(id, locale);
-        assert.equal(read(path.join(dir, "components", `${name}.tsx`)), local);
-      } else {
-        write(
-          `registry/${locale}/${id}.tsx`,
-          checked.replaceAll("@wheelshed/ui/", "@/components/ui/"),
-        );
-      }
+    const variants =
+      controls[id]?.flatMap(({ prop, values }) =>
+        (values ?? [true, false]).map((value) => usage(id, { [prop]: value })),
+      ) ?? [];
+    const baseUsage = usage(id, {});
+    if (baseUsage) variants.push(baseUsage);
+    const checked = [
+      source,
+      ...Array.from(new Set(variants), (jsx) => {
+        assert.ok(jsx.startsWith("<"), `Missing public JSX for ${id}`);
+        return `void (${jsx});`;
+      }),
+    ].join("\n");
+    write(`package/${id}.tsx`, checked);
+    const local = source.replaceAll("@wheelshed/ui/", "@/components/ui/");
+    checkExampleProject(docs, id, true, local);
+    checkExampleProject(docs, id, false, source);
+    if (isBlock) {
+      assert.equal(read(path.join(dir, "components", `${id}.tsx`)), local);
+    } else {
+      write(`registry/${id}.tsx`, checked.replaceAll("@wheelshed/ui/", "@/components/ui/"));
     }
   }
   const program = ts.createProgram(files, {
@@ -167,7 +155,7 @@ try {
       }),
     );
   console.log(
-    `Verified ${pkg.name}@${pkg.version} (${pack.size} bytes), ${slugs.length} components, ${ids.length} examples and ${BLOCKS.length} blocks in both languages and install modes, including ${(ids.length + BLOCKS.length) * 4} downloadable projects.`,
+    `Verified ${pkg.name}@${pkg.version} (${pack.size} bytes), ${slugs.length} components, ${ids.length} examples and ${BLOCKS.length} blocks, including ${(ids.length + BLOCKS.length) * 2} downloadable projects.`,
   );
 } finally {
   fs.rmSync(dir, { recursive: true, force: true });

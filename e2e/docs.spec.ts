@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { AxeBuilder } from "@axe-core/playwright";
 import { strFromU8, unzipSync } from "fflate";
-import { CATALOG } from "../apps/docs/src/docs/catalog";
+import { CATALOG, displayTitle } from "../apps/docs/src/docs/catalog";
 import { componentHref, EXAMPLES } from "../apps/docs/src/docs/registry";
 import { expect, test } from "./fixture";
 
@@ -9,20 +9,21 @@ test("every component has a working demo, install command and API reference", as
   test.setTimeout(120_000);
   for (const entry of CATALOG) {
     await page.goto(componentHref(entry.slug));
-    await expect(page.locator("h1")).toHaveText(entry.title);
+    await expect(page.locator("h1")).toContainText(entry.titleZh);
+    await expect(page.locator("h1")).toContainText(entry.title);
     const preview = page.locator(`[data-example="${entry.slug}"] .demo-preview`);
     await expect(preview).toBeVisible();
-    await expect(preview).not.toHaveText("Loading…");
+    await expect(preview).not.toHaveText("载入中…");
     await expect(page.locator("[data-example]")).toHaveCount(
       1 + (EXAMPLES[entry.slug]?.length ?? 0),
     );
     await expect(page.locator(".install pre").first()).toContainText(`/r/${entry.slug}.json`);
     await expect(page.locator(".api-table tbody tr").first()).toBeVisible();
-    await expect(page.locator(".sidebar [aria-current]")).toHaveText(entry.title);
+    await expect(page.locator(".sidebar [aria-current]")).toContainText(entry.titleZh);
   }
 });
 
-test("search supports shortcut, empty state, bilingual matching and keyboard navigation", async ({
+test("search supports shortcut, empty state, CN/EN matching and keyboard navigation", async ({
   page,
 }) => {
   await page.goto("#/");
@@ -32,11 +33,11 @@ test("search supports shortcut, empty state, bilingual matching and keyboard nav
   const input = dialog.getByRole("combobox");
   await expect(input).toBeFocused();
   await input.fill("doesnotexist");
-  await expect(dialog.getByText(/No results/)).toBeVisible();
+  await expect(dialog.getByText(/没有找到匹配项/)).toBeVisible();
   await input.fill("滑块");
-  await expect(dialog.getByRole("option").first()).toContainText("Slider");
+  await expect(dialog.getByRole("option").first()).toContainText("滑块 Slider");
   await input.press("Enter");
-  await expect(page.locator("h1")).toHaveText("Slider");
+  await expect(page.locator("h1")).toContainText("滑块");
   await expect(dialog).toBeHidden();
   await page.keyboard.press("/");
   await expect(input).toHaveValue("");
@@ -52,33 +53,33 @@ test("the preview retains its state and copied TSX follows the selected install 
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto(componentHref("button"));
   const demo = page.locator('[data-example="button"]');
-  await demo.getByRole("button", { name: "Add to project" }).click();
-  await demo.getByRole("tab", { name: "Code", exact: true }).click();
+  await demo.getByRole("button", { name: "加入项目" }).click();
+  await demo.getByRole("tab", { name: "代码", exact: true }).click();
   await expect(demo.locator("pre")).toContainText("@/components/ui/button");
-  await demo.getByLabel("Import from").selectOption("package");
-  await demo.getByRole("button", { name: "Copy example code" }).click();
-  await expect(demo.getByRole("button", { name: "Copied" })).toBeVisible();
+  await demo.getByLabel("导入方式").selectOption("package");
+  await demo.getByRole("button", { name: "复制示例代码" }).click();
+  await expect(demo.getByRole("button", { name: "已复制" })).toBeVisible();
   const code = await page.evaluate(() => navigator.clipboard.readText());
   expect(code).toContain("@wheelshed/ui/button");
   expect(code).not.toContain("zh ?");
   expect(code).toBe(await demo.locator("code").textContent());
-  await demo.getByRole("tab", { name: "Preview", exact: true }).click();
-  await expect(demo.getByRole("button", { name: "Added to project" })).toBeVisible();
-  await demo.getByRole("button", { name: "Reset example" }).click();
-  await expect(demo.getByRole("button", { name: "Add to project" })).toBeVisible();
-  await page.getByLabel("Package manager").selectOption("npm");
+  await demo.getByRole("tab", { name: "预览", exact: true }).click();
+  await expect(demo.getByRole("button", { name: "已加入项目" })).toBeVisible();
+  await demo.getByRole("button", { name: "重置示例" }).click();
+  await expect(demo.getByRole("button", { name: "加入项目" })).toBeVisible();
+  await page.getByLabel("包管理器").selectOption("npm");
   await page.reload();
   await expect(page.locator(".install pre").first()).toContainText("npm install");
-  await page.getByRole("button", { name: "Copy Markdown" }).click();
+  await page.getByRole("button", { name: "复制 Markdown" }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toContain("## Variants");
+    .toContain("## 样式变体");
 });
 
 test("manual installation exposes the complete source dependency tree", async ({ page }) => {
   await page.goto(componentHref("dialog"));
-  await page.getByRole("tab", { name: "Manual", exact: true }).click();
-  const files = page.getByLabel("Source files");
+  await page.getByRole("tab", { name: "手动", exact: true }).click();
+  const files = page.getByLabel("安装文件");
   await expect(files).toBeVisible();
   const paths = await files.locator("option").allTextContents();
   expect(paths).toEqual(
@@ -96,27 +97,31 @@ test("manual installation exposes the complete source dependency tree", async ({
   await expect(page.locator(".install pre").last()).toContainText("--ws-accent");
 });
 
-test("gallery filters in both languages and recovers from an empty state", async ({ page }) => {
+test("gallery filters cleanly and recovers from an empty state", async ({ page }) => {
   await page.goto("#/components");
   await expect(page.locator(".sample")).toHaveCount(CATALOG.length);
-  await page.getByRole("button", { name: "Forms", exact: true }).click();
-  await page.getByLabel("Filter by name or use").fill("下拉选择");
-  await expect(page.getByRole("status")).toContainText("No components");
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await page.getByLabel("Filter by name or use").fill("下拉选择");
-  await page.locator(".sample h3").getByRole("link", { name: "Select", exact: true }).click();
-  await expect(page.locator("h1")).toHaveText("Select");
+  await page.getByRole("button", { name: "表单", exact: true }).click();
+  await page.getByLabel("按名称或用途查找组件").fill("下拉选择");
+  await expect(page.getByRole("status")).toContainText("没有符合条件");
+  await page.getByRole("button", { name: "清除筛选" }).click();
+  await page.getByLabel("按名称或用途查找组件").fill("下拉选择");
+  await page
+    .locator(".sample h3")
+    .getByRole("link", {
+      name: new RegExp(displayTitle(CATALOG.find((c) => c.slug === "select")!)),
+    })
+    .click();
+  await expect(page.locator("h1")).toContainText("下拉选择");
 });
 
-test("mobile links, appearance and locale survive navigation", async ({ page }) => {
+test("mobile links and appearance survive navigation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("#/");
-  await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await page.getByRole("button", { name: /切换到简体中文/ }).click();
+  await page.getByRole("button", { name: "切换到深色" }).click();
   await page.getByRole("button", { name: "打开菜单" }).click();
   await page
     .getByRole("dialog")
-    .getByRole("link", { name: /Button 按钮/ })
+    .getByRole("link", { name: /按钮 Button/ })
     .click();
   await expect(page.getByRole("dialog")).toBeHidden();
   await page.reload();
@@ -130,12 +135,17 @@ test("mobile links, appearance and locale survive navigation", async ({ page }) 
   await expect(page.locator("#ex-loading")).toBeInViewport();
 });
 
-for (const [width, locale, colorScheme] of [
-  [1360, "en", "light"],
-  [320, "zh-CN", "dark"],
+for (const [width, colorScheme] of [
+  [1360, "light"],
+  [320, "dark"],
 ] as const) {
-  test.describe(`${width}px ${locale}`, () => {
-    test.use({ viewport: { width, height: 800 }, locale, colorScheme, reducedMotion: "reduce" });
+  test.describe(`${width}px ${colorScheme}`, () => {
+    test.use({
+      viewport: { width, height: 800 },
+      locale: "zh-CN",
+      colorScheme,
+      reducedMotion: "reduce",
+    });
     test("catalog and docs have no WCAG A/AA violations or horizontal page overflow", async ({
       page,
     }) => {
@@ -154,7 +164,7 @@ for (const [width, locale, colorScheme] of [
       ]) {
         await page.goto(url);
         await expect(page.locator("main h1")).toBeVisible();
-        await expect(page.locator("main")).not.toContainText(/Loading…|载入中…/);
+        await expect(page.locator("main")).not.toContainText(/载入中…/);
         await page.evaluate(() => document.fonts.ready);
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -177,7 +187,7 @@ test("long snippets can be reached and scrolled with a keyboard", async ({ page 
   await page.goto("#/docs/installation");
   const snippet = page.locator('pre[data-language="tsx"]').first();
   await expect(snippet).toHaveAttribute("tabindex", "0");
-  await snippet.locator("..").getByRole("button", { name: "Copy code" }).focus();
+  await snippet.locator("..").getByRole("button", { name: "复制代码" }).focus();
   await page.keyboard.press("Tab");
   await expect(snippet).toBeFocused();
   await snippet.press("ArrowRight");
@@ -190,23 +200,19 @@ test("the downloaded Vite project contains the visible example in either install
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto(componentHref("button"));
   const example = page.locator('[data-example="button"]');
-  await example.getByRole("tab", { name: "Code", exact: true }).click();
+  await example.getByRole("tab", { name: "代码", exact: true }).click();
   for (const mode of ["source", "package"]) {
     if (mode === "package") {
-      await example.getByLabel("Import from").selectOption("package");
-      await page.getByRole("button", { name: /切换到简体中文/ }).click();
+      await example.getByLabel("导入方式").selectOption("package");
     }
-    const link = example.getByRole("link", { name: /Download example project|下载示例项目/ });
-    await expect(link).toHaveAttribute(
-      "href",
-      `/ui/projects/${mode === "source" ? "en" : "zh"}/${mode}/wheelshed-button.zip`,
-    );
+    const link = example.getByRole("link", { name: /下载示例项目/ });
+    await expect(link).toHaveAttribute("href", `/ui/projects/${mode}/wheelshed-button.zip`);
     const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
     expect(download.suggestedFilename()).toBe("wheelshed-button.zip");
     const files = unzipSync(await readFile(await download.path()));
     const source = strFromU8(files["wheelshed-button/src/example.tsx"]!);
     expect(source.trimEnd()).toBe(await example.locator("code").textContent());
-    expect(source).toContain(mode === "source" ? "Add to project" : "加入项目");
+    expect(source).toContain("加入项目");
     expect(Boolean(files["wheelshed-button/src/components/ui/button.tsx"])).toBe(mode === "source");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       360,

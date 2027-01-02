@@ -2,38 +2,26 @@ import { Button } from "@wheelshed/ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@wheelshed/ui/tooltip";
 import { Check, Copy, CopyX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "../docs/i18n";
 
 export function CopyButton({
   text,
-  locale,
   label,
   showLabel = false,
   compactLabel,
   className,
 }: {
   text: string;
-  locale: Locale;
   label?: string;
   showLabel?: boolean;
   compactLabel?: string;
   className?: string;
 }) {
-  const zh = locale === "zh";
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const [open, setOpen] = useState(false);
   const timer = useRef<number>(undefined);
-  const name = label ?? (zh ? "复制代码" : "Copy code");
+  const name = label ?? "复制代码";
   const message =
-    state === "copied"
-      ? zh
-        ? "已复制"
-        : "Copied"
-      : state === "failed"
-        ? zh
-          ? "复制失败，请手动选择文本"
-          : "Copy failed. Select the text manually."
-        : name;
+    state === "copied" ? "已复制" : state === "failed" ? "复制失败，请手动选择文本" : name;
   useEffect(() => () => window.clearTimeout(timer.current), []);
   const copy = async () => {
     window.clearTimeout(timer.current);

@@ -2,8 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "input",
   "type": "registry:ui",
-  "title": "Input",
-  "description": "Collect a single line of text with native input types and validation.",
+  "title": "输入框 Input",
+  "description": "使用原生输入类型和校验规则收集单行文本。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "class-variance-authority"
