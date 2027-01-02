@@ -3,7 +3,7 @@
   "name": "spinner",
   "type": "registry:ui",
   "title": "加载指示器 Spinner",
-  "description": "在没有具体百分比时表示操作仍在进行。",
+  "description": "表示操作正在进行。",
   "dependencies": [
     "lucide-react"
   ],

@@ -4,7 +4,7 @@
 
 ## 安装
 
-- 整包安装：运行 `pnpm add https://github.com/wheelshed/ui/releases/download/v0.3.0/wheelshed-ui-0.3.0.tgz`，并在全局样式中依次引入 `tailwindcss` 与 `@wheelshed/ui/styles.css`。
+- 整包安装：运行 `pnpm add https://github.com/wheelshed/ui/releases/download/v0.4.0/wheelshed-ui-0.4.0.tgz`，并在全局样式中依次引入 `tailwindcss` 与 `@wheelshed/ui/styles.css`。
 - 复制源码：在已初始化 shadcn 的项目中运行 `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json`，然后从 `@/components/ui/button` 导入。
 - 使用 `render={<Button />}` 组合触发器；当自定义组件渲染非按钮元素时设置 `nativeButton={false}`。
 
@@ -12,59 +12,59 @@
 
 ## 组合示例
 
-- [文件表格](https://wheelshed.github.io/ui/r/file-table.json) — 支持搜索、筛选与按大小排序；导出 CSV 时仅含所选行，未勾选则导出当前全部文件。 默认导入路径 `@/components/file-table`。
-- [制图纸](https://wheelshed.github.io/ui/r/grid-paper.json) — 选择方格、点阵或横线，下载 SVG。按 100% 比例打印可保留实际的毫米间距。 默认导入路径 `@/components/grid-paper`。
+- [文件表格](https://wheelshed.github.io/ui/r/file-table.json) — 搜索、筛选、排序并导出 CSV。 默认导入路径 `@/components/file-table`。
+- [制图纸](https://wheelshed.github.io/ui/r/grid-paper.json) — 自定义网格样式与毫米间距，导出 SVG。 默认导入路径 `@/components/grid-paper`。
 
 ## 组件列表
 
-- [按钮 Button](https://wheelshed.github.io/ui/r/button.json) — 触发操作、提交表单或打开链接。 导入路径 `@wheelshed/ui/button`。[文档](https://wheelshed.github.io/ui/docs/components/button/index.md)。
-- [切换按钮 Toggle](https://wheelshed.github.io/ui/r/toggle.json) — 切换一个选项，并显示当前是否开启。 导入路径 `@wheelshed/ui/toggle`。[文档](https://wheelshed.github.io/ui/docs/components/toggle/index.md)。
-- [切换按钮组 Toggle Group](https://wheelshed.github.io/ui/r/toggle-group.json) — 在一组按钮中选择一种或多种模式。 导入路径 `@wheelshed/ui/toggle-group`。[文档](https://wheelshed.github.io/ui/docs/components/toggle-group/index.md)。
-- [工具栏 Toolbar](https://wheelshed.github.io/ui/r/toolbar.json) — 用 Tab 聚焦工具栏，再用方向键在操作之间移动。 导入路径 `@wheelshed/ui/toolbar`。[文档](https://wheelshed.github.io/ui/docs/components/toolbar/index.md)。
-- [表单字段 Field](https://wheelshed.github.io/ui/r/field.json) — 将控件与标签、提示和校验信息关联。 导入路径 `@wheelshed/ui/field`。[文档](https://wheelshed.github.io/ui/docs/components/field/index.md)。
-- [字段组 Fieldset](https://wheelshed.github.io/ui/r/fieldset.json) — 用图例为一组相关控件命名。 导入路径 `@wheelshed/ui/fieldset`。[文档](https://wheelshed.github.io/ui/docs/components/fieldset/index.md)。
-- [表单 Form](https://wheelshed.github.io/ui/r/form.json) — 统一校验各个字段，并在通过后处理提交值。 导入路径 `@wheelshed/ui/form`。[文档](https://wheelshed.github.io/ui/docs/components/form/index.md)。
-- [输入框 Input](https://wheelshed.github.io/ui/r/input.json) — 使用原生输入类型和校验规则收集单行文本。 导入路径 `@wheelshed/ui/input`。[文档](https://wheelshed.github.io/ui/docs/components/input/index.md)。
-- [数字输入框 Number Field](https://wheelshed.github.io/ui/r/number-field.json) — 输入数字、拖动标签或按步长调整数值。 导入路径 `@wheelshed/ui/number-field`。[文档](https://wheelshed.github.io/ui/docs/components/number-field/index.md)。
-- [验证码 OTP Field](https://wheelshed.github.io/ui/r/otp-field.json) — 在分格输入框中键入或粘贴一次性验证码。 导入路径 `@wheelshed/ui/otp-field`。[文档](https://wheelshed.github.io/ui/docs/components/otp-field/index.md)。
-- [密码框 Password Field](https://wheelshed.github.io/ui/r/password-field.json) — 允许用户在提交前查看或隐藏密码。 导入路径 `@wheelshed/ui/password-field`。[文档](https://wheelshed.github.io/ui/docs/components/password-field/index.md)。
-- [多行文本框 Textarea](https://wheelshed.github.io/ui/r/textarea.json) — 编辑多行纯文本，也可以配合 Field 进行校验。 导入路径 `@wheelshed/ui/textarea`。[文档](https://wheelshed.github.io/ui/docs/components/textarea/index.md)。
-- [自动补全 Autocomplete](https://wheelshed.github.io/ui/r/autocomplete.json) — 输入时显示建议，也允许保留列表之外的内容。 导入路径 `@wheelshed/ui/autocomplete`。[文档](https://wheelshed.github.io/ui/docs/components/autocomplete/index.md)。
-- [复选框 Checkbox](https://wheelshed.github.io/ui/r/checkbox.json) — 单独勾选一个选项，或显示部分选中的状态。 导入路径 `@wheelshed/ui/checkbox`。[文档](https://wheelshed.github.io/ui/docs/components/checkbox/index.md)。
-- [复选框组 Checkbox Group](https://wheelshed.github.io/ui/r/checkbox-group.json) — 用一个数组管理多个复选框的选中值。 导入路径 `@wheelshed/ui/checkbox-group`。[文档](https://wheelshed.github.io/ui/docs/components/checkbox-group/index.md)。
-- [组合框 Combobox](https://wheelshed.github.io/ui/r/combobox.json) — 按关键词筛选列表，再选择一项或多项。 导入路径 `@wheelshed/ui/combobox`。[文档](https://wheelshed.github.io/ui/docs/components/combobox/index.md)。
-- [列表框 Listbox](https://wheelshed.github.io/ui/r/listbox.json) — 让用户直接在展开的列表中选择。 导入路径 `@wheelshed/ui/listbox`。[文档](https://wheelshed.github.io/ui/docs/components/listbox/index.md)。
-- [单选按钮 Radio](https://wheelshed.github.io/ui/r/radio.json) — 在 Radio Group 中表示一个互斥选项。 导入路径 `@wheelshed/ui/radio`。[文档](https://wheelshed.github.io/ui/docs/components/radio/index.md)。
-- [单选组 Radio Group](https://wheelshed.github.io/ui/r/radio-group.json) — 从一组可见的选项中选择一项。 导入路径 `@wheelshed/ui/radio-group`。[文档](https://wheelshed.github.io/ui/docs/components/radio-group/index.md)。
-- [下拉选择 Select](https://wheelshed.github.io/ui/r/select.json) — 从下拉列表中选择已有选项。 导入路径 `@wheelshed/ui/select`。[文档](https://wheelshed.github.io/ui/docs/components/select/index.md)。
-- [滑块 Slider](https://wheelshed.github.io/ui/r/slider.json) — 拖动滑块或使用方向键调整单个数值或区间。 导入路径 `@wheelshed/ui/slider`。[文档](https://wheelshed.github.io/ui/docs/components/slider/index.md)。
-- [开关 Switch](https://wheelshed.github.io/ui/r/switch.json) — 切换一项立即生效的设置。 导入路径 `@wheelshed/ui/switch`。[文档](https://wheelshed.github.io/ui/docs/components/switch/index.md)。
-- [确认对话框 Alert Dialog](https://wheelshed.github.io/ui/r/alert-dialog.json) — 在执行重要操作之前请用户确认。 导入路径 `@wheelshed/ui/alert-dialog`。[文档](https://wheelshed.github.io/ui/docs/components/alert-dialog/index.md)。
-- [上下文菜单 Context Menu](https://wheelshed.github.io/ui/r/context-menu.json) — 右键点击或长按对象，显示针对该对象的操作。 导入路径 `@wheelshed/ui/context-menu`。[文档](https://wheelshed.github.io/ui/docs/components/context-menu/index.md)。
-- [对话框 Dialog](https://wheelshed.github.io/ui/r/dialog.json) — 让用户留在当前页面，专注完成一项操作。 导入路径 `@wheelshed/ui/dialog`。[文档](https://wheelshed.github.io/ui/docs/components/dialog/index.md)。
-- [抽屉 Drawer](https://wheelshed.github.io/ui/r/drawer.json) — 从屏幕边缘展开面板，滑动即可关闭。 导入路径 `@wheelshed/ui/drawer`。[文档](https://wheelshed.github.io/ui/docs/components/drawer/index.md)。
-- [菜单 Menu](https://wheelshed.github.io/ui/r/menu.json) — 在可用键盘操作的浮层中提供命令、链接和偏好设置。 导入路径 `@wheelshed/ui/menu`。[文档](https://wheelshed.github.io/ui/docs/components/menu/index.md)。
-- [弹出面板 Popover](https://wheelshed.github.io/ui/r/popover.json) — 在触发按钮旁显示可交互的小面板。 导入路径 `@wheelshed/ui/popover`。[文档](https://wheelshed.github.io/ui/docs/components/popover/index.md)。
-- [预览卡片 Preview Card](https://wheelshed.github.io/ui/r/preview-card.json) — 悬停或用键盘聚焦链接时，预览链接指向的内容。 导入路径 `@wheelshed/ui/preview-card`。[文档](https://wheelshed.github.io/ui/docs/components/preview-card/index.md)。
-- [工具提示 Tooltip](https://wheelshed.github.io/ui/r/tooltip.json) — 悬停或用键盘聚焦时，简短说明控件的用途。 导入路径 `@wheelshed/ui/tooltip`。[文档](https://wheelshed.github.io/ui/docs/components/tooltip/index.md)。
-- [手风琴 Accordion](https://wheelshed.github.io/ui/r/accordion.json) — 按需展开一个或多个内容区块。 导入路径 `@wheelshed/ui/accordion`。[文档](https://wheelshed.github.io/ui/docs/components/accordion/index.md)。
-- [折叠面板 Collapsible](https://wheelshed.github.io/ui/r/collapsible.json) — 按需显示或收起补充信息。 导入路径 `@wheelshed/ui/collapsible`。[文档](https://wheelshed.github.io/ui/docs/components/collapsible/index.md)。
-- [菜单栏 Menubar](https://wheelshed.github.io/ui/r/menubar.json) — 用方向键在相邻的应用菜单之间切换。 导入路径 `@wheelshed/ui/menubar`。[文档](https://wheelshed.github.io/ui/docs/components/menubar/index.md)。
-- [导航菜单 Navigation Menu](https://wheelshed.github.io/ui/r/navigation-menu.json) — 将站点链接分组，显示在共享的下拉面板中。 导入路径 `@wheelshed/ui/navigation-menu`。[文档](https://wheelshed.github.io/ui/docs/components/navigation-menu/index.md)。
-- [选项卡 Tabs](https://wheelshed.github.io/ui/r/tabs.json) — 在同一位置切换相关视图。 导入路径 `@wheelshed/ui/tabs`。[文档](https://wheelshed.github.io/ui/docs/components/tabs/index.md)。
-- [头像 Avatar](https://wheelshed.github.io/ui/r/avatar.json) — 头像加载中或加载失败时显示备用内容。 导入路径 `@wheelshed/ui/avatar`。[文档](https://wheelshed.github.io/ui/docs/components/avatar/index.md)。
-- [徽标 Badge](https://wheelshed.github.io/ui/r/badge.json) — 用简短文字标注状态或分类。 导入路径 `@wheelshed/ui/badge`。[文档](https://wheelshed.github.io/ui/docs/components/badge/index.md)。
-- [卡片 Card](https://wheelshed.github.io/ui/r/card.json) — 将相关内容和操作放在一个容器内。 导入路径 `@wheelshed/ui/card`。[文档](https://wheelshed.github.io/ui/docs/components/card/index.md)。
-- [按键 Kbd](https://wheelshed.github.io/ui/r/kbd.json) — 在操作旁标出对应的快捷键。 导入路径 `@wheelshed/ui/kbd`。[文档](https://wheelshed.github.io/ui/docs/components/kbd/index.md)。
-- [滚动区域 Scroll Area](https://wheelshed.github.io/ui/r/scroll-area.json) — 在限定区域内使用原生滚动浏览内容。 导入路径 `@wheelshed/ui/scroll-area`。[文档](https://wheelshed.github.io/ui/docs/components/scroll-area/index.md)。
-- [分隔线 Separator](https://wheelshed.github.io/ui/r/separator.json) — 用水平或垂直分隔线区分相邻内容。 导入路径 `@wheelshed/ui/separator`。[文档](https://wheelshed.github.io/ui/docs/components/separator/index.md)。
-- [表格 Table](https://wheelshed.github.io/ui/r/table.json) — 使用支持横向滚动的原生表格对比多行数据。 导入路径 `@wheelshed/ui/table`。[文档](https://wheelshed.github.io/ui/docs/components/table/index.md)。
-- [提示信息 Alert](https://wheelshed.github.io/ui/r/alert.json) — 将重要提示保留在相关内容旁。 导入路径 `@wheelshed/ui/alert`。[文档](https://wheelshed.github.io/ui/docs/components/alert/index.md)。
-- [计量条 Meter](https://wheelshed.github.io/ui/r/meter.json) — 显示已知范围内的度量值，例如已用存储空间。 导入路径 `@wheelshed/ui/meter`。[文档](https://wheelshed.github.io/ui/docs/components/meter/index.md)。
-- [进度条 Progress](https://wheelshed.github.io/ui/r/progress.json) — 显示任务完成比例，或在总量未知时显示进行中。 导入路径 `@wheelshed/ui/progress`。[文档](https://wheelshed.github.io/ui/docs/components/progress/index.md)。
-- [骨架屏 Skeleton](https://wheelshed.github.io/ui/r/skeleton.json) — 在数据加载期间预留内容空间。 导入路径 `@wheelshed/ui/skeleton`。[文档](https://wheelshed.github.io/ui/docs/components/skeleton/index.md)。
-- [加载指示器 Spinner](https://wheelshed.github.io/ui/r/spinner.json) — 在没有具体百分比时表示操作仍在进行。 导入路径 `@wheelshed/ui/spinner`。[文档](https://wheelshed.github.io/ui/docs/components/spinner/index.md)。
-- [通知 Toast](https://wheelshed.github.io/ui/r/toast.json) — 短暂显示操作反馈，可附带撤销等后续操作。 导入路径 `@wheelshed/ui/toast`。[文档](https://wheelshed.github.io/ui/docs/components/toast/index.md)。
-- [点阵画布 Drafting Canvas](https://wheelshed.github.io/ui/r/drafting-canvas.json) — 为图形或编辑器提供间距为 24 像素的点阵参考。 导入路径 `@wheelshed/ui/drafting-canvas`。[文档](https://wheelshed.github.io/ui/docs/components/drafting-canvas/index.md)。
-- [标尺框 Ruler Frame](https://wheelshed.github.io/ui/r/ruler-frame.json) — 在画布顶部和左侧显示参考刻度。 导入路径 `@wheelshed/ui/ruler-frame`。[文档](https://wheelshed.github.io/ui/docs/components/ruler-frame/index.md)。
-- [状态点 Status Dot](https://wheelshed.github.io/ui/r/status-dot.json) — 在状态文字旁标出对应的颜色。 导入路径 `@wheelshed/ui/status-dot`。[文档](https://wheelshed.github.io/ui/docs/components/status-dot/index.md)。
+- [按钮 Button](https://wheelshed.github.io/ui/r/button.json) — 触发操作或打开链接。 导入路径 `@wheelshed/ui/button`。[文档](https://wheelshed.github.io/ui/docs/components/button/index.md)。
+- [切换按钮 Toggle](https://wheelshed.github.io/ui/r/toggle.json) — 切换单个开关状态。 导入路径 `@wheelshed/ui/toggle`。[文档](https://wheelshed.github.io/ui/docs/components/toggle/index.md)。
+- [切换按钮组 Toggle Group](https://wheelshed.github.io/ui/r/toggle-group.json) — 在一组按钮中切换模式。 导入路径 `@wheelshed/ui/toggle-group`。[文档](https://wheelshed.github.io/ui/docs/components/toggle-group/index.md)。
+- [工具栏 Toolbar](https://wheelshed.github.io/ui/r/toolbar.json) — 支持方向键移动的操作栏。 导入路径 `@wheelshed/ui/toolbar`。[文档](https://wheelshed.github.io/ui/docs/components/toolbar/index.md)。
+- [表单字段 Field](https://wheelshed.github.io/ui/r/field.json) — 关联标签、提示与校验。 导入路径 `@wheelshed/ui/field`。[文档](https://wheelshed.github.io/ui/docs/components/field/index.md)。
+- [字段组 Fieldset](https://wheelshed.github.io/ui/r/fieldset.json) — 为相关控件分组并命名。 导入路径 `@wheelshed/ui/fieldset`。[文档](https://wheelshed.github.io/ui/docs/components/fieldset/index.md)。
+- [表单 Form](https://wheelshed.github.io/ui/r/form.json) — 统一校验并提交字段值。 导入路径 `@wheelshed/ui/form`。[文档](https://wheelshed.github.io/ui/docs/components/form/index.md)。
+- [输入框 Input](https://wheelshed.github.io/ui/r/input.json) — 单行文本输入。 导入路径 `@wheelshed/ui/input`。[文档](https://wheelshed.github.io/ui/docs/components/input/index.md)。
+- [数字输入框 Number Field](https://wheelshed.github.io/ui/r/number-field.json) — 输入或按步长调节数值。 导入路径 `@wheelshed/ui/number-field`。[文档](https://wheelshed.github.io/ui/docs/components/number-field/index.md)。
+- [验证码 OTP Field](https://wheelshed.github.io/ui/r/otp-field.json) — 分格输入一次性验证码。 导入路径 `@wheelshed/ui/otp-field`。[文档](https://wheelshed.github.io/ui/docs/components/otp-field/index.md)。
+- [密码框 Password Field](https://wheelshed.github.io/ui/r/password-field.json) — 支持显隐切换的密码输入。 导入路径 `@wheelshed/ui/password-field`。[文档](https://wheelshed.github.io/ui/docs/components/password-field/index.md)。
+- [多行文本框 Textarea](https://wheelshed.github.io/ui/r/textarea.json) — 多行纯文本输入。 导入路径 `@wheelshed/ui/textarea`。[文档](https://wheelshed.github.io/ui/docs/components/textarea/index.md)。
+- [自动补全 Autocomplete](https://wheelshed.github.io/ui/r/autocomplete.json) — 输入建议，支持自由文本。 导入路径 `@wheelshed/ui/autocomplete`。[文档](https://wheelshed.github.io/ui/docs/components/autocomplete/index.md)。
+- [复选框 Checkbox](https://wheelshed.github.io/ui/r/checkbox.json) — 勾选选项，支持半选。 导入路径 `@wheelshed/ui/checkbox`。[文档](https://wheelshed.github.io/ui/docs/components/checkbox/index.md)。
+- [复选框组 Checkbox Group](https://wheelshed.github.io/ui/r/checkbox-group.json) — 统一管理多个复选值。 导入路径 `@wheelshed/ui/checkbox-group`。[文档](https://wheelshed.github.io/ui/docs/components/checkbox-group/index.md)。
+- [组合框 Combobox](https://wheelshed.github.io/ui/r/combobox.json) — 搜索筛选并单选或多选。 导入路径 `@wheelshed/ui/combobox`。[文档](https://wheelshed.github.io/ui/docs/components/combobox/index.md)。
+- [列表框 Listbox](https://wheelshed.github.io/ui/r/listbox.json) — 直接展开的可选列表。 导入路径 `@wheelshed/ui/listbox`。[文档](https://wheelshed.github.io/ui/docs/components/listbox/index.md)。
+- [单选按钮 Radio](https://wheelshed.github.io/ui/r/radio.json) — 单选组内的互斥选项。 导入路径 `@wheelshed/ui/radio`。[文档](https://wheelshed.github.io/ui/docs/components/radio/index.md)。
+- [单选组 Radio Group](https://wheelshed.github.io/ui/r/radio-group.json) — 从可见选项中单选。 导入路径 `@wheelshed/ui/radio-group`。[文档](https://wheelshed.github.io/ui/docs/components/radio-group/index.md)。
+- [下拉选择 Select](https://wheelshed.github.io/ui/r/select.json) — 从下拉列表选择选项。 导入路径 `@wheelshed/ui/select`。[文档](https://wheelshed.github.io/ui/docs/components/select/index.md)。
+- [滑块 Slider](https://wheelshed.github.io/ui/r/slider.json) — 调节单个数值或区间。 导入路径 `@wheelshed/ui/slider`。[文档](https://wheelshed.github.io/ui/docs/components/slider/index.md)。
+- [开关 Switch](https://wheelshed.github.io/ui/r/switch.json) — 立即生效的二元开关。 导入路径 `@wheelshed/ui/switch`。[文档](https://wheelshed.github.io/ui/docs/components/switch/index.md)。
+- [确认对话框 Alert Dialog](https://wheelshed.github.io/ui/r/alert-dialog.json) — 重要操作的二次确认。 导入路径 `@wheelshed/ui/alert-dialog`。[文档](https://wheelshed.github.io/ui/docs/components/alert-dialog/index.md)。
+- [上下文菜单 Context Menu](https://wheelshed.github.io/ui/r/context-menu.json) — 右键或长按触发的操作菜单。 导入路径 `@wheelshed/ui/context-menu`。[文档](https://wheelshed.github.io/ui/docs/components/context-menu/index.md)。
+- [对话框 Dialog](https://wheelshed.github.io/ui/r/dialog.json) — 当前页面内的专注弹窗。 导入路径 `@wheelshed/ui/dialog`。[文档](https://wheelshed.github.io/ui/docs/components/dialog/index.md)。
+- [抽屉 Drawer](https://wheelshed.github.io/ui/r/drawer.json) — 边缘滑出且可滑动关闭的面板。 导入路径 `@wheelshed/ui/drawer`。[文档](https://wheelshed.github.io/ui/docs/components/drawer/index.md)。
+- [菜单 Menu](https://wheelshed.github.io/ui/r/menu.json) — 命令、链接与选项浮层。 导入路径 `@wheelshed/ui/menu`。[文档](https://wheelshed.github.io/ui/docs/components/menu/index.md)。
+- [弹出面板 Popover](https://wheelshed.github.io/ui/r/popover.json) — 触发器旁的可交互浮层。 导入路径 `@wheelshed/ui/popover`。[文档](https://wheelshed.github.io/ui/docs/components/popover/index.md)。
+- [预览卡片 Preview Card](https://wheelshed.github.io/ui/r/preview-card.json) — 悬停或聚焦链接时显示预览。 导入路径 `@wheelshed/ui/preview-card`。[文档](https://wheelshed.github.io/ui/docs/components/preview-card/index.md)。
+- [工具提示 Tooltip](https://wheelshed.github.io/ui/r/tooltip.json) — 控件的简短说明提示。 导入路径 `@wheelshed/ui/tooltip`。[文档](https://wheelshed.github.io/ui/docs/components/tooltip/index.md)。
+- [手风琴 Accordion](https://wheelshed.github.io/ui/r/accordion.json) — 可折叠的内容区块列表。 导入路径 `@wheelshed/ui/accordion`。[文档](https://wheelshed.github.io/ui/docs/components/accordion/index.md)。
+- [折叠面板 Collapsible](https://wheelshed.github.io/ui/r/collapsible.json) — 展开或收起补充内容。 导入路径 `@wheelshed/ui/collapsible`。[文档](https://wheelshed.github.io/ui/docs/components/collapsible/index.md)。
+- [菜单栏 Menubar](https://wheelshed.github.io/ui/r/menubar.json) — 横向排列的应用菜单栏。 导入路径 `@wheelshed/ui/menubar`。[文档](https://wheelshed.github.io/ui/docs/components/menubar/index.md)。
+- [导航菜单 Navigation Menu](https://wheelshed.github.io/ui/r/navigation-menu.json) — 分组站点链接的下拉导航。 导入路径 `@wheelshed/ui/navigation-menu`。[文档](https://wheelshed.github.io/ui/docs/components/navigation-menu/index.md)。
+- [选项卡 Tabs](https://wheelshed.github.io/ui/r/tabs.json) — 同位置切换相关视图。 导入路径 `@wheelshed/ui/tabs`。[文档](https://wheelshed.github.io/ui/docs/components/tabs/index.md)。
+- [头像 Avatar](https://wheelshed.github.io/ui/r/avatar.json) — 带回退文本的用户头像。 导入路径 `@wheelshed/ui/avatar`。[文档](https://wheelshed.github.io/ui/docs/components/avatar/index.md)。
+- [徽标 Badge](https://wheelshed.github.io/ui/r/badge.json) — 简短的状态或分类标签。 导入路径 `@wheelshed/ui/badge`。[文档](https://wheelshed.github.io/ui/docs/components/badge/index.md)。
+- [卡片 Card](https://wheelshed.github.io/ui/r/card.json) — 归拢相关内容与操作。 导入路径 `@wheelshed/ui/card`。[文档](https://wheelshed.github.io/ui/docs/components/card/index.md)。
+- [按键 Kbd](https://wheelshed.github.io/ui/r/kbd.json) — 标注快捷键组合。 导入路径 `@wheelshed/ui/kbd`。[文档](https://wheelshed.github.io/ui/docs/components/kbd/index.md)。
+- [滚动区域 Scroll Area](https://wheelshed.github.io/ui/r/scroll-area.json) — 带自定义滚动条的容器。 导入路径 `@wheelshed/ui/scroll-area`。[文档](https://wheelshed.github.io/ui/docs/components/scroll-area/index.md)。
+- [分隔线 Separator](https://wheelshed.github.io/ui/r/separator.json) — 水平或垂直分隔内容。 导入路径 `@wheelshed/ui/separator`。[文档](https://wheelshed.github.io/ui/docs/components/separator/index.md)。
+- [表格 Table](https://wheelshed.github.io/ui/r/table.json) — 支持横向滚动的数据表格。 导入路径 `@wheelshed/ui/table`。[文档](https://wheelshed.github.io/ui/docs/components/table/index.md)。
+- [提示信息 Alert](https://wheelshed.github.io/ui/r/alert.json) — 内联展示重要状态提示。 导入路径 `@wheelshed/ui/alert`。[文档](https://wheelshed.github.io/ui/docs/components/alert/index.md)。
+- [计量条 Meter](https://wheelshed.github.io/ui/r/meter.json) — 展示已知范围内的度量值。 导入路径 `@wheelshed/ui/meter`。[文档](https://wheelshed.github.io/ui/docs/components/meter/index.md)。
+- [进度条 Progress](https://wheelshed.github.io/ui/r/progress.json) — 展示任务完成比例或进行中。 导入路径 `@wheelshed/ui/progress`。[文档](https://wheelshed.github.io/ui/docs/components/progress/index.md)。
+- [骨架屏 Skeleton](https://wheelshed.github.io/ui/r/skeleton.json) — 加载期间的占位轮廓。 导入路径 `@wheelshed/ui/skeleton`。[文档](https://wheelshed.github.io/ui/docs/components/skeleton/index.md)。
+- [加载指示器 Spinner](https://wheelshed.github.io/ui/r/spinner.json) — 表示操作正在进行。 导入路径 `@wheelshed/ui/spinner`。[文档](https://wheelshed.github.io/ui/docs/components/spinner/index.md)。
+- [通知 Toast](https://wheelshed.github.io/ui/r/toast.json) — 短暂反馈，可附带操作按钮。 导入路径 `@wheelshed/ui/toast`。[文档](https://wheelshed.github.io/ui/docs/components/toast/index.md)。
+- [点阵画布 Drafting Canvas](https://wheelshed.github.io/ui/r/drafting-canvas.json) — 24px 间距点阵参考画布。 导入路径 `@wheelshed/ui/drafting-canvas`。[文档](https://wheelshed.github.io/ui/docs/components/drafting-canvas/index.md)。
+- [标尺框 Ruler Frame](https://wheelshed.github.io/ui/r/ruler-frame.json) — 顶部与左侧参考刻度框。 导入路径 `@wheelshed/ui/ruler-frame`。[文档](https://wheelshed.github.io/ui/docs/components/ruler-frame/index.md)。
+- [状态点 Status Dot](https://wheelshed.github.io/ui/r/status-dot.json) — 轻量语义状态指示点。 导入路径 `@wheelshed/ui/status-dot`。[文档](https://wheelshed.github.io/ui/docs/components/status-dot/index.md)。

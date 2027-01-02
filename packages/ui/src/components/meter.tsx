@@ -42,7 +42,7 @@ export function MeterTrack({ className, notches = 4, children, ...props }: Meter
   return (
     <MeterPrimitive.Track
       data-slot="meter-track"
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-ws-rule", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-ws-surface", className)}
       {...props}
     >
       {children ?? <MeterIndicator />}
@@ -52,7 +52,7 @@ export function MeterTrack({ className, notches = 4, children, ...props }: Meter
           className="pointer-events-none absolute inset-0 flex justify-evenly"
         >
           {Array.from({ length: notches - 1 }).map((_, i) => (
-            <span key={i} className="h-full w-px bg-ws-bg/70" />
+            <span key={i} className="h-full w-px bg-ws-bg/80" />
           ))}
         </div>
       ) : null}

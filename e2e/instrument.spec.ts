@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { drawingHref, homeHref } from "../apps/docs/src/docs/distribution";
+import { drawingHref } from "../apps/docs/src/docs/distribution";
 import { defaults, drawingQuery, parseDrawing } from "../apps/docs/src/docs/drawing";
 import { expect, test } from "./fixture";
 
@@ -22,7 +22,7 @@ test("only valid, non-default drawing settings are shared", () => {
 });
 
 test("turn the drawing, undo a drag and export the same measured profile", async ({ page }) => {
-  await page.goto(homeHref);
+  await page.goto(drawingHref);
   const slider = page.getByRole("slider", { name: "旋转角度" });
   const handle = page.locator(".wheel-handle");
   await expect(handle).toBeVisible();
@@ -51,7 +51,6 @@ test("turn the drawing, undo a drag and export the same measured profile", async
   await expect(page.getByRole("img", { name: /63 mm/ })).toBeVisible();
   await page.getByRole("switch", { name: "辅助线" }).click();
   await page.getByRole("switch", { name: "尺寸标注" }).click();
-  await page.getByRole("link", { name: "打开工作台" }).click();
   await expect(page).toHaveURL(/bench\/\?angle=108&mm=63&construction=0&bounds=0$/);
   await page.reload();
   await expect(slider).toHaveValue("108");
@@ -83,12 +82,16 @@ test("play is opt-in, and manual adjustments stop the turn", async ({ page }) =>
 test.describe("pocket workbench", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: "reduce" });
   test("the parts and group install are a tap from the drawing", async ({ page }) => {
-    await page.goto(homeHref);
+    await page.goto(drawingHref);
     const parts = page.getByRole("button", { name: "使用的组件" });
     const install = page.getByRole("link", { name: "安装这 6 个" });
     await expect(install).toBeInViewport({ ratio: 1 });
     await expect(parts).toHaveAttribute("aria-expanded", "false");
-    for (const target of [parts, install, page.getByRole("button", { name: "重置几何参数" })]) {
+    for (const target of [
+      parts,
+      install,
+      page.getByRole("button", { name: "重置", exact: true }),
+    ]) {
       const box = (await target.boundingBox())!;
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
     }
@@ -100,7 +103,7 @@ test.describe("pocket workbench", () => {
     await expect(page.getByRole("button", { name: "复制命令" })).toBeInViewport();
   });
   test("unit, dimensions and drawing stay usable on touch", async ({ page }) => {
-    await page.goto(homeHref);
+    await page.goto(drawingHref);
     const unit = page.getByRole("combobox", { name: /单位/ });
     await expect(unit).toBeInViewport();
     await expect(unit).toContainText("mm");
@@ -110,12 +113,8 @@ test.describe("pocket workbench", () => {
     await expect(page.getByRole("img", { name: /1.94 in/ })).toBeInViewport();
     await page.getByRole("switch", { name: "尺寸标注" }).tap();
     await expect(page.locator(".wheel text")).toHaveCount(0);
-    await page.getByRole("button", { name: "重置几何参数" }).tap();
+    await page.getByRole("button", { name: "重置", exact: true }).tap();
     await expect(page.locator(".wheel text")).toHaveText("48 mm");
-    await expect(page.getByRole("link", { name: "打开工作台" })).toHaveAttribute(
-      "href",
-      drawingHref,
-    );
   });
 });
 
@@ -126,7 +125,7 @@ test.describe("native touch gestures", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "Native multi-event touch input requires CDP.");
-    await page.goto(homeHref);
+    await page.goto(drawingHref);
     const handle = page.locator(".wheel-handle");
     await expect(handle).toBeVisible();
     await page.evaluate(() => document.fonts.ready);

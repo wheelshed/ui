@@ -8,7 +8,7 @@ import {
   Link2,
 } from "lucide-react";
 import { type ReactNode, Suspense, use, useEffect, useLayoutEffect, useState } from "react";
-import { displayTitle, type Entry, GROUPS, partNumber } from "../docs/catalog";
+import { displayTitle, type Entry, GROUPS } from "../docs/catalog";
 import { collectionHref } from "../docs/collection";
 import { configure, controls, type Settings } from "../docs/controls";
 import { catalogHref } from "../docs/distribution";
@@ -44,14 +44,14 @@ function ApiTable({ entry, props }: { entry: Entry; props: Prop[] }) {
   const base = baseHref(entry);
   return (
     <>
-      <p className="note">
-        以下是常用属性。带前缀的属性属于对应的子组件。{" "}
-        {base && (
+      {base && (
+        <p className="note">
+          常用属性，完整列表见{" "}
           <a href={base} className="text-link" rel="noreferrer" target="_blank">
-            完整的 Base UI API ↗
+            Base UI API ↗
           </a>
-        )}
-      </p>
+        </p>
+      )}
       <div className="api-table">
         <table>
           <caption className="sr-only">{displayTitle(entry)} 属性</caption>
@@ -169,15 +169,9 @@ function Layout({
               </a>
               <ChevronRight className="size-3.5 text-ws-label" />
               {component ? (
-                <>
-                  <a
-                    href={collectionHref({ group: component.group })}
-                    className="hover:text-ws-ink"
-                  >
-                    {GROUPS[component.group]}
-                  </a>
-                  <span className="doc-number">{partNumber(component.slug)}</span>
-                </>
+                <a href={collectionHref({ group: component.group })} className="hover:text-ws-ink">
+                  {GROUPS[component.group]}
+                </a>
               ) : (
                 <span>快速上手</span>
               )}
@@ -293,6 +287,7 @@ function ComponentPage({ route, entry }: PageProps & { entry: Entry }) {
       <CopyButton
         showLabel
         label="复制 Markdown"
+        className="border-transparent bg-transparent text-ws-muted shadow-none hover:bg-ws-surface hover:text-ws-ink"
         key={current}
         text={markdown(entry, [current, ...sources.slice(1)], options, props)}
       />

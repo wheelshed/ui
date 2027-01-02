@@ -29,7 +29,7 @@ export const CATALOG: Entry[] = [
     title: "Button",
     titleZh: "按钮",
     group: "controls",
-    description: "触发操作、提交表单或打开链接。",
+    description: "触发操作或打开链接。",
     baseUiSlug: "button",
   },
   {
@@ -37,7 +37,7 @@ export const CATALOG: Entry[] = [
     title: "Toggle",
     titleZh: "切换按钮",
     group: "controls",
-    description: "切换一个选项，并显示当前是否开启。",
+    description: "切换单个开关状态。",
     baseUiSlug: "toggle",
   },
   {
@@ -45,7 +45,7 @@ export const CATALOG: Entry[] = [
     title: "Toggle Group",
     titleZh: "切换按钮组",
     group: "controls",
-    description: "在一组按钮中选择一种或多种模式。",
+    description: "在一组按钮中切换模式。",
     baseUiSlug: "toggle-group",
   },
   {
@@ -53,7 +53,7 @@ export const CATALOG: Entry[] = [
     title: "Toolbar",
     titleZh: "工具栏",
     group: "controls",
-    description: "用 Tab 聚焦工具栏，再用方向键在操作之间移动。",
+    description: "支持方向键移动的操作栏。",
     baseUiSlug: "toolbar",
   },
   {
@@ -61,7 +61,7 @@ export const CATALOG: Entry[] = [
     title: "Field",
     titleZh: "表单字段",
     group: "forms",
-    description: "将控件与标签、提示和校验信息关联。",
+    description: "关联标签、提示与校验。",
     baseUiSlug: "field",
   },
   {
@@ -69,7 +69,7 @@ export const CATALOG: Entry[] = [
     title: "Fieldset",
     titleZh: "字段组",
     group: "forms",
-    description: "用图例为一组相关控件命名。",
+    description: "为相关控件分组并命名。",
     baseUiSlug: "fieldset",
   },
   {
@@ -77,7 +77,7 @@ export const CATALOG: Entry[] = [
     title: "Form",
     titleZh: "表单",
     group: "forms",
-    description: "统一校验各个字段，并在通过后处理提交值。",
+    description: "统一校验并提交字段值。",
     baseUiSlug: "form",
   },
   {
@@ -85,7 +85,7 @@ export const CATALOG: Entry[] = [
     title: "Input",
     titleZh: "输入框",
     group: "forms",
-    description: "使用原生输入类型和校验规则收集单行文本。",
+    description: "单行文本输入。",
     baseUiSlug: "input",
   },
   {
@@ -93,7 +93,7 @@ export const CATALOG: Entry[] = [
     title: "Number Field",
     titleZh: "数字输入框",
     group: "forms",
-    description: "输入数字、拖动标签或按步长调整数值。",
+    description: "输入或按步长调节数值。",
     baseUiSlug: "number-field",
   },
   {
@@ -101,7 +101,7 @@ export const CATALOG: Entry[] = [
     title: "OTP Field",
     titleZh: "验证码",
     group: "forms",
-    description: "在分格输入框中键入或粘贴一次性验证码。",
+    description: "分格输入一次性验证码。",
     baseUiSlug: "otp-field",
   },
   {
@@ -109,7 +109,7 @@ export const CATALOG: Entry[] = [
     title: "Password Field",
     titleZh: "密码框",
     group: "forms",
-    description: "允许用户在提交前查看或隐藏密码。",
+    description: "支持显隐切换的密码输入。",
     baseUiSlug: "password-field",
   },
   {
@@ -117,7 +117,7 @@ export const CATALOG: Entry[] = [
     title: "Textarea",
     titleZh: "多行文本框",
     group: "forms",
-    description: "编辑多行纯文本，也可以配合 Field 进行校验。",
+    description: "多行纯文本输入。",
     baseUiSlug: "field",
   },
   {
@@ -125,7 +125,7 @@ export const CATALOG: Entry[] = [
     title: "Autocomplete",
     titleZh: "自动补全",
     group: "choice",
-    description: "输入时显示建议，也允许保留列表之外的内容。",
+    description: "输入建议，支持自由文本。",
     baseUiSlug: "autocomplete",
   },
   {
@@ -133,7 +133,7 @@ export const CATALOG: Entry[] = [
     title: "Checkbox",
     titleZh: "复选框",
     group: "choice",
-    description: "单独勾选一个选项，或显示部分选中的状态。",
+    description: "勾选选项，支持半选。",
     baseUiSlug: "checkbox",
   },
   {
@@ -141,7 +141,7 @@ export const CATALOG: Entry[] = [
     title: "Checkbox Group",
     titleZh: "复选框组",
     group: "choice",
-    description: "用一个数组管理多个复选框的选中值。",
+    description: "统一管理多个复选值。",
     baseUiSlug: "checkbox-group",
   },
   {
@@ -149,7 +149,7 @@ export const CATALOG: Entry[] = [
     title: "Combobox",
     titleZh: "组合框",
     group: "choice",
-    description: "按关键词筛选列表，再选择一项或多项。",
+    description: "搜索筛选并单选或多选。",
     baseUiSlug: "combobox",
   },
   {
@@ -157,7 +157,7 @@ export const CATALOG: Entry[] = [
     title: "Listbox",
     titleZh: "列表框",
     group: "choice",
-    description: "让用户直接在展开的列表中选择。",
+    description: "直接展开的可选列表。",
     baseUiSlug: "listbox",
   },
   {
@@ -165,7 +165,7 @@ export const CATALOG: Entry[] = [
     title: "Radio",
     titleZh: "单选按钮",
     group: "choice",
-    description: "在 Radio Group 中表示一个互斥选项。",
+    description: "单选组内的互斥选项。",
     baseUiSlug: "radio-group",
   },
   {
@@ -173,7 +173,7 @@ export const CATALOG: Entry[] = [
     title: "Radio Group",
     titleZh: "单选组",
     group: "choice",
-    description: "从一组可见的选项中选择一项。",
+    description: "从可见选项中单选。",
     baseUiSlug: "radio-group",
   },
   {
@@ -181,7 +181,7 @@ export const CATALOG: Entry[] = [
     title: "Select",
     titleZh: "下拉选择",
     group: "choice",
-    description: "从下拉列表中选择已有选项。",
+    description: "从下拉列表选择选项。",
     baseUiSlug: "select",
   },
   {
@@ -189,7 +189,7 @@ export const CATALOG: Entry[] = [
     title: "Slider",
     titleZh: "滑块",
     group: "choice",
-    description: "拖动滑块或使用方向键调整单个数值或区间。",
+    description: "调节单个数值或区间。",
     baseUiSlug: "slider",
   },
   {
@@ -197,7 +197,7 @@ export const CATALOG: Entry[] = [
     title: "Switch",
     titleZh: "开关",
     group: "choice",
-    description: "切换一项立即生效的设置。",
+    description: "立即生效的二元开关。",
     baseUiSlug: "switch",
   },
   {
@@ -205,7 +205,7 @@ export const CATALOG: Entry[] = [
     title: "Alert Dialog",
     titleZh: "确认对话框",
     group: "overlays",
-    description: "在执行重要操作之前请用户确认。",
+    description: "重要操作的二次确认。",
     baseUiSlug: "alert-dialog",
   },
   {
@@ -213,7 +213,7 @@ export const CATALOG: Entry[] = [
     title: "Context Menu",
     titleZh: "上下文菜单",
     group: "overlays",
-    description: "右键点击或长按对象，显示针对该对象的操作。",
+    description: "右键或长按触发的操作菜单。",
     baseUiSlug: "context-menu",
   },
   {
@@ -221,7 +221,7 @@ export const CATALOG: Entry[] = [
     title: "Dialog",
     titleZh: "对话框",
     group: "overlays",
-    description: "让用户留在当前页面，专注完成一项操作。",
+    description: "当前页面内的专注弹窗。",
     baseUiSlug: "dialog",
   },
   {
@@ -229,7 +229,7 @@ export const CATALOG: Entry[] = [
     title: "Drawer",
     titleZh: "抽屉",
     group: "overlays",
-    description: "从屏幕边缘展开面板，滑动即可关闭。",
+    description: "边缘滑出且可滑动关闭的面板。",
     baseUiSlug: "drawer",
   },
   {
@@ -237,7 +237,7 @@ export const CATALOG: Entry[] = [
     title: "Menu",
     titleZh: "菜单",
     group: "overlays",
-    description: "在可用键盘操作的浮层中提供命令、链接和偏好设置。",
+    description: "命令、链接与选项浮层。",
     baseUiSlug: "menu",
   },
   {
@@ -245,7 +245,7 @@ export const CATALOG: Entry[] = [
     title: "Popover",
     titleZh: "弹出面板",
     group: "overlays",
-    description: "在触发按钮旁显示可交互的小面板。",
+    description: "触发器旁的可交互浮层。",
     baseUiSlug: "popover",
   },
   {
@@ -253,7 +253,7 @@ export const CATALOG: Entry[] = [
     title: "Preview Card",
     titleZh: "预览卡片",
     group: "overlays",
-    description: "悬停或用键盘聚焦链接时，预览链接指向的内容。",
+    description: "悬停或聚焦链接时显示预览。",
     baseUiSlug: "preview-card",
   },
   {
@@ -261,7 +261,7 @@ export const CATALOG: Entry[] = [
     title: "Tooltip",
     titleZh: "工具提示",
     group: "overlays",
-    description: "悬停或用键盘聚焦时，简短说明控件的用途。",
+    description: "控件的简短说明提示。",
     baseUiSlug: "tooltip",
   },
   {
@@ -269,7 +269,7 @@ export const CATALOG: Entry[] = [
     title: "Accordion",
     titleZh: "手风琴",
     group: "navigation",
-    description: "按需展开一个或多个内容区块。",
+    description: "可折叠的内容区块列表。",
     baseUiSlug: "accordion",
   },
   {
@@ -277,7 +277,7 @@ export const CATALOG: Entry[] = [
     title: "Collapsible",
     titleZh: "折叠面板",
     group: "navigation",
-    description: "按需显示或收起补充信息。",
+    description: "展开或收起补充内容。",
     baseUiSlug: "collapsible",
   },
   {
@@ -285,7 +285,7 @@ export const CATALOG: Entry[] = [
     title: "Menubar",
     titleZh: "菜单栏",
     group: "navigation",
-    description: "用方向键在相邻的应用菜单之间切换。",
+    description: "横向排列的应用菜单栏。",
     baseUiSlug: "menubar",
   },
   {
@@ -293,7 +293,7 @@ export const CATALOG: Entry[] = [
     title: "Navigation Menu",
     titleZh: "导航菜单",
     group: "navigation",
-    description: "将站点链接分组，显示在共享的下拉面板中。",
+    description: "分组站点链接的下拉导航。",
     baseUiSlug: "navigation-menu",
   },
   {
@@ -301,7 +301,7 @@ export const CATALOG: Entry[] = [
     title: "Tabs",
     titleZh: "选项卡",
     group: "navigation",
-    description: "在同一位置切换相关视图。",
+    description: "同位置切换相关视图。",
     baseUiSlug: "tabs",
   },
   {
@@ -309,7 +309,7 @@ export const CATALOG: Entry[] = [
     title: "Avatar",
     titleZh: "头像",
     group: "display",
-    description: "头像加载中或加载失败时显示备用内容。",
+    description: "带回退文本的用户头像。",
     baseUiSlug: "avatar",
   },
   {
@@ -317,28 +317,28 @@ export const CATALOG: Entry[] = [
     title: "Badge",
     titleZh: "徽标",
     group: "display",
-    description: "用简短文字标注状态或分类。",
+    description: "简短的状态或分类标签。",
   },
   {
     slug: "card",
     title: "Card",
     titleZh: "卡片",
     group: "display",
-    description: "将相关内容和操作放在一个容器内。",
+    description: "归拢相关内容与操作。",
   },
   {
     slug: "kbd",
     title: "Kbd",
     titleZh: "按键",
     group: "display",
-    description: "在操作旁标出对应的快捷键。",
+    description: "标注快捷键组合。",
   },
   {
     slug: "scroll-area",
     title: "Scroll Area",
     titleZh: "滚动区域",
     group: "display",
-    description: "在限定区域内使用原生滚动浏览内容。",
+    description: "带自定义滚动条的容器。",
     baseUiSlug: "scroll-area",
   },
   {
@@ -346,7 +346,7 @@ export const CATALOG: Entry[] = [
     title: "Separator",
     titleZh: "分隔线",
     group: "display",
-    description: "用水平或垂直分隔线区分相邻内容。",
+    description: "水平或垂直分隔内容。",
     baseUiSlug: "separator",
   },
   {
@@ -354,21 +354,21 @@ export const CATALOG: Entry[] = [
     title: "Table",
     titleZh: "表格",
     group: "display",
-    description: "使用支持横向滚动的原生表格对比多行数据。",
+    description: "支持横向滚动的数据表格。",
   },
   {
     slug: "alert",
     title: "Alert",
     titleZh: "提示信息",
     group: "feedback",
-    description: "将重要提示保留在相关内容旁。",
+    description: "内联展示重要状态提示。",
   },
   {
     slug: "meter",
     title: "Meter",
     titleZh: "计量条",
     group: "feedback",
-    description: "显示已知范围内的度量值，例如已用存储空间。",
+    description: "展示已知范围内的度量值。",
     baseUiSlug: "meter",
   },
   {
@@ -376,7 +376,7 @@ export const CATALOG: Entry[] = [
     title: "Progress",
     titleZh: "进度条",
     group: "feedback",
-    description: "显示任务完成比例，或在总量未知时显示进行中。",
+    description: "展示任务完成比例或进行中。",
     baseUiSlug: "progress",
   },
   {
@@ -384,21 +384,21 @@ export const CATALOG: Entry[] = [
     title: "Skeleton",
     titleZh: "骨架屏",
     group: "feedback",
-    description: "在数据加载期间预留内容空间。",
+    description: "加载期间的占位轮廓。",
   },
   {
     slug: "spinner",
     title: "Spinner",
     titleZh: "加载指示器",
     group: "feedback",
-    description: "在没有具体百分比时表示操作仍在进行。",
+    description: "表示操作正在进行。",
   },
   {
     slug: "toast",
     title: "Toast",
     titleZh: "通知",
     group: "feedback",
-    description: "短暂显示操作反馈，可附带撤销等后续操作。",
+    description: "短暂反馈，可附带操作按钮。",
     baseUiSlug: "toast",
   },
   {
@@ -406,21 +406,21 @@ export const CATALOG: Entry[] = [
     title: "Drafting Canvas",
     titleZh: "点阵画布",
     group: "drafting",
-    description: "为图形或编辑器提供间距为 24 像素的点阵参考。",
+    description: "24px 间距点阵参考画布。",
   },
   {
     slug: "ruler-frame",
     title: "Ruler Frame",
     titleZh: "标尺框",
     group: "drafting",
-    description: "在画布顶部和左侧显示参考刻度。",
+    description: "顶部与左侧参考刻度框。",
   },
   {
     slug: "status-dot",
     title: "Status Dot",
     titleZh: "状态点",
     group: "drafting",
-    description: "在状态文字旁标出对应的颜色。",
+    description: "轻量语义状态指示点。",
   },
 ];
 

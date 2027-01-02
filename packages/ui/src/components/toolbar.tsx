@@ -8,7 +8,7 @@ export function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props) {
     <ToolbarPrimitive.Root
       data-slot="toolbar"
       className={cn(
-        "inline-flex max-w-full flex-wrap items-center gap-1 rounded-ws-sm data-[orientation=vertical]:flex-col border border-ws-rule-tick bg-ws-bg p-1",
+        "inline-flex max-w-full flex-wrap items-center gap-1 rounded-ws-md border border-ws-rule bg-ws-surface-raised p-1 shadow-ws-control data-[orientation=vertical]:flex-col",
         className,
       )}
       {...props}
@@ -31,11 +31,11 @@ export function ToolbarButton({ className, ...props }: ToolbarPrimitive.Button.P
     <ToolbarPrimitive.Button
       data-slot="toolbar-button"
       className={cn(
-        "inline-flex h-7 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-ws-sm border border-transparent px-2",
+        "inline-flex h-7 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border border-transparent px-2.5",
         "font-ws-sans text-sm font-medium text-ws-muted ws-focus",
-        "transition-[scale,border-color,color,background-color] duration-140 ease-[var(--ws-ease-out)]",
-        "hover:border-ws-rule hover:bg-ws-surface hover:text-ws-ink focus-visible:border-ws-accent focus-visible:text-ws-ink",
-        "active:scale-[0.96] data-disabled:pointer-events-none data-disabled:opacity-50",
+        "transition-[scale,color,background-color] duration-140 ease-[var(--ws-ease-out)]",
+        "hover:bg-ws-surface hover:text-ws-ink",
+        "active:scale-[0.97] data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
       {...props}
@@ -48,8 +48,8 @@ export function ToolbarLink({ className, ...props }: ToolbarPrimitive.Link.Props
     <ToolbarPrimitive.Link
       data-slot="toolbar-link"
       className={cn(
-        "inline-flex h-7 items-center px-2 font-ws-sans text-sm font-medium text-ws-muted no-underline ws-focus",
-        "transition-colors duration-150 hover:text-ws-ink focus-visible:text-ws-focus",
+        "inline-flex h-7 items-center rounded-[6px] px-2.5 font-ws-sans text-sm font-medium text-ws-muted no-underline ws-focus",
+        "transition-colors duration-140 hover:bg-ws-surface hover:text-ws-ink",
         className,
       )}
       {...props}

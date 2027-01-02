@@ -29,7 +29,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "按钮 Button",
-      "description": "触发操作、提交表单或打开链接。",
+      "description": "触发操作或打开链接。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "class-variance-authority"
@@ -51,7 +51,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "切换按钮 Toggle",
-      "description": "切换一个选项，并显示当前是否开启。",
+      "description": "切换单个开关状态。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "class-variance-authority"
@@ -71,7 +71,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "切换按钮组 Toggle Group",
-      "description": "在一组按钮中选择一种或多种模式。",
+      "description": "在一组按钮中切换模式。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -90,7 +90,7 @@
       "name": "toolbar",
       "type": "registry:ui",
       "title": "工具栏 Toolbar",
-      "description": "用 Tab 聚焦工具栏，再用方向键在操作之间移动。",
+      "description": "支持方向键移动的操作栏。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -109,7 +109,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "表单字段 Field",
-      "description": "将控件与标签、提示和校验信息关联。",
+      "description": "关联标签、提示与校验。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -128,7 +128,7 @@
       "name": "fieldset",
       "type": "registry:ui",
       "title": "字段组 Fieldset",
-      "description": "用图例为一组相关控件命名。",
+      "description": "为相关控件分组并命名。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -147,7 +147,7 @@
       "name": "form",
       "type": "registry:ui",
       "title": "表单 Form",
-      "description": "统一校验各个字段，并在通过后处理提交值。",
+      "description": "统一校验并提交字段值。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -166,7 +166,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "输入框 Input",
-      "description": "使用原生输入类型和校验规则收集单行文本。",
+      "description": "单行文本输入。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "class-variance-authority"
@@ -186,7 +186,7 @@
       "name": "number-field",
       "type": "registry:ui",
       "title": "数字输入框 Number Field",
-      "description": "输入数字、拖动标签或按步长调整数值。",
+      "description": "输入或按步长调节数值。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -206,7 +206,7 @@
       "name": "otp-field",
       "type": "registry:ui",
       "title": "验证码 OTP Field",
-      "description": "在分格输入框中键入或粘贴一次性验证码。",
+      "description": "分格输入一次性验证码。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -225,7 +225,7 @@
       "name": "password-field",
       "type": "registry:ui",
       "title": "密码框 Password Field",
-      "description": "允许用户在提交前查看或隐藏密码。",
+      "description": "支持显隐切换的密码输入。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -245,7 +245,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "多行文本框 Textarea",
-      "description": "编辑多行纯文本，也可以配合 Field 进行校验。",
+      "description": "多行纯文本输入。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -264,7 +264,7 @@
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "自动补全 Autocomplete",
-      "description": "输入时显示建议，也允许保留列表之外的内容。",
+      "description": "输入建议，支持自由文本。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -284,7 +284,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "复选框 Checkbox",
-      "description": "单独勾选一个选项，或显示部分选中的状态。",
+      "description": "勾选选项，支持半选。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -304,7 +304,7 @@
       "name": "checkbox-group",
       "type": "registry:ui",
       "title": "复选框组 Checkbox Group",
-      "description": "用一个数组管理多个复选框的选中值。",
+      "description": "统一管理多个复选值。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -323,7 +323,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "title": "组合框 Combobox",
-      "description": "按关键词筛选列表，再选择一项或多项。",
+      "description": "搜索筛选并单选或多选。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -343,9 +343,10 @@
       "name": "listbox",
       "type": "registry:ui",
       "title": "列表框 Listbox",
-      "description": "让用户直接在展开的列表中选择。",
+      "description": "直接展开的可选列表。",
       "dependencies": [
-        "@base-ui/react@1.10.0"
+        "@base-ui/react@1.10.0",
+        "lucide-react"
       ],
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
@@ -362,7 +363,7 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "单选按钮 Radio",
-      "description": "在 Radio Group 中表示一个互斥选项。",
+      "description": "单选组内的互斥选项。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -381,7 +382,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "单选组 Radio Group",
-      "description": "从一组可见的选项中选择一项。",
+      "description": "从可见选项中单选。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -400,7 +401,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "下拉选择 Select",
-      "description": "从下拉列表中选择已有选项。",
+      "description": "从下拉列表选择选项。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -420,7 +421,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "滑块 Slider",
-      "description": "拖动滑块或使用方向键调整单个数值或区间。",
+      "description": "调节单个数值或区间。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -439,7 +440,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "开关 Switch",
-      "description": "切换一项立即生效的设置。",
+      "description": "立即生效的二元开关。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -458,7 +459,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "确认对话框 Alert Dialog",
-      "description": "在执行重要操作之前请用户确认。",
+      "description": "重要操作的二次确认。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -477,7 +478,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "上下文菜单 Context Menu",
-      "description": "右键点击或长按对象，显示针对该对象的操作。",
+      "description": "右键或长按触发的操作菜单。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -497,7 +498,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "对话框 Dialog",
-      "description": "让用户留在当前页面，专注完成一项操作。",
+      "description": "当前页面内的专注弹窗。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -517,7 +518,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "抽屉 Drawer",
-      "description": "从屏幕边缘展开面板，滑动即可关闭。",
+      "description": "边缘滑出且可滑动关闭的面板。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -537,7 +538,7 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "菜单 Menu",
-      "description": "在可用键盘操作的浮层中提供命令、链接和偏好设置。",
+      "description": "命令、链接与选项浮层。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -557,7 +558,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "弹出面板 Popover",
-      "description": "在触发按钮旁显示可交互的小面板。",
+      "description": "触发器旁的可交互浮层。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -576,7 +577,7 @@
       "name": "preview-card",
       "type": "registry:ui",
       "title": "预览卡片 Preview Card",
-      "description": "悬停或用键盘聚焦链接时，预览链接指向的内容。",
+      "description": "悬停或聚焦链接时显示预览。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -595,7 +596,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "工具提示 Tooltip",
-      "description": "悬停或用键盘聚焦时，简短说明控件的用途。",
+      "description": "控件的简短说明提示。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -614,7 +615,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "手风琴 Accordion",
-      "description": "按需展开一个或多个内容区块。",
+      "description": "可折叠的内容区块列表。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -634,7 +635,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "折叠面板 Collapsible",
-      "description": "按需显示或收起补充信息。",
+      "description": "展开或收起补充内容。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -654,7 +655,7 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "菜单栏 Menubar",
-      "description": "用方向键在相邻的应用菜单之间切换。",
+      "description": "横向排列的应用菜单栏。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -673,7 +674,7 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "导航菜单 Navigation Menu",
-      "description": "将站点链接分组，显示在共享的下拉面板中。",
+      "description": "分组站点链接的下拉导航。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -693,7 +694,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "选项卡 Tabs",
-      "description": "在同一位置切换相关视图。",
+      "description": "同位置切换相关视图。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -712,7 +713,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "头像 Avatar",
-      "description": "头像加载中或加载失败时显示备用内容。",
+      "description": "带回退文本的用户头像。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "class-variance-authority"
@@ -732,7 +733,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "徽标 Badge",
-      "description": "用简短文字标注状态或分类。",
+      "description": "简短的状态或分类标签。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "class-variance-authority"
@@ -752,7 +753,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "卡片 Card",
-      "description": "将相关内容和操作放在一个容器内。",
+      "description": "归拢相关内容与操作。",
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
         "https://wheelshed.github.io/ui/r/utils.json"
@@ -768,7 +769,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "按键 Kbd",
-      "description": "在操作旁标出对应的快捷键。",
+      "description": "标注快捷键组合。",
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
         "https://wheelshed.github.io/ui/r/utils.json"
@@ -784,7 +785,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "滚动区域 Scroll Area",
-      "description": "在限定区域内使用原生滚动浏览内容。",
+      "description": "带自定义滚动条的容器。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -803,7 +804,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "分隔线 Separator",
-      "description": "用水平或垂直分隔线区分相邻内容。",
+      "description": "水平或垂直分隔内容。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -822,7 +823,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "表格 Table",
-      "description": "使用支持横向滚动的原生表格对比多行数据。",
+      "description": "支持横向滚动的数据表格。",
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
         "https://wheelshed.github.io/ui/r/utils.json"
@@ -838,7 +839,7 @@
       "name": "alert",
       "type": "registry:ui",
       "title": "提示信息 Alert",
-      "description": "将重要提示保留在相关内容旁。",
+      "description": "内联展示重要状态提示。",
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
         "https://wheelshed.github.io/ui/r/utils.json"
@@ -854,7 +855,7 @@
       "name": "meter",
       "type": "registry:ui",
       "title": "计量条 Meter",
-      "description": "显示已知范围内的度量值，例如已用存储空间。",
+      "description": "展示已知范围内的度量值。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -873,7 +874,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "进度条 Progress",
-      "description": "显示任务完成比例，或在总量未知时显示进行中。",
+      "description": "展示任务完成比例或进行中。",
       "dependencies": [
         "@base-ui/react@1.10.0"
       ],
@@ -892,7 +893,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "骨架屏 Skeleton",
-      "description": "在数据加载期间预留内容空间。",
+      "description": "加载期间的占位轮廓。",
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
         "https://wheelshed.github.io/ui/r/utils.json"
@@ -908,7 +909,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "加载指示器 Spinner",
-      "description": "在没有具体百分比时表示操作仍在进行。",
+      "description": "表示操作正在进行。",
       "dependencies": [
         "lucide-react"
       ],
@@ -927,7 +928,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "通知 Toast",
-      "description": "短暂显示操作反馈，可附带撤销等后续操作。",
+      "description": "短暂反馈，可附带操作按钮。",
       "dependencies": [
         "@base-ui/react@1.10.0",
         "lucide-react"
@@ -948,7 +949,7 @@
       "name": "drafting-canvas",
       "type": "registry:ui",
       "title": "点阵画布 Drafting Canvas",
-      "description": "为图形或编辑器提供间距为 24 像素的点阵参考。",
+      "description": "24px 间距点阵参考画布。",
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
         "https://wheelshed.github.io/ui/r/utils.json"
@@ -964,7 +965,7 @@
       "name": "ruler-frame",
       "type": "registry:ui",
       "title": "标尺框 Ruler Frame",
-      "description": "在画布顶部和左侧显示参考刻度。",
+      "description": "顶部与左侧参考刻度框。",
       "registryDependencies": [
         "https://wheelshed.github.io/ui/r/tokens.json",
         "https://wheelshed.github.io/ui/r/utils.json"
@@ -980,7 +981,7 @@
       "name": "status-dot",
       "type": "registry:ui",
       "title": "状态点 Status Dot",
-      "description": "在状态文字旁标出对应的颜色。",
+      "description": "轻量语义状态指示点。",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -999,7 +1000,7 @@
       "name": "file-table",
       "type": "registry:block",
       "title": "文件表格",
-      "description": "支持搜索、筛选与按大小排序；导出 CSV 时仅含所选行，未勾选则导出当前全部文件。",
+      "description": "搜索、筛选、排序并导出 CSV。",
       "dependencies": [
         "lucide-react"
       ],
@@ -1021,7 +1022,7 @@
       "name": "grid-paper",
       "type": "registry:block",
       "title": "制图纸",
-      "description": "选择方格、点阵或横线，下载 SVG。按 100% 比例打印可保留实际的毫米间距。",
+      "description": "自定义网格样式与毫米间距，导出 SVG。",
       "dependencies": [
         "lucide-react"
       ],

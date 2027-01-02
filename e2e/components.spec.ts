@@ -125,16 +125,16 @@ test("the workbench converts units and exports a physical-size SVG", async ({ pa
   await expect(page.getByRole("img", { name: /48 mm/ })).toBeVisible();
 });
 
-test("the home scale carries its reading to the workbench and its SVG export", async ({ page }) => {
-  await page.goto("#/");
+test("the drawing workbench preserves its angle across reloads and exports it", async ({
+  page,
+}) => {
+  await page.goto("#/bench?tool=drawing");
   const scale = page.getByRole("slider", { name: "旋转角度" });
   await expect(scale).toHaveValue("18");
   await scale.press("End");
   await scale.press("ArrowLeft");
   await expect(scale).toHaveValue("359");
-  await page.getByRole("link", { name: "打开工作台" }).click();
   await expect(page).toHaveURL(/bench\/\?angle=359$/);
-  await expect(page.locator(".bench-control").getByRole("slider")).toHaveValue("359");
   await page.reload();
   await expect(page.locator(".bench-control").getByRole("slider")).toHaveValue("359");
   const file = page.waitForEvent("download");

@@ -10,7 +10,7 @@ export function Menubar({ className, ...props }: MenubarProps) {
     <MenubarPrimitive
       data-slot="menubar"
       className={cn(
-        "inline-flex items-center gap-1 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1",
+        "inline-flex items-center gap-1 rounded-ws-md border border-ws-rule bg-ws-surface-raised p-1 shadow-ws-control",
         className,
       )}
       {...props}

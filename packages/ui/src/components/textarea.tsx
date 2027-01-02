@@ -29,7 +29,7 @@ export function Textarea({
       disabled={disabled}
       onValueChange={onValueChange}
       className={cn(
-        "ws-control min-h-20 w-full min-w-0 resize-y px-2.5 py-2 text-base placeholder:text-ws-label sm:text-sm",
+        "ws-control min-h-24 w-full min-w-0 resize-y px-3 py-2 text-base leading-relaxed placeholder:text-ws-label sm:text-sm",
         className,
       )}
       render={<textarea {...props} />}

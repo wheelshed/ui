@@ -35,19 +35,18 @@ export function NavigationMenuTrigger({
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
       className={cn(
-        "group inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-ws-sm border border-transparent px-2.5",
+        "group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-ws-sm border border-transparent px-3",
         "font-ws-sans text-sm font-medium text-ws-muted ws-focus",
-        "transition-[border-color,color,background-color] duration-150",
-        "hover:border-ws-rule hover:bg-ws-surface hover:text-ws-ink",
-        "focus-visible:border-ws-accent focus-visible:text-ws-ink",
-        "data-[popup-open]:border-ws-rule-tick data-[popup-open]:bg-ws-surface data-[popup-open]:text-ws-ink",
+        "transition-[color,background-color] duration-140",
+        "hover:bg-ws-surface hover:text-ws-ink",
+        "data-[popup-open]:bg-ws-surface data-[popup-open]:text-ws-ink",
         className,
       )}
       {...props}
     >
       {children}
       <NavigationMenuPrimitive.Icon className="inline-flex transition-transform duration-180 ease-[var(--ws-ease-out)] group-data-[popup-open]:rotate-180">
-        <ChevronDown className="size-3" strokeWidth={1.8} />
+        <ChevronDown className="size-3.5" strokeWidth={1.75} />
       </NavigationMenuPrimitive.Icon>
     </NavigationMenuPrimitive.Trigger>
   );
@@ -60,7 +59,7 @@ export function NavigationMenuLink({ className, ...props }: NavigationMenuPrimit
       className={cn(
         "block rounded-ws-sm px-2.5 py-2 text-sm text-ws-ink no-underline ws-focus",
         "transition-colors duration-140 hover:bg-ws-surface focus-visible:bg-ws-surface",
-        "data-[active]:text-ws-focus",
+        "data-[active]:font-medium data-[active]:text-ws-ink",
         className,
       )}
       {...props}

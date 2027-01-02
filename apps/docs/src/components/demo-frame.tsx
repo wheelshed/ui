@@ -1,6 +1,6 @@
 import { Button } from "@wheelshed/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
-import { ChevronDown, CodeXml, Eye, RotateCcw, Ruler } from "lucide-react";
+import { ChevronDown, RotateCcw, Ruler } from "lucide-react";
 import { type CSSProperties, useId, useState } from "react";
 import { configure, controls, type Settings } from "../docs/controls";
 import { projectPath } from "../docs/distribution";
@@ -81,12 +81,10 @@ export function DemoFrame({
     >
       <div className="example-toolbar">
         <TabsList aria-label="示例视图" className="data-[orientation=horizontal]:border-b-0">
-          <TabsTab value="preview" className="h-11 gap-1.5 px-2 sm:px-3">
-            <Eye className="hidden size-3.5 sm:block" />
+          <TabsTab value="preview" className="h-11 px-3">
             预览
           </TabsTab>
-          <TabsTab value="code" className="h-11 gap-1.5 px-2 sm:px-3">
-            <CodeXml className="hidden size-3.5 sm:block" />
+          <TabsTab value="code" className="h-11 px-3">
             代码
           </TabsTab>
         </TabsList>
@@ -136,7 +134,7 @@ export function DemoFrame({
             </Hint>
           )}
           <ProjectDownload url={url} id={id} edited={original === code ? undefined : code} />
-          <CopyButton key={code} text={code} showLabel compactLabel="复制" label="复制示例代码" />
+          <CopyButton key={code} text={code} label="复制示例代码" />
         </div>
       </div>
       <TabsPanel value="preview" keepMounted className="example-stage border-t border-ws-rule pt-0">

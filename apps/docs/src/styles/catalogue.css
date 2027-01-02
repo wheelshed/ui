@@ -92,26 +92,26 @@
   max-height: calc(100dvh - var(--header) - 2rem);
   overflow-y: auto;
 }
-.catalogue-groups h2 {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ws-label);
-  padding: 0 0.75rem 0.375rem;
-}
 .catalogue-groups button {
   justify-content: space-between;
   height: 2.25rem;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 450;
+  color: var(--ws-muted);
   border-radius: var(--ws-radius-sm);
   border: none;
   box-shadow: none;
   padding-inline: 0.75rem;
 }
+.catalogue-groups button[data-active] {
+  background: var(--ws-surface);
+  color: var(--ws-ink);
+  font-weight: 550;
+}
 .catalogue-groups button span[aria-hidden] {
   font: 0.75rem / 1 var(--ws-font-mono);
   font-variant-numeric: tabular-nums;
-  opacity: 0.7;
+  color: var(--ws-label);
 }
 .catalogue-page {
   align-self: stretch;
@@ -129,17 +129,15 @@
   border: 1px dashed var(--ws-rule-strong);
   border-radius: var(--ws-radius-md);
 }
-/* 圆角卡片网格（取代厚重蓝线表格框） */
+/* 预览优先的极简圆角卡片网格 */
 .component-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.125rem;
 }
 .sample {
-  --pad: 1.125rem;
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   border: 1px solid var(--ws-rule);
   border-radius: var(--ws-radius-md);
@@ -150,57 +148,32 @@
     border-color 150ms var(--ws-ease-out),
     box-shadow 150ms var(--ws-ease-out);
 }
+.sample-display {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 10rem;
+  min-width: 0;
+  padding: 1.75rem 1.25rem;
+  background-color: light-dark(#fafafa, #111113);
+  border-bottom: 1px solid var(--ws-rule);
+}
 .sample h3 {
-  padding: 1rem var(--pad) 0;
+  background: var(--ws-surface-raised);
 }
 .sample :where(h3) a {
   display: flex;
-  gap: 0.5rem;
-  align-items: baseline;
-  outline-offset: 4px;
-}
-.sample-meta {
-  color: var(--ws-label);
-  font: 0.75rem / 1.25 var(--ws-font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.sample :where(h3) svg {
-  margin-left: auto;
-  flex: none;
-  align-self: center;
-  color: var(--ws-label);
+  align-items: center;
+  padding: 0.75rem 1rem;
+  outline-offset: -2px;
 }
 .sample-name {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   line-height: 1.35;
-  letter-spacing: 0;
-  color: var(--ws-ink);
-}
-.sample-name span {
-  color: var(--ws-label);
-  font-size: 0.8125rem;
-  font-weight: 450;
-  margin-inline-start: 0.375rem;
-  display: inline-block;
-}
-.sample > p {
-  padding: 0 var(--pad) 0.875rem;
   color: var(--ws-muted);
-  margin-top: 0.25rem;
-  line-height: 1.6;
-  font-size: 0.8125rem;
-  text-wrap: pretty;
-}
-.sample-display {
-  display: flex;
-  align-items: center;
-  justify-content: safe center;
-  min-height: 5.5rem;
-  min-width: 0;
-  padding: 1rem var(--pad);
-  background-color: var(--ws-bg);
-  border-top: 1px solid var(--ws-rule);
+  transition: color 140ms var(--ws-ease-out);
 }
 .sample:focus-within {
   border-color: var(--ws-rule-strong);
@@ -210,17 +183,8 @@
     border-color: var(--ws-rule-strong);
     box-shadow: var(--ws-shadow-card);
   }
-  .sample :where(h3) a:hover,
-  .sample :where(h3) a:hover svg {
-    color: var(--ws-focus);
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .sample :where(h3) svg {
-    transition: transform 140ms var(--ws-ease-out);
-  }
-  .sample :where(h3) a:hover svg {
-    transform: translate(2px, -2px);
+  .sample:hover .sample-name {
+    color: var(--ws-ink);
   }
 }
 
@@ -279,8 +243,7 @@
   color: var(--ws-muted);
 }
 .picker-list li:has([data-checked]) {
-  background-color: var(--ws-accent-subtle);
-  box-shadow: inset 2px 0 var(--ws-indicator);
+  background-color: var(--ws-surface);
 }
 @media (hover: hover) {
   .picker-list li:hover {
@@ -496,12 +459,9 @@
   .catalogue-page .component-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .sample {
-    --pad: 1rem;
-  }
   .sample-display {
-    min-height: 5rem;
-    padding-block: 1rem;
+    min-height: 7.5rem;
+    padding: 1.5rem 1rem;
   }
   .part-picker {
     display: flex;
@@ -648,15 +608,9 @@
     display: inline-flex;
     align-items: center;
   }
-  .sample h3 {
-    padding-block-start: 0.5rem;
-  }
   .sample :where(h3) a {
     align-items: center;
     min-height: 2.75rem;
-  }
-  .sample > p {
-    margin-block-start: 0;
   }
 }
 @media (height < 26rem) and (width < 43rem) {

@@ -63,15 +63,13 @@ export function ProjectDownload({ url, id, edited }: { url: string; id: string; 
   return (
     <Hint label={download}>
       <Button
-        size="sm"
+        size="icon-sm"
         variant="ghost"
         aria-label={download}
         loading={!href}
         render={<a download={`wheelshed-${id}.zip`} href={href} />}
       >
         <FolderDown className="size-3.5" />
-        <span className="action-label">下载示例</span>
-        <span className="action-compact">ZIP</span>
       </Button>
     </Hint>
   );

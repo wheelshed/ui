@@ -3,7 +3,7 @@
   "name": "card",
   "type": "registry:ui",
   "title": "卡片 Card",
-  "description": "将相关内容和操作放在一个容器内。",
+  "description": "归拢相关内容与操作。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"
@@ -12,7 +12,7 @@
     {
       "path": "components/ui/card.tsx",
       "type": "registry:ui",
-      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Card({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card\"\n      className={cn(\n        \"flex flex-col gap-5 rounded-ws-md border border-ws-rule bg-ws-surface-raised py-5 text-sm text-ws-ink shadow-ws-card\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function CardHeader({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-header\" className={cn(\"grid gap-1 px-5\", className)} {...props} />;\n}\n\nexport function CardTitle({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-title\"\n      className={cn(\"text-base font-semibold tracking-tight\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardDescription({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-description\" className={cn(\"text-ws-muted\", className)} {...props} />;\n}\n\nexport function CardContent({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-content\" className={cn(\"px-5\", className)} {...props} />;\n}\n\nexport function CardFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn(\"flex flex-wrap items-center gap-2 px-5\", className)}\n      {...props}\n    />\n  );\n}\n"
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Card({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card\"\n      className={cn(\n        \"flex flex-col gap-5 rounded-ws-md border border-ws-rule bg-ws-surface-raised py-5 text-sm text-ws-ink shadow-ws-card\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function CardHeader({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-header\" className={cn(\"grid gap-1 px-5\", className)} {...props} />;\n}\n\nexport function CardTitle({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-title\"\n      className={cn(\"text-[15px] font-semibold tracking-normal text-ws-ink\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardDescription({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-description\"\n      className={cn(\"text-[13px] leading-relaxed text-ws-muted\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function CardContent({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"card-content\" className={cn(\"px-5\", className)} {...props} />;\n}\n\nexport function CardFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"card-footer\"\n      className={cn(\"flex flex-wrap items-center gap-2 px-5\", className)}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

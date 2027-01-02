@@ -1,6 +1,6 @@
 import { Button } from "@wheelshed/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@wheelshed/ui/tabs";
-import { ChevronDown, LayoutGrid, Search, Terminal, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { useRef } from "react";
 import { CATALOG } from "../docs/catalog";
 import { type Collection, collectionHref, hasMatch, readCollection } from "../docs/collection";
@@ -65,7 +65,7 @@ export default function Catalog() {
                 onKeyDown={(e) => {
                   if (e.key === "Escape") update({ query: "" });
                 }}
-                placeholder="搜索名称、用途或编号"
+                placeholder="筛选组件…"
                 className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-ws-label sm:text-sm"
               />
               {query && (
@@ -83,12 +83,8 @@ export default function Catalog() {
               )}
             </div>
             <TabsList className="catalogue-tabs" aria-label="目录视图">
-              <TabsTab value="preview">
-                <LayoutGrid className="size-4" />
-                预览
-              </TabsTab>
+              <TabsTab value="preview">预览</TabsTab>
               <TabsTab value="install">
-                <Terminal className="size-4" />
                 安装
                 {selected.length > 0 && ` (${selected.length})`}
               </TabsTab>
@@ -106,11 +102,11 @@ export default function Catalog() {
           </header>
           <div className="catalogue-body">
             <aside className="catalogue-groups" aria-label="分类">
-              <h2>分类</h2>
               {sections.map(({ id, title, count }) => (
                 <Button
                   key={id}
-                  variant={group === id ? "solid" : "ghost"}
+                  variant="ghost"
+                  data-active={group === id ? "" : undefined}
                   aria-pressed={group === id}
                   onClick={() => selectGroup(id)}
                 >

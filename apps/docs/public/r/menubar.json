@@ -3,7 +3,7 @@
   "name": "menubar",
   "type": "registry:ui",
   "title": "菜单栏 Menubar",
-  "description": "用方向键在相邻的应用菜单之间切换。",
+  "description": "横向排列的应用菜单栏。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],
@@ -15,7 +15,7 @@
     {
       "path": "components/ui/menubar.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Menubar as MenubarPrimitive } from \"@base-ui/react/menubar\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface MenubarProps extends MenubarPrimitive.Props {}\n\nexport function Menubar({ className, ...props }: MenubarProps) {\n  return (\n    <MenubarPrimitive\n      data-slot=\"menubar\"\n      className={cn(\n        \"inline-flex items-center gap-1 rounded-ws-sm border border-ws-rule-tick bg-ws-bg p-1\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Menubar as MenubarPrimitive } from \"@base-ui/react/menubar\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface MenubarProps extends MenubarPrimitive.Props {}\n\nexport function Menubar({ className, ...props }: MenubarProps) {\n  return (\n    <MenubarPrimitive\n      data-slot=\"menubar\"\n      className={cn(\n        \"inline-flex items-center gap-1 rounded-ws-md border border-ws-rule bg-ws-surface-raised p-1 shadow-ws-control\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

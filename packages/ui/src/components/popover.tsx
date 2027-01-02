@@ -53,7 +53,7 @@ export function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Pro
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
-      className={cn("m-0 font-ws-sans text-sm font-medium text-ws-ink", className)}
+      className={cn("m-0 font-ws-sans text-sm font-semibold text-ws-ink", className)}
       {...props}
     />
   );
@@ -63,7 +63,7 @@ export function PopoverDescription({ className, ...props }: PopoverPrimitive.Des
   return (
     <PopoverPrimitive.Description
       data-slot="popover-description"
-      className={cn("mt-1 mb-0 text-sm leading-relaxed text-ws-muted", className)}
+      className={cn("mt-1 mb-0 text-[13px] leading-relaxed text-ws-muted", className)}
       {...props}
     />
   );

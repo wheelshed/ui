@@ -1,7 +1,7 @@
 "use client";
 
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
-import { ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { cn } from "../lib/cn";
 
 export const ContextMenu = ContextMenuPrimitive.Root;
@@ -43,7 +43,7 @@ export function ContextMenuGroupLabel({
     <ContextMenuPrimitive.GroupLabel
       data-slot="context-menu-group-label"
       className={cn(
-        "px-2 py-1.5 font-ws-sans text-xs font-medium text-ws-muted select-none",
+        "px-2.5 py-1.5 font-ws-sans text-xs font-medium text-ws-label select-none",
         className,
       )}
       {...props}
@@ -56,8 +56,8 @@ export function ContextMenuItem({ className, ...props }: ContextMenuPrimitive.It
     <ContextMenuPrimitive.Item
       data-slot="context-menu-item"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "ws-option flex min-h-8 cursor-pointer items-center justify-between gap-3 rounded-ws-sm px-2.5 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
@@ -74,14 +74,16 @@ export function ContextMenuCheckboxItem({
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "ws-option data-[highlighted]:bg-ws-surface",
+        "ws-option flex min-h-8 cursor-pointer items-center gap-2 rounded-ws-sm px-2.5 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
     >
-      <span className="inline-flex size-3 items-center justify-center">
-        <ContextMenuPrimitive.CheckboxItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
+      <span className="inline-flex size-4 shrink-0 items-center justify-center">
+        <ContextMenuPrimitive.CheckboxItemIndicator className="inline-flex items-center justify-center text-ws-ink">
+          <Check className="size-3.5" strokeWidth={2.2} />
+        </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
       <span className="flex-1">{children}</span>
     </ContextMenuPrimitive.CheckboxItem>
@@ -97,14 +99,16 @@ export function ContextMenuRadioItem({
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "ws-option data-[highlighted]:bg-ws-surface",
+        "ws-option flex min-h-8 cursor-pointer items-center gap-2 rounded-ws-sm px-2.5 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
     >
-      <span className="inline-flex size-3 items-center justify-center">
-        <ContextMenuPrimitive.RadioItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
+      <span className="inline-flex size-4 shrink-0 items-center justify-center">
+        <ContextMenuPrimitive.RadioItemIndicator className="inline-flex items-center justify-center">
+          <span className="size-1.5 rounded-full bg-ws-accent" />
+        </ContextMenuPrimitive.RadioItemIndicator>
       </span>
       <span className="flex-1">{children}</span>
     </ContextMenuPrimitive.RadioItem>
@@ -120,14 +124,14 @@ export function ContextMenuSubmenuTrigger({
     <ContextMenuPrimitive.SubmenuTrigger
       data-slot="context-menu-submenu-trigger"
       className={cn(
-        "flex cursor-pointer items-center justify-between gap-3 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "ws-option data-[highlighted]:bg-ws-surface",
+        "ws-option flex min-h-8 cursor-pointer items-center justify-between gap-3 rounded-ws-sm px-2.5 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "data-[popup-open]:bg-ws-surface",
         className,
       )}
       {...props}
     >
       <span>{children}</span>
-      <ChevronRight className="size-3 text-ws-muted" strokeWidth={1.8} />
+      <ChevronRight className="size-3.5 text-ws-muted" strokeWidth={1.75} />
     </ContextMenuPrimitive.SubmenuTrigger>
   );
 }
@@ -139,7 +143,7 @@ export function ContextMenuSeparator({
   return (
     <ContextMenuPrimitive.Separator
       data-slot="context-menu-separator"
-      className={cn("my-1 h-px bg-ws-rule", className)}
+      className={cn("-mx-1 my-1 h-px bg-ws-rule", className)}
       {...props}
     />
   );

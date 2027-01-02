@@ -1,5 +1,5 @@
 import { readCollection } from "../apps/docs/src/docs/collection";
-import { catalogHref, homeHref, SITE } from "../apps/docs/src/docs/distribution";
+import { catalogHref, drawingHref, SITE } from "../apps/docs/src/docs/distribution";
 import { expect, test } from "./fixture";
 
 test("an install link accepts only known component ids, once each", () => {
@@ -21,7 +21,7 @@ test("open the instrument's parts, edit the selection, change manager and copy",
       },
     });
   });
-  await page.goto(homeHref);
+  await page.goto(drawingHref);
   await page.getByRole("link", { name: "安装这 6 个" }).click();
   const command = page.getByRole("region", { name: "shadcn 命令" });
   const ids = ["number-field", "select", "slider", "switch", "drafting-canvas", "ruler-frame"];

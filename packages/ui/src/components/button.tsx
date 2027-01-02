@@ -18,24 +18,24 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-ws-control-line bg-ws-surface-raised text-ws-ink shadow-ws-control hover:border-ws-rule-strong hover:bg-ws-surface/75 data-popup-open:border-ws-rule-strong data-popup-open:bg-ws-surface",
+          "border-ws-control-line bg-ws-surface-raised text-ws-ink shadow-ws-control hover:border-ws-rule-strong hover:bg-ws-surface/60 data-popup-open:border-ws-rule-strong data-popup-open:bg-ws-surface",
         solid:
-          "border-transparent bg-ws-ink text-ws-bg shadow-ws-control hover:bg-ws-ink/90 active:bg-ws-ink/85",
+          "border-ws-ink bg-ws-ink text-ws-bg shadow-[0_1px_2px_rgb(0_0_0/14%),inset_0_1px_0_rgb(255_255_255/18%)] hover:bg-ws-ink/90 active:bg-ws-ink/85",
         ghost: "border-transparent text-ws-ink hover:bg-ws-surface data-popup-open:bg-ws-surface",
         danger:
-          "border-ws-danger/45 bg-ws-surface-raised text-ws-danger shadow-ws-control hover:bg-ws-danger-subtle",
+          "border-ws-danger/35 bg-ws-surface-raised text-ws-danger shadow-ws-control hover:border-ws-danger/55 hover:bg-ws-danger-subtle",
         destructive:
-          "border-transparent bg-ws-danger text-white shadow-ws-control hover:bg-ws-danger/90",
+          "border-ws-danger bg-ws-danger text-white shadow-[0_1px_2px_rgb(0_0_0/14%),inset_0_1px_0_rgb(255_255_255/18%)] hover:bg-ws-danger/90",
         secondary:
           "border-transparent bg-ws-surface text-ws-ink hover:bg-ws-rule data-popup-open:bg-ws-rule",
-        link: "border-transparent text-ws-ink underline decoration-ws-control-line underline-offset-4 hover:decoration-current",
+        link: "border-transparent text-ws-ink underline decoration-ws-rule-strong underline-offset-4 hover:decoration-current",
       },
       size: {
-        sm: "h-7 gap-1.5 px-2.5 text-[13px]",
-        md: "h-8 px-3",
+        sm: "h-8 gap-1.5 px-2.5 text-[13px]",
+        md: "h-9 px-3.5",
         lg: "h-10 px-4 text-[15px]",
-        "icon-sm": "size-7",
-        icon: "size-8",
+        "icon-sm": "size-8",
+        icon: "size-9",
         "icon-lg": "size-10",
       },
     },

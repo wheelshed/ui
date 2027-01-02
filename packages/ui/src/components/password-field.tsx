@@ -10,7 +10,7 @@ export function PasswordFieldGroup({ className, ...props }: PasswordFieldPrimiti
   return (
     <PasswordFieldPrimitive.Group
       data-slot="password-field-group"
-      className={cn("ws-control flex h-8 min-w-0 w-full items-center", className)}
+      className={cn("ws-control flex h-9 min-w-0 w-full items-center", className)}
       {...props}
     />
   );
@@ -21,7 +21,7 @@ export function PasswordFieldInput({ className, ...props }: PasswordFieldPrimiti
     <PasswordFieldPrimitive.Input
       data-slot="password-field-input"
       className={cn(
-        "h-full min-w-0 flex-1 bg-transparent px-2.5 text-base text-ws-ink outline-none placeholder:text-ws-label sm:text-sm",
+        "h-full min-w-0 flex-1 bg-transparent px-3 text-base text-ws-ink outline-none placeholder:text-ws-label sm:text-sm",
         className,
       )}
       {...props}
@@ -39,7 +39,7 @@ export function PasswordFieldToggle({
       aria-label="Show password"
       data-slot="password-field-toggle"
       className={cn(
-        "ws-focus inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-ws-sm text-ws-muted transition-colors hover:text-ws-ink focus-visible:-outline-offset-2 me-0.5",
+        "ws-focus me-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[5px] text-ws-muted transition-colors hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
         className,
       )}
       {...props}
@@ -49,9 +49,9 @@ export function PasswordFieldToggle({
           render={(indicatorProps, state) => (
             <span {...indicatorProps} className="inline-flex items-center justify-center">
               {state.revealed ? (
-                <EyeOff className="size-3.5" strokeWidth={1.6} />
+                <EyeOff className="size-3.5" strokeWidth={1.75} />
               ) : (
-                <Eye className="size-3.5" strokeWidth={1.6} />
+                <Eye className="size-3.5" strokeWidth={1.75} />
               )}
             </span>
           )}

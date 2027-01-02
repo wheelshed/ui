@@ -1,7 +1,7 @@
 "use client";
 
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import { ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { cn } from "../lib/cn";
 
 export const Combobox = ComboboxPrimitive.Root;
@@ -25,7 +25,7 @@ export function ComboboxInputGroup({ className, ...props }: ComboboxPrimitive.In
     <ComboboxPrimitive.InputGroup
       data-slot="combobox-input-group"
       className={cn(
-        "ws-control flex min-h-8 w-full min-w-0 items-center gap-1 ps-2.5 pe-1",
+        "ws-control flex min-h-9 w-full min-w-0 items-center gap-1 ps-3 pe-1",
         className,
       )}
       {...props}
@@ -38,7 +38,7 @@ export function ComboboxInput({ className, ...props }: ComboboxPrimitive.Input.P
     <ComboboxPrimitive.Input
       data-slot="combobox-input"
       className={cn(
-        "h-[30px] min-w-0 flex-1 bg-transparent text-base text-ws-ink outline-none placeholder:text-ws-label sm:text-sm",
+        "h-[34px] min-w-0 flex-1 bg-transparent text-base text-ws-ink outline-none placeholder:text-ws-label sm:text-sm",
         className,
       )}
       {...props}
@@ -56,12 +56,12 @@ export function ComboboxTrigger({
       aria-label="Toggle options"
       data-slot="combobox-trigger"
       className={cn(
-        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-ws-sm text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
+        "ws-focus inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
         className,
       )}
       {...props}
     >
-      {children ?? <ChevronDown className="size-3.5" strokeWidth={1.7} />}
+      {children ?? <ChevronDown className="size-3.5" strokeWidth={1.75} />}
     </ComboboxPrimitive.Trigger>
   );
 }
@@ -72,12 +72,12 @@ export function ComboboxClear({ className, children, ...props }: ComboboxPrimiti
       aria-label="Clear"
       data-slot="combobox-clear"
       className={cn(
-        "ws-focus inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-ws-sm text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
+        "ws-focus inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-ws-muted hover:bg-ws-surface hover:text-ws-ink focus-visible:-outline-offset-2",
         className,
       )}
       {...props}
     >
-      {children ?? <X className="size-3" strokeWidth={1.8} />}
+      {children ?? <X className="size-3.5" strokeWidth={1.75} />}
     </ComboboxPrimitive.Clear>
   );
 }
@@ -86,7 +86,7 @@ export function ComboboxChips({ className, ...props }: ComboboxPrimitive.Chips.P
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
-      className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-1 py-0.5", className)}
+      className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1", className)}
       {...props}
     />
   );
@@ -101,7 +101,7 @@ export function ComboboxChip({ className, children, removeLabel, ...props }: Com
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "ws-focus inline-flex max-w-full h-6 items-center gap-1 rounded-ws-sm bg-ws-surface ps-2 pe-1 text-[13px] text-ws-ink",
+        "ws-focus inline-flex h-6 max-w-full items-center gap-1 rounded-[5px] border border-ws-rule bg-ws-surface ps-2 pe-1 text-xs font-medium text-ws-ink",
         className,
       )}
       {...props}
@@ -109,7 +109,7 @@ export function ComboboxChip({ className, children, removeLabel, ...props }: Com
       <span className="truncate">{children}</span>
       <ComboboxPrimitive.ChipRemove
         aria-label={removeLabel ?? (typeof children === "string" ? `Remove ${children}` : "Remove")}
-        className="ws-focus inline-flex size-4 cursor-pointer items-center justify-center rounded-xs text-ws-muted hover:text-ws-ink"
+        className="ws-focus inline-flex size-4 cursor-pointer items-center justify-center rounded-[4px] text-ws-muted hover:bg-ws-rule hover:text-ws-ink"
       >
         <X className="size-2.5" strokeWidth={2} />
       </ComboboxPrimitive.ChipRemove>
@@ -120,7 +120,7 @@ export function ComboboxChip({ className, children, removeLabel, ...props }: Com
 export function ComboboxPopup({
   className,
   positionerProps,
-  sideOffset = 5,
+  sideOffset = 6,
   side = "bottom",
   align = "start",
   anchor,
@@ -171,14 +171,16 @@ export function ComboboxItem({ className, children, ...props }: ComboboxPrimitiv
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "ws-option flex min-h-8 cursor-pointer items-center gap-2 rounded-ws-sm px-2.5 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
     >
-      <span className="inline-flex size-3 shrink-0 items-center justify-center">
-        <ComboboxPrimitive.ItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
+      <span className="inline-flex size-4 shrink-0 items-center justify-center">
+        <ComboboxPrimitive.ItemIndicator className="inline-flex items-center justify-center text-ws-ink">
+          <Check className="size-3.5" strokeWidth={2.2} />
+        </ComboboxPrimitive.ItemIndicator>
       </span>
       <span className="flex-1 truncate">{children}</span>
     </ComboboxPrimitive.Item>
@@ -202,7 +204,7 @@ export function ComboboxGroupLabel({ className, ...props }: ComboboxPrimitive.Gr
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-group-label"
-      className={cn("px-2 py-1.5 text-xs font-medium text-ws-muted", className)}
+      className={cn("px-2.5 py-1.5 text-xs font-medium text-ws-label", className)}
       {...props}
     />
   );

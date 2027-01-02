@@ -3,7 +3,7 @@
   "name": "fieldset",
   "type": "registry:ui",
   "title": "字段组 Fieldset",
-  "description": "用图例为一组相关控件命名。",
+  "description": "为相关控件分组并命名。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],
@@ -15,7 +15,7 @@
     {
       "path": "components/ui/fieldset.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Fieldset as FieldsetPrimitive } from \"@base-ui/react/fieldset\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Fieldset({ className, ...props }: FieldsetPrimitive.Root.Props) {\n  return (\n    <FieldsetPrimitive.Root\n      data-slot=\"fieldset\"\n      className={cn(\n        \"flex flex-col gap-3 rounded-ws-sm border border-ws-rule bg-ws-bg p-4\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props) {\n  return (\n    <FieldsetPrimitive.Legend\n      data-slot=\"fieldset-legend\"\n      className={cn(\"px-1.5 font-ws-sans text-sm font-medium text-ws-ink\", className)}\n      {...props}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Fieldset as FieldsetPrimitive } from \"@base-ui/react/fieldset\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Fieldset({ className, ...props }: FieldsetPrimitive.Root.Props) {\n  return (\n    <FieldsetPrimitive.Root\n      data-slot=\"fieldset\"\n      className={cn(\n        \"flex flex-col gap-3 rounded-ws-md border border-ws-rule bg-ws-surface-raised p-5 shadow-ws-control\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function FieldsetLegend({ className, ...props }: FieldsetPrimitive.Legend.Props) {\n  return (\n    <FieldsetPrimitive.Legend\n      data-slot=\"fieldset-legend\"\n      className={cn(\"px-1.5 font-ws-sans text-sm font-medium text-ws-ink\", className)}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

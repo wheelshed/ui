@@ -1,7 +1,7 @@
 "use client";
 
 import { Select as SelectPrimitive } from "@base-ui/react/select";
-import { ChevronsUpDown } from "lucide-react";
+import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "../lib/cn";
 
 export const Select = SelectPrimitive.Root;
@@ -23,14 +23,14 @@ export function SelectTrigger({ className, children, ...props }: SelectPrimitive
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "ws-control inline-flex h-8 w-fit min-w-[min(10rem,100%)] max-w-full cursor-pointer items-center justify-between gap-2 px-2.5 text-start text-sm data-placeholder:text-ws-label",
+        "ws-control inline-flex h-9 w-fit min-w-[min(10.5rem,100%)] max-w-full cursor-pointer items-center justify-between gap-2 px-3 text-start text-sm data-placeholder:text-ws-label",
         className,
       )}
       {...props}
     >
       <span className="truncate">{children}</span>
       <SelectPrimitive.Icon className="inline-flex shrink-0 text-ws-muted">
-        <ChevronsUpDown className="size-4" strokeWidth={1.75} />
+        <ChevronsUpDown className="size-3.5" strokeWidth={1.75} />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -47,7 +47,7 @@ export interface SelectPopupProps extends SelectPrimitive.Popup.Props {
 export function SelectPopup({
   className,
   positionerProps,
-  sideOffset = 5,
+  sideOffset = 6,
   side = "bottom",
   align = "start",
   alignItemWithTrigger = false,
@@ -84,14 +84,16 @@ export function SelectItem({ className, children, ...props }: SelectPrimitive.It
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "ws-option flex min-h-8 cursor-pointer items-center gap-2 rounded-ws-sm px-2.5 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
     >
-      <span className="inline-flex size-3 shrink-0 items-center justify-center">
-        <SelectPrimitive.ItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
+      <span className="inline-flex size-4 shrink-0 items-center justify-center">
+        <SelectPrimitive.ItemIndicator className="inline-flex items-center justify-center text-ws-ink">
+          <Check className="size-3.5" strokeWidth={2.2} />
+        </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText className="flex-1 truncate">{children}</SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
@@ -102,7 +104,7 @@ export function SelectGroupLabel({ className, ...props }: SelectPrimitive.GroupL
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-group-label"
-      className={cn("px-2 py-1.5 font-ws-sans text-xs font-medium text-ws-muted", className)}
+      className={cn("px-2.5 py-1.5 font-ws-sans text-xs font-medium text-ws-label", className)}
       {...props}
     />
   );
@@ -112,7 +114,7 @@ export function SelectSeparator({ className, ...props }: SelectPrimitive.Separat
   return (
     <SelectPrimitive.Separator
       data-slot="select-separator"
-      className={cn("my-1 h-px bg-ws-rule", className)}
+      className={cn("-mx-1 my-1 h-px bg-ws-rule", className)}
       {...props}
     />
   );

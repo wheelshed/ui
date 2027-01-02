@@ -8,6 +8,7 @@
   "context-menu",
   "dialog",
   "drawer",
+  "listbox",
   "menu",
   "navigation-menu",
   "number-field",

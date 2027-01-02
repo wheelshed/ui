@@ -43,9 +43,9 @@ export function AccordionTrigger({
     <AccordionPrimitive.Trigger
       data-slot="accordion-trigger"
       className={cn(
-        "group flex w-full cursor-pointer items-center justify-between gap-4 py-3 text-left ws-focus",
+        "group flex w-full cursor-pointer items-center justify-between gap-4 py-3.5 text-left ws-focus",
         "font-ws-sans text-sm font-medium text-ws-ink",
-        "transition-colors duration-150 hover:text-ws-focus focus-visible:text-ws-focus",
+        "transition-colors duration-150 hover:text-ws-ink",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
@@ -54,8 +54,8 @@ export function AccordionTrigger({
       <span>{children}</span>
       <Plus
         aria-hidden="true"
-        className="size-3.5 shrink-0 text-ws-muted transition-transform duration-200 ease-[var(--ws-ease-out)] group-data-[panel-open]:rotate-45 group-data-[panel-open]:text-ws-focus"
-        strokeWidth={1.6}
+        className="size-4 shrink-0 text-ws-muted transition-transform duration-200 ease-[var(--ws-ease-out)] group-data-[panel-open]:rotate-45 group-data-[panel-open]:text-ws-ink"
+        strokeWidth={1.75}
       />
     </AccordionPrimitive.Trigger>
   );

@@ -27,7 +27,7 @@ export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("border-b border-ws-rule", className)}
+      className={cn("border-b border-ws-rule bg-ws-surface/50", className)}
       {...props}
     />
   );
@@ -53,7 +53,10 @@ export function TableRow({ className, ...props }: ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
-      className={cn("hover:bg-ws-surface/70 aria-selected:bg-ws-surface", className)}
+      className={cn(
+        "transition-colors duration-100 hover:bg-ws-surface/55 aria-selected:bg-ws-surface",
+        className,
+      )}
       {...props}
     />
   );
@@ -65,7 +68,7 @@ export function TableHead({ className, ...props }: ComponentProps<"th">) {
       data-slot="table-head"
       scope="col"
       className={cn(
-        "h-10 px-3 text-start text-[13px] font-medium whitespace-nowrap text-ws-muted",
+        "h-9 px-3.5 text-start text-xs font-medium whitespace-nowrap text-ws-muted",
         className,
       )}
       {...props}
@@ -75,6 +78,6 @@ export function TableHead({ className, ...props }: ComponentProps<"th">) {
 
 export function TableCell({ className, ...props }: ComponentProps<"td">) {
   return (
-    <td data-slot="table-cell" className={cn("px-3 py-3 align-middle", className)} {...props} />
+    <td data-slot="table-cell" className={cn("px-3.5 py-2.5 align-middle", className)} {...props} />
   );
 }

@@ -76,10 +76,7 @@ body {
   place-items: center;
   margin: 40px 40px 40px 20px;
   border-radius: 16px;
-  background-color: var(--ws-surface-raised);
-  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.9px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: center;
+  background-color: #fafafa;
   border: 1px solid var(--ws-rule);
   box-shadow: var(--ws-shadow-card);
   overflow: clip;

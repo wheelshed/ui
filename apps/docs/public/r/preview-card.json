@@ -3,7 +3,7 @@
   "name": "preview-card",
   "type": "registry:ui",
   "title": "预览卡片 Preview Card",
-  "description": "悬停或用键盘聚焦链接时，预览链接指向的内容。",
+  "description": "悬停或聚焦链接时显示预览。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

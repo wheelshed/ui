@@ -3,7 +3,7 @@
   "name": "input",
   "type": "registry:ui",
   "title": "输入框 Input",
-  "description": "使用原生输入类型和校验规则收集单行文本。",
+  "description": "单行文本输入。",
   "dependencies": [
     "@base-ui/react@1.10.0",
     "class-variance-authority"
@@ -16,7 +16,7 @@
     {
       "path": "components/ui/input.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Input as InputPrimitive } from \"@base-ui/react/input\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/wheelshed\";\n\nconst inputVariants = cva(\n  \"ws-control flex min-w-0 w-full placeholder:text-ws-label file:mr-3 file:font-medium file:text-ws-ink\",\n  {\n    variants: {\n      size: {\n        sm: \"h-7 px-2 text-base sm:text-[13px]\",\n        md: \"h-8 px-2.5 text-base sm:text-sm\",\n        lg: \"h-10 px-3 text-base\",\n      },\n      mono: {\n        true: \"font-ws-mono tabular-nums\",\n        false: \"font-ws-sans\",\n      },\n    },\n    defaultVariants: { size: \"md\", mono: false },\n  },\n);\n\nexport interface InputProps\n  extends Omit<InputPrimitive.Props, \"size\">,\n    VariantProps<typeof inputVariants> {}\n\nexport function Input({ className, size, mono, ...props }: InputProps) {\n  return (\n    <InputPrimitive\n      data-slot=\"input\"\n      className={cn(inputVariants({ size, mono }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { inputVariants };\n"
+      "content": "\"use client\";\n\nimport { Input as InputPrimitive } from \"@base-ui/react/input\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"@/lib/wheelshed\";\n\nconst inputVariants = cva(\n  \"ws-control flex min-w-0 w-full placeholder:text-ws-label file:mr-3 file:font-medium file:text-ws-ink\",\n  {\n    variants: {\n      size: {\n        sm: \"h-8 px-2.5 text-base sm:text-[13px]\",\n        md: \"h-9 px-3 text-base sm:text-sm\",\n        lg: \"h-10 px-3.5 text-base\",\n      },\n      mono: {\n        true: \"font-ws-mono tabular-nums\",\n        false: \"font-ws-sans\",\n      },\n    },\n    defaultVariants: { size: \"md\", mono: false },\n  },\n);\n\nexport interface InputProps\n  extends Omit<InputPrimitive.Props, \"size\">,\n    VariantProps<typeof inputVariants> {}\n\nexport function Input({ className, size, mono, ...props }: InputProps) {\n  return (\n    <InputPrimitive\n      data-slot=\"input\"\n      className={cn(inputVariants({ size, mono }), className)}\n      {...props}\n    />\n  );\n}\n\nexport { inputVariants };\n"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "name": "tooltip",
   "type": "registry:ui",
   "title": "工具提示 Tooltip",
-  "description": "悬停或用键盘聚焦时，简短说明控件的用途。",
+  "description": "控件的简短说明提示。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],
@@ -15,7 +15,7 @@
     {
       "path": "components/ui/tooltip.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Tooltip as TooltipPrimitive } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport const TooltipProvider = TooltipPrimitive.Provider;\nexport const Tooltip = TooltipPrimitive.Root;\nexport const TooltipTrigger = TooltipPrimitive.Trigger;\n\nexport interface TooltipPopupProps extends TooltipPrimitive.Popup.Props {\n  side?: TooltipPrimitive.Positioner.Props[\"side\"];\n  align?: TooltipPrimitive.Positioner.Props[\"align\"];\n  positionerProps?: TooltipPrimitive.Positioner.Props;\n  sideOffset?: number;\n}\n\nexport function TooltipPopup({\n  className,\n  positionerProps,\n  side = \"top\",\n  align = \"center\",\n  sideOffset = 6,\n  children,\n  ...props\n}: TooltipPopupProps) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        className=\"z-50 outline-none\"\n        collisionPadding={8}\n        {...positionerProps}\n      >\n        <TooltipPrimitive.Popup\n          data-slot=\"tooltip-popup\"\n          className={cn(\n            \"ws-popup max-w-[min(20rem,var(--available-width))] rounded-ws-sm border-transparent bg-ws-ink px-2.5 py-1.5 text-[13px] leading-snug text-ws-bg\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </TooltipPrimitive.Popup>\n      </TooltipPrimitive.Positioner>\n    </TooltipPrimitive.Portal>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Tooltip as TooltipPrimitive } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport const TooltipProvider = TooltipPrimitive.Provider;\nexport const Tooltip = TooltipPrimitive.Root;\nexport const TooltipTrigger = TooltipPrimitive.Trigger;\n\nexport interface TooltipPopupProps extends TooltipPrimitive.Popup.Props {\n  side?: TooltipPrimitive.Positioner.Props[\"side\"];\n  align?: TooltipPrimitive.Positioner.Props[\"align\"];\n  positionerProps?: TooltipPrimitive.Positioner.Props;\n  sideOffset?: number;\n}\n\nexport function TooltipPopup({\n  className,\n  positionerProps,\n  side = \"top\",\n  align = \"center\",\n  sideOffset = 6,\n  children,\n  ...props\n}: TooltipPopupProps) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Positioner\n        side={side}\n        align={align}\n        sideOffset={sideOffset}\n        className=\"z-50 outline-none\"\n        collisionPadding={8}\n        {...positionerProps}\n      >\n        <TooltipPrimitive.Popup\n          data-slot=\"tooltip-popup\"\n          className={cn(\n            \"ws-popup max-w-[min(20rem,var(--available-width))] rounded-[6px] border-transparent bg-ws-ink px-2.5 py-1 text-xs font-medium leading-snug text-ws-bg\",\n            \"duration-125 data-[ending-style]:duration-100 data-[instant]:duration-0\",\n            className,\n          )}\n          {...props}\n        >\n          {children}\n        </TooltipPrimitive.Popup>\n      </TooltipPrimitive.Positioner>\n    </TooltipPrimitive.Portal>\n  );\n}\n"
     }
   ]
 }

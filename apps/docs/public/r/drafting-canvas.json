@@ -3,7 +3,7 @@
   "name": "drafting-canvas",
   "type": "registry:ui",
   "title": "点阵画布 Drafting Canvas",
-  "description": "为图形或编辑器提供间距为 24 像素的点阵参考。",
+  "description": "24px 间距点阵参考画布。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"

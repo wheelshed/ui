@@ -37,7 +37,7 @@ export function ProgressTrack({ className, children, ...props }: ProgressPrimiti
   return (
     <ProgressPrimitive.Track
       data-slot="progress-track"
-      className={cn("relative h-1.5 w-full overflow-hidden rounded-full bg-ws-rule", className)}
+      className={cn("relative h-1.5 w-full overflow-hidden rounded-full bg-ws-surface", className)}
       {...props}
     >
       {children ?? <ProgressIndicator />}

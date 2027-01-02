@@ -8,29 +8,27 @@ export const GUIDES = [
   {
     slug: "introduction",
     title: "介绍",
-    description:
-      "Wheel Shed UI 是面向中文工具类应用的 React 组件库。用 Base UI 处理交互与键盘操作，用 Tailwind CSS 定制样式。",
+    description: "基于 Base UI 与 Tailwind CSS 的中文 React 组件库。",
   },
   {
     slug: "installation",
     title: "安装",
-    description:
-      "下载可直接运行的示例项目，或将按钮组件添加到现有的 React 19 + Tailwind CSS v4 项目。",
+    description: "下载示例项目，或添加组件到 React 19 项目。",
   },
   {
     slug: "styling",
     title: "主题与样式",
-    description: "自定义强调色与圆角，实时对比浅色与深色效果，复制 CSS 或分享主题链接。",
+    description: "调整强调色与圆角，实时预览并导出 CSS。",
   },
   {
     slug: "composition",
     title: "组件组合",
-    description: "通过 Base UI 的 render 属性组合触发器、按钮与链接，避免嵌套多个可交互元素。",
+    description: "用 Base UI 的 render 属性组合元素。",
   },
   {
     slug: "ai",
     title: "AI 助手",
-    description: "为编程助手提供项目所用的导入路径、组件源码与当前示例，减少对接口的猜测。",
+    description: "为编程助手提供组件源码与导入路径。",
   },
 ] as const;
 
@@ -39,7 +37,7 @@ export const guideHref = (slug: string) => `${homeHref}docs/${slug}/`;
 export const NAV = [
   { slug: "docs", href: guideHref("introduction"), title: "文档" },
   { slug: "components", href: catalogHref, title: "组件" },
-  { slug: "blocks", href: blockHref(BLOCKS[0].slug), title: "组合示例" },
+  { slug: "blocks", href: blockHref(BLOCKS[0].slug), title: "组合" },
   { slug: "bench", href: benchHref, title: "工作台" },
 ] as const;
 

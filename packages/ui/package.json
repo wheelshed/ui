@@ -1,7 +1,7 @@
 {
   "name": "@wheelshed/ui",
-  "version": "0.3.0",
-  "description": "精密工业极简风中文 React 组件库，基于 Base UI 与 Tailwind CSS v4。",
+  "version": "0.4.0",
+  "description": "精密极简中文 React 组件库，基于 Base UI 与 Tailwind CSS v4。",
   "license": "MIT",
   "homepage": "https://wheelshed.github.io/ui/",
   "repository": {

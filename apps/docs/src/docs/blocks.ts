@@ -4,12 +4,12 @@ export const BLOCKS = [
   {
     slug: "file-table",
     title: "文件表格",
-    description: "支持搜索、筛选与按大小排序；导出 CSV 时仅含所选行，未勾选则导出当前全部文件。",
+    description: "搜索、筛选、排序并导出 CSV。",
   },
   {
     slug: "grid-paper",
     title: "制图纸",
-    description: "选择方格、点阵或横线，下载 SVG。按 100% 比例打印可保留实际的毫米间距。",
+    description: "自定义网格样式与毫米间距，导出 SVG。",
   },
 ] as const;
 

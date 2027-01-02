@@ -3,7 +3,7 @@
   "name": "separator",
   "type": "registry:ui",
   "title": "分隔线 Separator",
-  "description": "用水平或垂直分隔线区分相邻内容。",
+  "description": "水平或垂直分隔内容。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

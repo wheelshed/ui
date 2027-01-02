@@ -3,7 +3,7 @@
   "name": "status-dot",
   "type": "registry:ui",
   "title": "状态点 Status Dot",
-  "description": "在状态文字旁标出对应的颜色。",
+  "description": "轻量语义状态指示点。",
   "dependencies": [
     "class-variance-authority"
   ],

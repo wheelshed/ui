@@ -3,7 +3,7 @@
   "name": "toggle-group",
   "type": "registry:ui",
   "title": "切换按钮组 Toggle Group",
-  "description": "在一组按钮中选择一种或多种模式。",
+  "description": "在一组按钮中切换模式。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

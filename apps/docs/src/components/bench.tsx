@@ -1,6 +1,5 @@
 import { Columns2, DraftingCompass } from "lucide-react";
 import { lazy } from "react";
-import { CATALOG } from "../docs/catalog";
 import { benchHref, drawingHref } from "../docs/distribution";
 import { defaults } from "../docs/drawing";
 import { Instrument } from "./instrument";
@@ -38,16 +37,12 @@ export default function Bench() {
         </header>
         {drawing ? (
           <>
-            <p className="bench-description">
-              拖动勒洛三角形，观察四个橙色指针。无论转到哪个角度，它始终贴着正方形的四条边。
-            </p>
+            <p className="bench-description">拖动图形观察等宽旋转，支持导出实际尺寸 SVG。</p>
             <Instrument expanded />
           </>
         ) : (
           <>
-            <p className="bench-description">
-              从 {CATALOG.length} 个组件中任选两个并排试用，或对比同一组件的两组参数配置。
-            </p>
+            <p className="bench-description">任选两个组件并排试用或对比参数。</p>
             <Compare />
           </>
         )}

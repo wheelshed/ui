@@ -1,6 +1,7 @@
 "use client";
 
 import { ListboxPreview as ListboxPrimitive } from "@base-ui/react/listbox";
+import { Check } from "lucide-react";
 import { cn } from "../lib/cn";
 
 export const Listbox = ListboxPrimitive.Root;
@@ -21,7 +22,7 @@ export function ListboxList({ className, ...props }: ListboxPrimitive.List.Props
     <ListboxPrimitive.List
       data-slot="listbox-list"
       className={cn(
-        "ws-focus flex max-h-64 flex-col gap-0.5 overflow-y-auto overscroll-contain rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised p-1",
+        "ws-focus flex max-h-64 flex-col gap-0.5 overflow-y-auto overscroll-contain rounded-ws-md border border-ws-rule bg-ws-surface-raised p-1 shadow-ws-control",
         className,
       )}
       {...props}
@@ -33,7 +34,7 @@ export function ListboxGroupLabel({ className, ...props }: ListboxPrimitive.Grou
   return (
     <ListboxPrimitive.GroupLabel
       data-slot="listbox-group-label"
-      className={cn("px-2 py-1 font-ws-sans text-xs font-medium text-ws-muted", className)}
+      className={cn("px-2.5 py-1.5 font-ws-sans text-xs font-medium text-ws-label", className)}
       {...props}
     />
   );
@@ -44,14 +45,16 @@ export function ListboxItem({ className, children, ...props }: ListboxPrimitive.
     <ListboxPrimitive.Item
       data-slot="listbox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 min-h-8 rounded-ws-sm px-2 py-1.5 text-sm text-ws-ink select-none outline-none",
-        "ws-option data-[highlighted]:bg-ws-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
+        "ws-option flex min-h-8 cursor-pointer items-center gap-2 rounded-ws-sm px-2.5 py-1.5 text-sm text-ws-ink select-none outline-none",
+        "data-[disabled]:pointer-events-none data-[disabled]:opacity-40",
         className,
       )}
       {...props}
     >
-      <span className="inline-flex size-3 shrink-0 items-center justify-center">
-        <ListboxPrimitive.ItemIndicator className="size-1.5 rounded-full bg-ws-focus" />
+      <span className="inline-flex size-4 shrink-0 items-center justify-center">
+        <ListboxPrimitive.ItemIndicator className="inline-flex items-center justify-center text-ws-ink">
+          <Check className="size-3.5" strokeWidth={2.2} />
+        </ListboxPrimitive.ItemIndicator>
       </span>
       <span className="flex-1 truncate">{children}</span>
     </ListboxPrimitive.Item>

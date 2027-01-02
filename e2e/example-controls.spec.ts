@@ -32,11 +32,11 @@ test("preview, clipboard and Vite download agree after editing and switching imp
   await page.goto(componentHref("button"));
   const frame = page.locator('[data-example="button"]');
   const demo = frame.getByRole("button", { name: "加入项目" });
-  await expect(demo).toHaveCSS("height", "32px");
+  await expect(demo).toHaveCSS("height", "36px");
   await frame.getByLabel("样式").selectOption("destructive");
   await frame.getByRole("button", { name: "lg", exact: true }).click();
   await expect(demo).toHaveCSS("height", "40px");
-  await expect(demo).toHaveCSS("background-color", "rgb(198, 40, 57)");
+  await expect(demo).toHaveCSS("background-color", "rgb(200, 30, 43)");
   const loading = frame.getByRole("switch", { name: "加载中" });
   await loading.press("Space");
   await expect(demo).toHaveAttribute("aria-busy", "true");

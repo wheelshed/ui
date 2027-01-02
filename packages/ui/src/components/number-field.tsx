@@ -55,7 +55,7 @@ export function NumberFieldGroup({
   return (
     <NumberFieldPrimitive.Group
       data-slot="number-field-group"
-      className={cn("ws-control inline-flex h-8 min-w-0 items-stretch overflow-hidden", className)}
+      className={cn("ws-control inline-flex h-9 min-w-0 items-stretch overflow-hidden", className)}
       {...props}
     >
       {children ?? (
@@ -63,7 +63,7 @@ export function NumberFieldGroup({
           <NumberFieldDecrement aria-label={decrementLabel} />
           <NumberFieldInput />
           {unit ? (
-            <span className="inline-flex items-center pe-2 font-ws-mono text-xs text-ws-muted select-none">
+            <span className="inline-flex items-center border-s border-ws-rule bg-ws-surface/65 px-2 font-ws-mono text-xs text-ws-muted select-none">
               {unit}
             </span>
           ) : null}
@@ -79,7 +79,7 @@ export function NumberFieldInput({ className, ...props }: NumberFieldPrimitive.I
     <NumberFieldPrimitive.Input
       data-slot="number-field-input"
       className={cn(
-        "w-20 min-w-0 flex-1 bg-transparent px-1.5 text-center font-ws-mono text-base text-ws-ink tabular-nums outline-none sm:text-sm",
+        "w-20 min-w-0 flex-1 bg-transparent px-2 text-center font-ws-mono text-base text-ws-ink tabular-nums outline-none sm:text-sm",
         className,
       )}
       {...props}
@@ -97,7 +97,7 @@ export function NumberFieldDecrement({
       aria-label="Decrease"
       data-slot="number-field-decrement"
       className={cn(
-        "ws-focus inline-flex w-8 shrink-0 cursor-pointer items-center justify-center border-e border-ws-rule text-ws-muted focus-visible:-outline-offset-2",
+        "ws-focus inline-flex w-9 shrink-0 cursor-pointer items-center justify-center border-e border-ws-rule text-ws-muted focus-visible:-outline-offset-2",
         "transition-colors duration-100 hover:bg-ws-surface hover:text-ws-ink active:bg-ws-rule data-disabled:pointer-events-none data-disabled:opacity-40",
         className,
       )}
@@ -118,7 +118,7 @@ export function NumberFieldIncrement({
       aria-label="Increase"
       data-slot="number-field-increment"
       className={cn(
-        "ws-focus inline-flex w-8 shrink-0 cursor-pointer items-center justify-center border-s border-ws-rule text-ws-muted focus-visible:-outline-offset-2",
+        "ws-focus inline-flex w-9 shrink-0 cursor-pointer items-center justify-center border-s border-ws-rule text-ws-muted focus-visible:-outline-offset-2",
         "transition-colors duration-100 hover:bg-ws-surface hover:text-ws-ink active:bg-ws-rule data-disabled:pointer-events-none data-disabled:opacity-40",
         className,
       )}

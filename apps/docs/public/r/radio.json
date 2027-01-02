@@ -3,7 +3,7 @@
   "name": "radio",
   "type": "registry:ui",
   "title": "单选按钮 Radio",
-  "description": "在 Radio Group 中表示一个互斥选项。",
+  "description": "单选组内的互斥选项。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],
@@ -15,7 +15,7 @@
     {
       "path": "components/ui/radio.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface RadioProps extends RadioPrimitive.Root.Props {}\n\nexport function Radio({ className, children, ...props }: RadioProps) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio\"\n      className={cn(\n        \"ws-focus relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ws-control-line bg-ws-surface-raised\",\n        \"after:absolute after:-inset-1 after:content-[''] transition-colors duration-150 hover:border-ws-ink data-checked:border-ws-ink data-checked:bg-ws-ink\",\n        \"data-invalid:border-ws-danger data-disabled:pointer-events-none data-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      {children ?? (\n        <RadioPrimitive.Indicator\n          data-slot=\"radio-indicator\"\n          className=\"size-1.5 rounded-full bg-ws-bg forced-colors:bg-[Highlight]\"\n        />\n      )}\n    </RadioPrimitive.Root>\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface RadioProps extends RadioPrimitive.Root.Props {}\n\nexport function Radio({ className, children, ...props }: RadioProps) {\n  return (\n    <RadioPrimitive.Root\n      data-slot=\"radio\"\n      className={cn(\n        \"ws-focus relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-ws-control-line bg-ws-surface-raised shadow-ws-control\",\n        \"after:absolute after:-inset-1 after:content-[''] transition-[scale,border-color,background-color] duration-140 ease-[var(--ws-ease-out)] motion-safe:active:scale-95\",\n        \"hover:border-ws-ink data-checked:border-ws-ink data-checked:bg-ws-ink\",\n        \"data-invalid:border-ws-danger data-disabled:pointer-events-none data-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      {children ?? (\n        <RadioPrimitive.Indicator\n          data-slot=\"radio-indicator\"\n          className=\"size-1.5 rounded-full bg-ws-bg forced-colors:bg-[Highlight]\"\n        />\n      )}\n    </RadioPrimitive.Root>\n  );\n}\n"
     }
   ]
 }

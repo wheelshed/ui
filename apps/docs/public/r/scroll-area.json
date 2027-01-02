@@ -3,7 +3,7 @@
   "name": "scroll-area",
   "type": "registry:ui",
   "title": "滚动区域 Scroll Area",
-  "description": "在限定区域内使用原生滚动浏览内容。",
+  "description": "带自定义滚动条的容器。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

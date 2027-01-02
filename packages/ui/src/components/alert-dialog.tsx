@@ -14,7 +14,7 @@ export function AlertDialogBackdrop({ className, ...props }: AlertDialogPrimitiv
     <AlertDialogPrimitive.Backdrop
       data-slot="alert-dialog-backdrop"
       className={cn(
-        "fixed inset-0 z-50 bg-ws-backdrop transition-opacity duration-180 ease-[var(--ws-ease-out)]",
+        "fixed inset-0 z-50 bg-ws-backdrop backdrop-blur-[2px] transition-opacity duration-180 ease-[var(--ws-ease-out)] data-[ending-style]:duration-130",
         "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
         className,
       )}
@@ -35,10 +35,10 @@ export function AlertDialogPopup({
         <AlertDialogPrimitive.Popup
           data-slot="alert-dialog-popup"
           className={cn(
-            "relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain origin-center rounded-ws-md border border-ws-rule-tick bg-ws-surface-raised p-5 sm:p-6 text-ws-ink shadow-ws-popup outline-none",
-            "transition-[scale,translate,opacity] duration-200 ease-[var(--ws-ease-out)] data-[ending-style]:duration-140",
+            "relative max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto overscroll-contain origin-center rounded-ws-md border border-ws-rule bg-ws-surface-raised p-6 text-ws-ink shadow-ws-modal outline-none",
+            "transition-[scale,opacity] duration-200 ease-[var(--ws-ease-out)] data-[ending-style]:duration-140",
             "data-[starting-style]:scale-[0.96] data-[starting-style]:opacity-0",
-            "data-[ending-style]:scale-[0.96] data-[ending-style]:opacity-0",
+            "data-[ending-style]:scale-[0.97] data-[ending-style]:opacity-0",
             className,
           )}
           {...props}
@@ -54,7 +54,7 @@ export function AlertDialogTitle({ className, ...props }: AlertDialogPrimitive.T
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn("m-0 font-ws-sans text-lg font-semibold text-ws-ink", className)}
+      className={cn("m-0 font-ws-sans text-base font-semibold text-ws-ink", className)}
       {...props}
     />
   );
@@ -78,7 +78,7 @@ export function AlertDialogFooter({ className, ...props }: React.ComponentPropsW
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        "mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-ws-rule pt-4",
+        "mt-6 flex flex-wrap items-center justify-end gap-2 border-t border-ws-rule pt-4",
         className,
       )}
       {...props}

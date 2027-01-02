@@ -10,7 +10,7 @@ export function Switch({ className, children, ...props }: SwitchProps) {
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        "ws-focus relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-ws-control-line bg-ws-surface p-0.5 transition-colors duration-160 ease-[var(--ws-ease-out)]",
+        "ws-focus relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-ws-control-line bg-ws-rule/80 p-0.5 transition-colors duration-160 ease-[var(--ws-ease-out)]",
         "data-checked:border-ws-ink data-checked:bg-ws-ink data-disabled:pointer-events-none data-disabled:opacity-50 data-invalid:border-ws-danger",
         "after:absolute after:-inset-1 after:content-[''] forced-colors:border-current",
         className,

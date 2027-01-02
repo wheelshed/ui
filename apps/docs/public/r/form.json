@@ -3,7 +3,7 @@
   "name": "form",
   "type": "registry:ui",
   "title": "表单 Form",
-  "description": "统一校验各个字段，并在通过后处理提交值。",
+  "description": "统一校验并提交字段值。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

@@ -18,13 +18,13 @@ test("a shared theme restores the preview, generated CSS and interactive control
   await editor.getByRole("radio", { name: "钴蓝" }).press("ArrowRight");
   await expect(hex).toHaveValue("#0f766e");
   await hex.fill("abcdef");
-  await expect(field).toHaveCSS("border-color", "rgb(229, 77, 31)");
+  await expect(field).toHaveCSS("border-color", "rgb(161, 161, 170)");
   await hex.press("Enter");
   await expect(hex).toHaveValue("#abcdef");
   await hex.fill("#zz");
   await expect(hex).toHaveAttribute("aria-invalid", "true");
   await expect(hex).toHaveAccessibleDescription("请输入六位十六进制颜色值。");
-  await expect(field).toHaveCSS("border-color", "rgb(198, 40, 57)");
+  await expect(field).toHaveCSS("border-color", "rgb(200, 30, 43)");
   await hex.press("Escape");
   await expect(hex).toHaveValue("#abcdef");
   await expect(hex).toHaveAccessibleDescription("");
@@ -32,28 +32,28 @@ test("a shared theme restores the preview, generated CSS and interactive control
   await corner.press("ArrowRight");
   const dark = editor.getByRole("region", { name: "深色预览" });
   const light = editor.getByRole("region", { name: "浅色预览" });
-  await expect(dark).toHaveCSS("background-color", "rgb(17, 17, 16)");
-  await expect(light).toHaveCSS("background-color", "rgb(250, 249, 246)");
+  await expect(dark).toHaveCSS("background-color", "rgb(9, 9, 11)");
+  await expect(light).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await page.getByRole("button", { name: "切换到深色" }).click();
   await expect(light.getByRole("textbox")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(dark.getByRole("textbox")).toHaveCSS("background-color", "rgb(33, 33, 30)");
-  await expect(dark.getByRole("textbox")).toHaveCSS("border-radius", "7px");
+  await expect(dark.getByRole("textbox")).toHaveCSS("background-color", "rgb(24, 24, 27)");
+  await expect(dark.getByRole("textbox")).toHaveCSS("border-radius", "9px");
   await dark.getByRole("textbox").fill("草图");
   await expect(light.getByRole("textbox")).toHaveValue("草图");
   await light.getByRole("slider").press("ArrowRight");
   await expect(dark.getByRole("slider")).toHaveValue("65");
   await editor.getByRole("button", { name: "复制代码", exact: true }).click();
-  const css = makeTheme("#abcdef", 7).css;
+  const css = makeTheme("#abcdef", 9).css;
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(css);
   await editor.getByRole("button", { name: "复制主题链接" }).click();
-  const expected = `${absoluteHref(guideHref("styling"))}?section=override&accent=abcdef&radius=7`;
+  const expected = `${absoluteHref(guideHref("styling"))}?section=override&accent=abcdef&radius=9`;
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
-  await page.goto(`${guideHref("styling")}?section=override&accent=abcdef&radius=7`);
+  await page.goto(`${guideHref("styling")}?section=override&accent=abcdef&radius=9`);
   await expect(editor.locator("pre")).toHaveText(css);
-  await expect(corner).toHaveValue("7");
+  await expect(corner).toHaveValue("9");
   await editor.getByRole("button", { name: "重置" }).click();
   await expect(hex).toHaveValue(defaultTheme.accent);
-  await expect(corner).toHaveValue("6");
+  await expect(corner).toHaveValue("8");
 });
 
 test("theme parameters reject invalid colors and cannot escape the allowed radius range", () => {
@@ -72,13 +72,13 @@ test("theme parameters reject invalid colors and cannot escape the allowed radiu
   ]) {
     const { light, dark, variables } = makeTheme(color, 0);
     expect(contrast(light, "#ffffff")).toBeGreaterThanOrEqual(3);
-    expect(contrast(dark, "#21211e")).toBeGreaterThanOrEqual(3);
+    expect(contrast(dark, "#18181b")).toBeGreaterThanOrEqual(3);
     const fill = variables["--ws-indicator"].match(/#[\da-f]{6}/g)!;
-    expect(contrast(fill[0]!, "#e6e4de")).toBeGreaterThanOrEqual(3);
-    expect(contrast(fill[1]!, "#272724")).toBeGreaterThanOrEqual(3);
+    expect(contrast(fill[0]!, "#e4e4e7")).toBeGreaterThanOrEqual(3);
+    expect(contrast(fill[1]!, "#27272a")).toBeGreaterThanOrEqual(3);
     const focus = variables["--ws-focus"].match(/#[\da-f]{6}/g)!;
-    expect(contrast(focus[0]!, "#f3f2ee")).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(focus[1]!, "#21211e")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(focus[0]!, "#f4f4f5")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(focus[1]!, "#18181b")).toBeGreaterThanOrEqual(4.5);
     expect(variables["--ws-radius-md"]).toBe("0px");
   }
 });

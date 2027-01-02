@@ -3,7 +3,7 @@
   "name": "textarea",
   "type": "registry:ui",
   "title": "多行文本框 Textarea",
-  "description": "编辑多行纯文本，也可以配合 Field 进行校验。",
+  "description": "多行纯文本输入。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],
@@ -15,7 +15,7 @@
     {
       "path": "components/ui/textarea.tsx",
       "type": "registry:ui",
-      "content": "\"use client\";\n\nimport { Field } from \"@base-ui/react/field\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface TextareaProps extends Omit<ComponentPropsWithRef<\"textarea\">, \"className\"> {\n  className?: Field.Control.Props[\"className\"];\n  onValueChange?: Field.Control.Props[\"onValueChange\"];\n}\n\nexport function Textarea({\n  className,\n  onValueChange,\n  value,\n  defaultValue,\n  disabled,\n  name,\n  id,\n  ...props\n}: TextareaProps) {\n  return (\n    <Field.Control\n      data-slot=\"textarea\"\n      name={name}\n      id={id}\n      value={value}\n      defaultValue={defaultValue}\n      disabled={disabled}\n      onValueChange={onValueChange}\n      className={cn(\n        \"ws-control min-h-20 w-full min-w-0 resize-y px-2.5 py-2 text-base placeholder:text-ws-label sm:text-sm\",\n        className,\n      )}\n      render={<textarea {...props} />}\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { Field } from \"@base-ui/react/field\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport interface TextareaProps extends Omit<ComponentPropsWithRef<\"textarea\">, \"className\"> {\n  className?: Field.Control.Props[\"className\"];\n  onValueChange?: Field.Control.Props[\"onValueChange\"];\n}\n\nexport function Textarea({\n  className,\n  onValueChange,\n  value,\n  defaultValue,\n  disabled,\n  name,\n  id,\n  ...props\n}: TextareaProps) {\n  return (\n    <Field.Control\n      data-slot=\"textarea\"\n      name={name}\n      id={id}\n      value={value}\n      defaultValue={defaultValue}\n      disabled={disabled}\n      onValueChange={onValueChange}\n      className={cn(\n        \"ws-control min-h-24 w-full min-w-0 resize-y px-3 py-2 text-base leading-relaxed placeholder:text-ws-label sm:text-sm\",\n        className,\n      )}\n      render={<textarea {...props} />}\n    />\n  );\n}\n"
     }
   ]
 }

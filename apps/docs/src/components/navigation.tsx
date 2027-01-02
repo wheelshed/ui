@@ -4,7 +4,6 @@ import { Kbd } from "@wheelshed/ui/kbd";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@wheelshed/ui/tooltip";
 import { ArrowUpRight, Menu, Moon, Search, Sun } from "lucide-react";
 import { type ReactElement, useEffect, useRef, useState } from "react";
-import { partNumber } from "../docs/catalog";
 import { homeHref, RELEASE } from "../docs/distribution";
 import { componentHref, GUIDES, guideHref, NAV, REPO, SECTIONS } from "../docs/registry";
 
@@ -50,13 +49,8 @@ export function Sidebar({ href, onNavigate }: NavProps & { onNavigate?: () => vo
               onClick={onNavigate}
               aria-current={href === componentHref(entry.slug) ? "page" : undefined}
             >
-              <span
-                aria-hidden="true"
-                className="sidebar-no"
-                data-number={partNumber(entry.slug)}
-              />
               <span className="truncate">{entry.titleZh}</span>
-              <span className="ms-1.5 truncate text-xs text-ws-label">{entry.title}</span>
+              <span className="sr-only"> {entry.title}</span>
             </a>
           ))}
         </div>
@@ -158,7 +152,7 @@ export function Header({
             className="search-trigger ws-focus"
           >
             <Search className="size-[16px] shrink-0 sm:size-[14px]" />
-            <span className="sr-only sm:not-sr-only">搜索组件与文档…</span>
+            <span className="sr-only sm:not-sr-only">搜索…</span>
             <Kbd aria-hidden className="ms-auto hidden sm:inline-flex">
               {isMac ? "⌘" : "Ctrl "}K
             </Kbd>

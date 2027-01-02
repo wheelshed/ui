@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "@playwright/test";
 import { preview } from "vite";
-import { absoluteHref, benchHref, homeHref } from "../src/docs/distribution";
+import { absoluteHref, benchHref, drawingHref, homeHref } from "../src/docs/distribution";
 import { type PageInfo, pages } from "../src/docs/pages";
 import { resolveRoute } from "../src/docs/registry";
 
@@ -43,7 +43,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
       : entry
         ? `[data-example="${demos[slug] ?? slug}"] .demo-preview`
         : ".specimen .wheel";
-  await page.goto(new URL(entry || theme || comparison ? info.href : homeHref, base).href, {
+  await page.goto(new URL(entry || theme || comparison ? info.href : drawingHref, base).href, {
     waitUntil: "domcontentloaded",
   });
   const example = page.locator(selector).first();
@@ -137,7 +137,7 @@ async function capture(page: Page, base: string, info: PageInfo) {
       sample,
       comparison,
       home: info.href === homeHref,
-      title: info.href === homeHref ? "精密工业极简\n组件库" : info.title,
+      title: info.href === homeHref ? "精密极简\n中文组件库" : info.title,
       description:
         info.href === homeHref
           ? "面向中文工具类应用的开源 React 组件，基于 Base UI 与 Tailwind CSS v4。"

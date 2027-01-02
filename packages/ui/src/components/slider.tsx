@@ -94,8 +94,8 @@ export function SliderControl({
               className={cn(
                 "w-px group-data-[orientation=vertical]/slider:h-px",
                 i % 4 === 0 || i === graduations - 1
-                  ? "h-1.5 bg-ws-control-line group-data-[orientation=vertical]/slider:w-1.5"
-                  : "h-[3px] bg-ws-rule-strong group-data-[orientation=vertical]/slider:w-[3px]",
+                  ? "h-1.5 bg-ws-rule-strong group-data-[orientation=vertical]/slider:w-1.5"
+                  : "h-[3px] bg-ws-rule group-data-[orientation=vertical]/slider:w-[3px]",
               )}
             />
           ))}
@@ -110,7 +110,7 @@ export function SliderTrack({ className, ...props }: SliderPrimitive.Track.Props
     <SliderPrimitive.Track
       data-slot="slider-track"
       className={cn(
-        "relative h-1 w-full rounded-full bg-ws-rule data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
+        "relative h-1.5 w-full rounded-full bg-ws-rule data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
         className,
       )}
       {...props}
@@ -133,8 +133,8 @@ export function SliderThumb({ className, children, ...props }: SliderPrimitive.T
     <SliderPrimitive.Thumb
       data-slot="slider-thumb"
       className={cn(
-        "flex h-4.5 w-3.5 items-center justify-center rounded-full border border-ws-rule-strong bg-ws-surface-raised shadow-ws-control after:absolute after:-inset-2 transition-[scale,border-color] duration-140 ease-[var(--ws-ease-out)]",
-        "data-[orientation=vertical]:h-3.5 data-[orientation=vertical]:w-4.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ws-focus hover:border-ws-ink data-dragging:scale-105 data-dragging:border-ws-ink",
+        "flex size-4 items-center justify-center rounded-full border border-ws-rule-strong bg-ws-surface-raised shadow-ws-control after:absolute after:-inset-2 transition-[scale,border-color] duration-140 ease-[var(--ws-ease-out)]",
+        "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ws-focus hover:border-ws-ink data-dragging:scale-105 data-dragging:border-ws-ink",
         className,
       )}
       {...props}

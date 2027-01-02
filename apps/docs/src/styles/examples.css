@@ -64,6 +64,7 @@
   justify-content: space-between;
   padding: 0 0.5rem 0 0.375rem;
   background: var(--ws-surface-raised);
+  border-bottom: 1px solid var(--ws-rule);
 }
 .example-toolbar [data-slot="tabs-list"] {
   gap: 0;
@@ -89,17 +90,6 @@
   min-width: 2rem;
   min-height: 2rem;
 }
-.example-actions :where([data-slot="button"]:last-child) {
-  background-color: var(--ws-surface-raised);
-  color: var(--ws-ink);
-  border: 1px solid var(--ws-control-line);
-  font-weight: 500;
-}
-@media (hover: hover) {
-  .example-actions :where([data-slot="button"]:last-child:hover) {
-    background-color: var(--ws-surface);
-  }
-}
 .subtopic .example {
   box-shadow: var(--ws-shadow-control);
 }
@@ -115,7 +105,6 @@
 .example-stage:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top-color: var(--ws-rule);
 }
 .example-stage:has(.example-controls):not([hidden]) {
   grid-template-columns: minmax(0, 1fr) clamp(13rem, 32%, 16.5rem);
@@ -129,11 +118,9 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  min-height: 9.5rem;
-  background-color: var(--ws-bg);
-  background-image: radial-gradient(circle, var(--ws-dot-grid) 0.75px, transparent 1px);
-  background-size: 20px 20px;
-  padding: 2.25rem clamp(1rem, 4cqw, 2.25rem);
+  min-height: 12rem;
+  background-color: light-dark(#fafafa, #111113);
+  padding: 3rem clamp(1.25rem, 4cqw, 2.5rem);
 }
 .subtopic .demo-preview {
   min-height: 8rem;
@@ -208,11 +195,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.5rem 0.5rem 0.5rem 1rem;
-  font: 0.78125rem / 1.65 var(--ws-font-mono);
+  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+  font: 0.75rem / 1.6 var(--ws-font-mono);
   border-top: 1px solid var(--ws-rule);
-  background: var(--ws-surface);
-  color: var(--ws-muted);
+  background: var(--ws-surface-raised);
+  color: var(--ws-label);
   overflow-wrap: anywhere;
 }
 .example-usage code {
@@ -234,7 +221,7 @@
 }
 .example-usage b {
   font-weight: 500;
-  color: var(--ws-focus);
+  color: var(--ws-ink);
 }
 @media (width < 75rem) {
   .doc-heading {

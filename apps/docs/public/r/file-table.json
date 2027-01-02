@@ -3,7 +3,7 @@
   "name": "file-table",
   "type": "registry:block",
   "title": "文件表格",
-  "description": "支持搜索、筛选与按大小排序；导出 CSV 时仅含所选行，未勾选则导出当前全部文件。",
+  "description": "搜索、筛选、排序并导出 CSV。",
   "dependencies": [
     "lucide-react"
   ],

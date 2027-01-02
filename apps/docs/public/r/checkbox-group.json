@@ -3,7 +3,7 @@
   "name": "checkbox-group",
   "type": "registry:ui",
   "title": "复选框组 Checkbox Group",
-  "description": "用一个数组管理多个复选框的选中值。",
+  "description": "统一管理多个复选值。",
   "dependencies": [
     "@base-ui/react@1.10.0"
   ],

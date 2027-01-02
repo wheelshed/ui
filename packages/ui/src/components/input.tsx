@@ -9,9 +9,9 @@ const inputVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-7 px-2 text-base sm:text-[13px]",
-        md: "h-8 px-2.5 text-base sm:text-sm",
-        lg: "h-10 px-3 text-base",
+        sm: "h-8 px-2.5 text-base sm:text-[13px]",
+        md: "h-9 px-3 text-base sm:text-sm",
+        lg: "h-10 px-3.5 text-base",
       },
       mono: {
         true: "font-ws-mono tabular-nums",

@@ -8,7 +8,7 @@ export function Fieldset({ className, ...props }: FieldsetPrimitive.Root.Props) 
     <FieldsetPrimitive.Root
       data-slot="fieldset"
       className={cn(
-        "flex flex-col gap-3 rounded-ws-sm border border-ws-rule bg-ws-bg p-4",
+        "flex flex-col gap-3 rounded-ws-md border border-ws-rule bg-ws-surface-raised p-5 shadow-ws-control",
         className,
       )}
       {...props}

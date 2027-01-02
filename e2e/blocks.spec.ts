@@ -15,18 +15,21 @@ async function download(page: Page, name: RegExp) {
   };
 }
 
-test("the home file table exports the filtered selection and opens its working source", async ({
+test("the file table block exports the filtered selection and shows its working source", async ({
   page,
 }) => {
   await page.goto(homeHref);
+  await page
+    .getByRole("navigation", { name: "更多入口" })
+    .getByRole("link", { name: "组合示例" })
+    .click();
+  await expect(page).toHaveURL(blockHref("file-table"));
   await page.getByRole("searchbox", { name: "搜索文件" }).fill(".svg");
   await expect(page.locator("tbody tr")).toHaveCount(2);
   await page.getByRole("button", { name: "大小", exact: true }).click();
   await page.getByRole("checkbox", { name: "选择 Cam profile.svg" }).check();
   const csv = await download(page, /导出 CSV/);
   expect(csv.content.trim()).toBe('Name,Revision,Bytes\r\n"Cam profile.svg","B.02",18600');
-  await page.getByRole("link", { name: "查看源码与安装" }).click();
-  await expect(page).toHaveURL(blockHref("file-table"));
   await page.getByRole("tab", { name: "代码", exact: true }).click();
   await expect(page.locator(".example pre")).toContainText("function FileTable");
 });

@@ -3,7 +3,7 @@
   "name": "skeleton",
   "type": "registry:ui",
   "title": "骨架屏 Skeleton",
-  "description": "在数据加载期间预留内容空间。",
+  "description": "加载期间的占位轮廓。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"
@@ -12,7 +12,7 @@
     {
       "path": "components/ui/skeleton.tsx",
       "type": "registry:ui",
-      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Skeleton({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"skeleton\"\n      className={cn(\"rounded-ws-sm bg-ws-rule motion-safe:animate-pulse\", className)}\n      {...props}\n    />\n  );\n}\n"
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/wheelshed\";\n\nexport function Skeleton({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"skeleton\"\n      className={cn(\"rounded-ws-sm bg-ws-surface motion-safe:animate-pulse\", className)}\n      {...props}\n    />\n  );\n}\n"
     }
   ]
 }

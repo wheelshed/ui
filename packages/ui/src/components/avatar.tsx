@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/cn";
 
 const avatarVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-ws-sm border border-ws-rule-tick bg-ws-surface text-ws-ink select-none",
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-ws-sm border border-ws-rule bg-ws-surface text-ws-ink select-none",
   {
     variants: {
       size: {

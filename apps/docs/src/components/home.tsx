@@ -1,34 +1,41 @@
 import { Button } from "@wheelshed/ui/button";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import FileTable from "../blocks/file-table";
-import { BLOCKS, blockHref } from "../docs/blocks";
+import { ArrowRight } from "lucide-react";
+import { blockHref } from "../docs/blocks";
 import { CATALOG } from "../docs/catalog";
-import { catalogHref } from "../docs/distribution";
+import { catalogHref, drawingHref } from "../docs/distribution";
 import { componentHref, guideHref } from "../docs/registry";
-import { Instrument } from "./instrument";
+import { LiveExample } from "./live-example";
 import { Footer } from "./navigation";
 
-const files = BLOCKS.find((block) => block.slug === "file-table")!;
-const tableParts = CATALOG.filter(({ slug }) =>
-  ["button", "checkbox", "input", "select", "table"].includes(slug),
-);
+const showcase = [
+  "button",
+  "select",
+  "switch",
+  "slider",
+  "input",
+  "tabs",
+  "dialog",
+  "toggle-group",
+  "number-field",
+].map((slug) => CATALOG.find((entry) => entry.slug === slug)!);
+
+function ButtonShowcase() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2.5">
+      <Button variant="solid">保存更改</Button>
+      <Button>取消</Button>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <main tabIndex={-1} id="main" className="site-wrap">
-        <div className="hero">
+        <section className="hero">
           <div className="hero-copy">
-            <h1>
-              克制、精密、
-              <br />
-              专为中文工具打造的组件库
-            </h1>
-            <p>
-              {CATALOG.length} 个开源 React 组件，基于 Base UI 与 Tailwind CSS v4。
-              <br className="hidden sm:inline" />
-              微暖纸白与暖炭黑双色表面，信号朱橙克制点缀，按需复制源码或安装整包。
-            </p>
+            <h1>精密极简的中文组件库</h1>
+            <p>基于 Base UI 与 Tailwind v4 的 {CATALOG.length} 个开源组件。</p>
             <div className="hero-links">
               <Button size="lg" variant="solid" render={<a href={catalogHref} />}>
                 浏览组件
@@ -39,26 +46,33 @@ export default function Home() {
               </Button>
             </div>
           </div>
-        </div>
-        <Instrument />
-        <section className="home-files" aria-labelledby="file-heading">
-          <div className="file-intro">
-            <h2 id="file-heading">{files.title}</h2>
-            <p>{files.description}</p>
-            <ul aria-label="表格使用的组件">
-              {tableParts.map((item) => (
-                <li key={item.slug}>
-                  <a href={componentHref(item.slug)}>{item.titleZh}</a>
-                </li>
-              ))}
-            </ul>
-            <a href={blockHref(files.slug)}>
-              查看源码与安装
-              <ArrowUpRight className="size-4" />
-            </a>
-          </div>
-          <FileTable />
         </section>
+
+        <section aria-label="精选组件预览" className="home-showcase">
+          <div className="component-grid">
+            {showcase.map((item) => (
+              <article key={item.slug} className="sample" data-component={item.slug}>
+                <div className="sample-display">
+                  {item.slug === "button" ? <ButtonShowcase /> : <LiveExample id={item.slug} />}
+                </div>
+                <h3>
+                  <a href={componentHref(item.slug)}>
+                    <span className="sample-name">
+                      {item.titleZh}
+                      <span className="sr-only"> {item.title}</span>
+                    </span>
+                  </a>
+                </h3>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <nav aria-label="更多入口" className="home-more">
+          <a href={catalogHref}>全部 {CATALOG.length} 个组件</a>
+          <a href={blockHref("file-table")}>组合示例</a>
+          <a href={drawingHref}>制图工作台</a>
+        </nav>
       </main>
       <Footer />
     </>

@@ -14,11 +14,11 @@ const toggleVariants = cva(
       variant: {
         hardware:
           "shadow-ws-control data-pressed:border-ws-rule-strong data-pressed:bg-ws-surface data-pressed:shadow-none",
-        surface: "data-pressed:bg-ws-ink data-pressed:text-ws-bg",
+        surface: "data-pressed:border-ws-ink data-pressed:bg-ws-ink data-pressed:text-ws-bg",
       },
       size: {
-        sm: "h-7 gap-1.5 px-2.5 text-[13px]",
-        md: "h-8 px-3",
+        sm: "h-8 gap-1.5 px-2.5 text-[13px]",
+        md: "h-9 px-3",
         lg: "h-10 px-4 text-[15px]",
       },
     },
@@ -48,7 +48,7 @@ export function Toggle({
         <span
           aria-hidden="true"
           data-slot="status-dot"
-          className="size-1.5 shrink-0 rounded-full bg-ws-muted/40 transition-colors group-data-pressed/toggle:bg-ws-accent"
+          className="size-1.5 shrink-0 rounded-full bg-ws-muted/35 transition-colors group-data-pressed/toggle:bg-ws-accent"
         />
       )}
       {children}

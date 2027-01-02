@@ -83,8 +83,9 @@
     border: 1px solid var(--ws-control-line);
     border-radius: var(--ws-radius-sm);
     background-color: var(--ws-surface-raised);
+    background-clip: padding-box;
     color: var(--ws-ink);
-    caret-color: var(--ws-focus);
+    caret-color: var(--ws-ink);
     box-shadow: var(--ws-shadow-control);
     transition:
       border-color 150ms var(--ws-ease-out),
@@ -101,8 +102,8 @@
   .ws-control:focus-within,
   .ws-control[data-popup-open] {
     outline: none;
-    border-color: var(--ws-accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-accent) 16%, transparent);
+    border-color: var(--ws-rule-strong);
+    box-shadow: 0 0 0 3px light-dark(rgb(9 9 11 / 8%), rgb(250 250 250 / 12%));
   }
 
   .ws-control:is(:disabled, [data-disabled]) {
@@ -116,16 +117,12 @@
   }
 
   .ws-control:is([data-invalid], [aria-invalid="true"]):focus-within {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-danger) 18%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ws-danger) 16%, transparent);
   }
 
   .ws-option[data-highlighted] {
     background-color: var(--ws-surface);
-    box-shadow: inset 2px 0 var(--ws-indicator);
-  }
-
-  .ws-option[data-highlighted]:dir(rtl) {
-    box-shadow: inset -2px 0 var(--ws-indicator);
+    color: var(--ws-ink);
   }
 
   .ws-popup {
@@ -134,7 +131,7 @@
     overflow: auto;
     overscroll-behavior: contain;
     transform-origin: var(--transform-origin);
-    border: 1px solid var(--ws-rule-tick);
+    border: 1px solid var(--ws-rule);
     border-radius: var(--ws-radius-md);
     background: var(--ws-surface-raised);
     color: var(--ws-ink);
@@ -146,10 +143,12 @@
   }
 
   .ws-popup[data-ending-style] {
-    transition-duration: 140ms;
+    transition-duration: 130ms;
+    scale: 0.985;
+    opacity: 0;
   }
 
-  .ws-popup:is([data-starting-style], [data-ending-style]) {
+  .ws-popup[data-starting-style] {
     scale: 0.97;
     opacity: 0;
   }

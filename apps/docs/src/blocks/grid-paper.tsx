@@ -69,7 +69,7 @@ export default function GridPaper() {
     >
       <div className="grid @2xl:grid-cols-[1fr_19rem]">
         <div className="relative flex min-w-0 flex-col items-center justify-center gap-4 border-b border-ws-rule bg-ws-surface p-5 @2xl:border-e @2xl:border-b-0 @2xl:p-7">
-          <div className="flex h-48 w-full items-center justify-center @sm:h-64 @2xl:h-80 [&>svg]:w-auto [&>svg]:h-auto [&>svg]:max-h-full [&>svg]:max-w-full [&>svg]:shadow-ws-popup [&>svg]:ring-1 [&>svg]:ring-ws-rule [&_rect]:fill-[#faf9f6] [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-width:0.5px] [&_path[stroke-linecap=round]]:[stroke-width:1px]">
+          <div className="flex h-48 w-full items-center justify-center @sm:h-64 @2xl:h-80 [&>svg]:w-auto [&>svg]:h-auto [&>svg]:max-h-full [&>svg]:max-w-full [&>svg]:shadow-ws-popup [&>svg]:ring-1 [&>svg]:ring-ws-rule [&_rect]:fill-[#ffffff] [&_path]:[vector-effect:non-scaling-stroke] [&_path]:[stroke-width:0.5px] [&_path[stroke-linecap=round]]:[stroke-width:1px]">
             <svg
               ref={paper}
               width={`${width}mm`}

@@ -3,7 +3,7 @@
   "name": "ruler-frame",
   "type": "registry:ui",
   "title": "标尺框 Ruler Frame",
-  "description": "在画布顶部和左侧显示参考刻度。",
+  "description": "顶部与左侧参考刻度框。",
   "registryDependencies": [
     "https://wheelshed.github.io/ui/r/tokens.json",
     "https://wheelshed.github.io/ui/r/utils.json"

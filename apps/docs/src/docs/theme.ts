@@ -33,7 +33,7 @@ function readable(seed: string, surface: string, target: string, ratio: number) 
   return mix(seed, target, 1);
 }
 
-export const defaultTheme = { accent: "#e54d1f", radius: 6 };
+export const defaultTheme = { accent: "#e54d1f", radius: 8 };
 
 export function parseTheme(search: string) {
   const params = new URLSearchParams(search);
@@ -46,20 +46,20 @@ export function parseTheme(search: string) {
 }
 
 export function makeTheme(seed: string, radius: number) {
-  // 保持信号橙鲜明的同时，确保在浮层、轨道与焦点环上具备足够对比度。
+  // 保持信号橙鲜明的同时，确保在中性浮层、轨道与焦点环上具备足够对比度。
   const light = readable(seed, "#ffffff", "#000000", 3);
-  const dark = readable(mix(seed, "#ffffff", 0.1), "#21211e", "#ffffff", 3);
+  const dark = readable(mix(seed, "#ffffff", 0.1), "#18181b", "#ffffff", 3);
   const pair = (a: string, b: string) => `light-dark(${a}, ${b})`;
   const variables = {
     "--ws-accent": pair(light, dark),
     "--ws-indicator": pair(
-      readable(light, "#e6e4de", "#000000", 3),
-      readable(dark, "#272724", "#ffffff", 3),
+      readable(light, "#e4e4e7", "#000000", 3),
+      readable(dark, "#27272a", "#ffffff", 3),
     ),
-    "--ws-accent-subtle": pair(mix(light, "#ffffff", 0.9), mix(dark, "#21211e", 0.86)),
+    "--ws-accent-subtle": pair(mix(light, "#ffffff", 0.91), mix(dark, "#18181b", 0.86)),
     "--ws-focus": pair(
-      readable(light, "#f3f2ee", "#000000", 4.8),
-      readable(dark, "#21211e", "#ffffff", 5.5),
+      readable(light, "#f4f4f5", "#000000", 4.8),
+      readable(dark, "#18181b", "#ffffff", 5.5),
     ),
     "--ws-radius-sm": `${radius}px`,
     "--ws-radius-md": `${radius ? radius + 4 : 0}px`,
