@@ -9,7 +9,7 @@ description: 使用 Wheel Shed UI 和 Base UI 组合构建中文 React 界面。
 
 ## 安装
 
-- 整包安装：运行 `pnpm add https://github.com/wheelshed/ui/releases/download/v0.4.0/wheelshed-ui-0.4.0.tgz`，并在全局样式中依次引入 `tailwindcss` 与 `@wheelshed/ui/styles.css`。
+- 整包安装：运行 `pnpm add @wheelshed/ui`，并在全局样式中依次引入 `tailwindcss` 与 `@wheelshed/ui/styles.css`。
 - 复制源码：在已初始化 shadcn 的项目中运行 `pnpm dlx shadcn@latest add https://wheelshed.github.io/ui/r/button.json`，然后从 `@/components/ui/button` 导入。
 - 使用 `render={<Button />}` 组合触发器；当自定义组件渲染非按钮元素时设置 `nativeButton={false}`。
 

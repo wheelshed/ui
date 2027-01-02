@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { strToU8, zipSync } from "fflate";
-import { PACKAGE_SPEC } from "../apps/docs/src/docs/distribution.ts";
+import { VERSION } from "../apps/docs/src/docs/distribution.ts";
 import { exampleCode, exampleDeps } from "../apps/docs/src/docs/example-code.ts";
 
 interface RegistryItem {
@@ -155,7 +155,7 @@ export function createProjectBuilder(root: string) {
       version: "0.0.0",
       type: "module",
       scripts: { dev: "vite", build: "tsc --noEmit && vite build", preview: "vite preview" },
-      dependencies: { ...versions(modules), ...(!local && { "@wheelshed/ui": PACKAGE_SPEC }) },
+      dependencies: { ...versions(modules), ...(!local && { "@wheelshed/ui": `^${VERSION}` }) },
       devDependencies,
     });
     files["README.md"] = [

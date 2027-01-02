@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { strFromU8, unzipSync } from "fflate";
 import ts from "typescript";
-import { PACKAGE_SPEC, projectPath } from "../apps/docs/src/docs/distribution";
+import { projectPath, VERSION } from "../apps/docs/src/docs/distribution";
 
 export function checkExampleProject(docs: string, id: string, local: boolean, expected: string) {
   const url = projectPath(id, local);
@@ -17,7 +17,7 @@ export function checkExampleProject(docs: string, id: string, local: boolean, ex
   const manifest = JSON.parse(get("package.json"));
   const deps = { ...manifest.dependencies, ...manifest.devDependencies };
   assert.equal(manifest.private, true);
-  assert.equal(deps["@wheelshed/ui"], local ? undefined : PACKAGE_SPEC);
+  assert.equal(deps["@wheelshed/ui"], local ? undefined : `^${VERSION}`);
   assert.equal(get("src/example.tsx"), expected);
   assert.ok(!files[`${prefix}src/ink.css`], `${url} should not include ink.css`);
   assert.match(get("src/main.tsx"), /import "\.\/index\.css";/);

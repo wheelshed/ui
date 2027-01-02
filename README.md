@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 ## 安装整包
 
 ```sh
-npm install https://github.com/wheelshed/ui/releases/download/v0.4.0/wheelshed-ui-0.4.0.tgz
+npm install @wheelshed/ui
 ```
 
 ```css

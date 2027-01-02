@@ -6,7 +6,7 @@ import ts from "typescript";
 import { BLOCKS, blockUsage } from "../apps/docs/src/docs/blocks";
 import { CATALOG } from "../apps/docs/src/docs/catalog";
 import { controls } from "../apps/docs/src/docs/controls";
-import { PACKAGE_SPEC, RELEASE, REPO } from "../apps/docs/src/docs/distribution";
+import { PACKAGE_SPEC, RELEASE, REPO, VERSION } from "../apps/docs/src/docs/distribution";
 import { reference } from "../apps/docs/src/docs/reference";
 import { EXAMPLES } from "../apps/docs/src/docs/registry";
 import { usage } from "../apps/docs/src/docs/usage";
@@ -27,8 +27,9 @@ const [pack] = JSON.parse(
 );
 const shipped = new Set<string>(pack.files.map(({ path }: { path: string }) => path));
 const tag = `v${pkg.version}`;
+assert.equal(VERSION, pkg.version);
 assert.equal(RELEASE, `${REPO}/releases/tag/${tag}`);
-assert.equal(PACKAGE_SPEC, `${REPO}/releases/download/${tag}/${pack.filename}`);
+assert.equal(PACKAGE_SPEC, pkg.name);
 for (const file of ["README.md", "packages/ui/README.md"]) {
   assert.ok(
     read(path.join(root, file)).includes(`npm install ${PACKAGE_SPEC}`),

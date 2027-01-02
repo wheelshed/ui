@@ -1,8 +1,8 @@
 export const REPO = "https://github.com/wheelshed/ui";
 export const SITE = "https://wheelshed.github.io/ui/";
-const version = "0.4.0";
-export const RELEASE = `${REPO}/releases/tag/v${version}`;
-export const PACKAGE_SPEC = `${REPO}/releases/download/v${version}/wheelshed-ui-${version}.tgz`;
+export const VERSION = "0.4.0";
+export const RELEASE = `${REPO}/releases/tag/v${VERSION}`;
+export const PACKAGE_SPEC = "@wheelshed/ui";
 
 export const projectPath = (id: string, local: boolean) =>
   `projects/${local ? "source" : "package"}/wheelshed-${id}.zip`;

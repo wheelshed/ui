@@ -3,7 +3,7 @@
 精密极简中文 React 19 组件库，基于 [Base UI](https://base-ui.com/react) 与 [Tailwind CSS v4](https://tailwindcss.com/)。
 
 ```sh
-npm install https://github.com/wheelshed/ui/releases/download/v0.4.0/wheelshed-ui-0.4.0.tgz
+npm install @wheelshed/ui
 ```
 
 ```css
