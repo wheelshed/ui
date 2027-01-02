@@ -5,7 +5,7 @@
 ## 安装
 
 ```sh
-npm install https://github.com/wheelshed/ui/releases/download/v0.2.0/wheelshed-ui-0.2.0.tgz
+npm install https://github.com/wheelshed/ui/releases/download/v0.3.0/wheelshed-ui-0.3.0.tgz
 ```
 
 在全局 CSS 中引入一次：
