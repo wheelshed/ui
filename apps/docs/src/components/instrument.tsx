@@ -154,7 +154,9 @@ export function Instrument({ expanded = false }: { expanded?: boolean }) {
 
   useEffect(() => {
     if (!expanded || wheel.playing || location.pathname !== benchHref) return;
-    const timer = window.setTimeout(() => history.replaceState(history.state, "", href), 180);
+    const timer = window.setTimeout(() => {
+      if (location.pathname === benchHref) history.replaceState(history.state, "", href);
+    }, 180);
     return () => window.clearTimeout(timer);
   }, [expanded, href, wheel.playing]);
 
